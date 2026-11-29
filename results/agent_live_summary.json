@@ -1,0 +1,249 @@
+{
+  "run_type": "live_smoke_test",
+  "model": "gpt-6.2-sol",
+  "reasoning_effort": "medium",
+  "max_model_requests_per_case": 6,
+  "pricing": {
+    "tier": "standard",
+    "currency": "USD",
+    "rates_per_million_tokens": {
+      "uncached_input": 2,
+      "cached_input": 0.1,
+      "cache_write_30m": 2.5,
+      "cache_write_12h": 5,
+      "output": 10
+    },
+    "source": "https://developers.openai.com/api/docs/models/gpt-6.2-sol",
+    "note": "Estimated from returned usage. Cached input and cache writes are priced separately; writes without a TTL breakdown use the default 30-minute rate. Requests without usage are excluded from the estimate."
+  },
+  "totals": {
+    "model_requests": 8,
+    "reported_usage_requests": 8,
+    "usage": {
+      "input_tokens": 5228,
+      "output_tokens": 297,
+      "total_tokens": 5525,
+      "cached_input_tokens": 0,
+      "cache_write_tokens": 0,
+      "cache_write_12h_tokens": 0,
+      "reasoning_tokens": 24
+    },
+    "estimated_usd": 0.013426,
+    "elapsed_seconds": 15.032
+  },
+  "cases": [
+    {
+      "case_id": "normal-fit",
+      "expected_status": "ok",
+      "status": "ok",
+      "matches_expected": true,
+      "model_requests": 3,
+      "reported_usage_requests": 3,
+      "usage": {
+        "input_tokens": 2074,
+        "output_tokens": 95,
+        "total_tokens": 2169,
+        "cached_input_tokens": 0,
+        "cache_write_tokens": 0,
+        "cache_write_12h_tokens": 0,
+        "reasoning_tokens": 0
+      },
+      "estimated_usd": 0.005098,
+      "elapsed_seconds": 5.487,
+      "tool_sequence": [
+        {
+          "tool": "normalize_experiment",
+          "status": "normalized"
+        },
+        {
+          "tool": "fit_cooling",
+          "status": "ok"
+        },
+        {
+          "tool": "finish_analysis",
+          "status": "ok"
+        }
+      ],
+      "result": {
+        "status": "ok",
+        "interpreted_units": {
+          "time": "min",
+          "temperature": "F",
+          "ambient": "C"
+        },
+        "estimate": {
+          "cooling_rate": {
+            "value": 0.00503258174123306,
+            "unit": "s^-1"
+          },
+          "initial_temperature": {
+            "value": 90.20591005820404,
+            "unit": "°C"
+          },
+          "ambient_temperature": {
+            "value": 22.0,
+            "unit": "°C"
+          }
+        },
+        "metrics": {
+          "observation_count": 5,
+          "rmse": {
+            "value": 0.211230795324173,
+            "unit": "°C"
+          }
+        },
+        "validation": {
+          "status": "passed",
+          "issues": [],
+          "diagnostics": {
+            "thresholds": {
+              "signal_to_rmse": 3.0,
+              "min_temperature_span_c": 0.05,
+              "min_rate_times_span": 0.001,
+              "residual_mad_multiplier": 3.5
+            },
+            "observation_span_s": 480.0,
+            "observed_span_c": 62.03117917631995,
+            "fitted_drop_c": 62.114424517972814,
+            "rate_times_span": 2.415639235791869,
+            "low_signal_threshold_c": 0.633692385972519
+          }
+        },
+        "warnings": [],
+        "questions": []
+      },
+      "mock_comparison": {
+        "same_result": true,
+        "same_tool_sequence": true
+      }
+    },
+    {
+      "case_id": "unit-conflict",
+      "expected_status": "needs_clarification",
+      "status": "needs_clarification",
+      "matches_expected": true,
+      "model_requests": 2,
+      "reported_usage_requests": 2,
+      "usage": {
+        "input_tokens": 1186,
+        "output_tokens": 107,
+        "total_tokens": 1293,
+        "cached_input_tokens": 0,
+        "cache_write_tokens": 0,
+        "cache_write_12h_tokens": 0,
+        "reasoning_tokens": 24
+      },
+      "estimated_usd": 0.003442,
+      "elapsed_seconds": 3.526,
+      "tool_sequence": [
+        {
+          "tool": "normalize_experiment",
+          "status": "needs_clarification"
+        },
+        {
+          "tool": "finish_analysis",
+          "status": "needs_clarification"
+        }
+      ],
+      "result": {
+        "status": "needs_clarification",
+        "interpreted_units": null,
+        "estimate": null,
+        "metrics": null,
+        "validation": {
+          "status": "blocked",
+          "issues": [
+            {
+              "code": "unit_conflict",
+              "message": "Confirm the time unit. Sources specify conflicting units.",
+              "fields": [
+                "time_unit"
+              ]
+            }
+          ],
+          "diagnostics": null
+        },
+        "warnings": [],
+        "questions": [
+          "Confirm the time unit. Sources specify conflicting units."
+        ]
+      },
+      "mock_comparison": {
+        "same_result": true,
+        "same_tool_sequence": true
+      }
+    },
+    {
+      "case_id": "near-constant",
+      "expected_status": "unreliable_fit",
+      "status": "unreliable_fit",
+      "matches_expected": true,
+      "model_requests": 3,
+      "reported_usage_requests": 3,
+      "usage": {
+        "input_tokens": 1968,
+        "output_tokens": 95,
+        "total_tokens": 2063,
+        "cached_input_tokens": 0,
+        "cache_write_tokens": 0,
+        "cache_write_12h_tokens": 0,
+        "reasoning_tokens": 0
+      },
+      "estimated_usd": 0.004886,
+      "elapsed_seconds": 3.928,
+      "tool_sequence": [
+        {
+          "tool": "normalize_experiment",
+          "status": "normalized"
+        },
+        {
+          "tool": "fit_cooling",
+          "status": "unreliable_fit"
+        },
+        {
+          "tool": "finish_analysis",
+          "status": "unreliable_fit"
+        }
+      ],
+      "result": {
+        "status": "unreliable_fit",
+        "interpreted_units": {
+          "time": "min",
+          "temperature": "F",
+          "ambient": "C"
+        },
+        "estimate": null,
+        "metrics": {
+          "observation_count": 5,
+          "rmse": null
+        },
+        "validation": {
+          "status": "blocked",
+          "issues": [
+            {
+              "code": "near_constant_temperature",
+              "message": "Observed temperature variation is below the configured threshold.",
+              "fields": []
+            }
+          ],
+          "diagnostics": {
+            "thresholds": {
+              "signal_to_rmse": 3.0,
+              "min_temperature_span_c": 0.05,
+              "min_rate_times_span": 0.001,
+              "residual_mad_multiplier": 3.5
+            },
+            "observation_span_s": 480.0,
+            "observed_span_c": 0.01666666666666572
+          }
+        },
+        "warnings": [],
+        "questions": []
+      },
+      "mock_comparison": {
+        "same_result": true,
+        "same_tool_sequence": true
+      }
+    }
+  ]
+}
