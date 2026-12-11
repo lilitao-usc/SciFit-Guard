@@ -2,33 +2,15 @@
 
 USC CSCI 596 · Scientific Computing & Visualization
 
-[Preliminary results](#preliminary-results) · [Architecture](#system-architecture) · [Run locally](#installation--usage)
+[Evaluation](#evaluation) · [Architecture](#system-architecture) · [Reproduce the results](#installation--reproduction)
 
 ## Project Overview
 
-**Can a tool-using LLM interpret cooling experiment records and estimate a reliable cooling rate?** SciFit-Guard pairs an LLM that interprets unit evidence with a Python pipeline that fits Newton’s law of cooling, checks whether the data support an estimate, and returns a structured report or a clarification question.
+**Can a tool-using LLM improve the interpretation of cooling experiment records while preserving reliable rate estimates?** SciFit-Guard pairs an LLM that interprets unit evidence with a Python pipeline that fits Newton’s law of cooling and returns a validated estimate or a clarification question. The final project compares this agent with a rule-based parser on the same records and scientific tools.
 
 ## Problem & Motivation
 
 An optimizer can return a plausible curve even when a time column is mislabeled or the temperature barely changes. Confusing minutes and seconds changes the fitted rate by a factor of 60. SciFit-Guard checks the experimental record before fitting and checks the strength of the cooling signal before reporting the rate.
-
-## Preliminary Results
-
-**Scientific computing demo.** A fixed-seed simulation used 21 observations, Gaussian measurement noise with a standard deviation of 0.5 °C, and a true rate of **0.005 s⁻¹**. SciPy estimated **0.004999385 s⁻¹**, with **0.0123% relative error** and **0.4115 °C RMSE**. [Synthetic dataset](data/cooling_experiment.csv)
-
-**Simulated Agent.** Scripted responses exercised the Python tool loop on three fixtures. Each fixture returned its expected status offline. [Mock output](results/agent_mock.json)
-
-**Live LLM.** One run of GPT-6.2 Sol at medium reasoning effort on the same three fixtures matched the mock run’s tool order, state transitions, and result JSON in all three cases.
-
-| Case | Observed status | Result |
-| --- | --- | --- |
-| Normal fit | `ok` | Parsed minutes, Fahrenheit measurements, and Celsius ambient temperature. Estimated **0.005032582 s⁻¹**, with **0.2112 °C RMSE**. |
-| Unit conflict | `needs_clarification` | Found disagreement between the time header and the description and requested the time unit. |
-| Near-constant data | `unreliable_fit` | Observed a **0.0167 °C** temperature span, below the configured **0.05 °C** threshold. The rate was left unset. |
-
-These are smoke tests on synthetic fixtures, with one live run per case. [Live results and tool sequences](results/agent_live_summary.json)
-
-![Fit of the synthetic cooling experiment. The fitted and true curves nearly overlap. The lower panel shows residuals around zero.](results/cooling_fit.png)
 
 ## System Architecture
 
@@ -60,38 +42,89 @@ The fit uses seconds and degrees Celsius, so $k$ is reported in s⁻¹. Residual
 2. **Fit and diagnose.** Screen for near-constant observations, near-zero cooling, and weak cooling signals. The fitted drop must exceed a configurable multiple of RMSE, with a default multiplier of 3 as a heuristic. Residual checks flag unusual observations and retain every data point.
 3. **Report or clarify.** Return the validated fit or a structured explanation of the blocking issue. Each tool call feeds back into the decision loop. The harness permits up to six model requests per case, and `--trace` reports tool actions and status changes.
 
-## Installation & Usage
+## Scientific Computing Demo
 
-Use Python 3.11 and run these commands from the repository root in PowerShell. On macOS or Linux, use `.venv/bin/python` as the virtual environment interpreter.
+A fixed-seed simulation used 21 observations, Gaussian measurement noise with a standard deviation of 0.5 °C, and a true rate of **0.005 s⁻¹**. The fit recovered **0.004999385 s⁻¹**, with **0.0123% relative error** and **0.4115 °C RMSE**. [Synthetic dataset](data/cooling_experiment.csv)
+
+![Newton cooling fit with the true curve, measurements and fitted curve above and residuals below.](results/cooling_fit.png)
+
+## Evaluation
+
+### Benchmark design
+
+The frozen benchmark contains **30 synthetic cases** generated with seed 596. It covers structured records, mixed units, natural-language notes, records requiring clarification, data-quality problems, and weak or absent cooling signals. The reference outcomes are 17 usable fits, five clarifications, four invalid inputs, and four unreliable fits.
+
+The rule-based baseline reads explicit metadata, unit-bearing headers, and field-bound unit declarations. GPT-6.2 Sol at medium reasoning effort selects evidence and tool calls. Both methods use the same normalization, fitting, reliability checks, and result format. The evaluator keeps reference outcomes, reference units, and true rates separate from both methods.
+
+One baseline run and three independently started Agent runs used the same frozen protocol. The Agent therefore made **90 evaluations of the same 30 cases**, with fresh conversation state for each case.
+
+### Metrics
+
+| Metric | Definition |
+| --- | --- |
+| Status accuracy | Exact matches to the expected status across all 30 cases. |
+| Unit interpretation accuracy | Exact matches for all three units (time, measurement, and ambient) across the 21 eligible `ok` or `unreliable_fit` cases. Missing outputs count as misses. |
+| Task completion rate | A finite, nonnegative rate in s⁻¹ and RMSE in °C, returned with `ok`, across the 17 cases expected to yield a fit. |
+| Relative rate error | Absolute rate error divided by the positive reference rate for each completed fit. The comparison pairs the same cases across methods. |
+| False acceptance and clarification recall | An `ok` result among the eight invalid or unreliable cases, and a clarification among the five cases requiring one, respectively. |
+
+![Both methods scored 27/30 on status, 18/21 on units, and 14/17 on completion. The figure shows correct status counts for all six scenarios and compares per-run time and estimated API cost.](results/evaluation_comparison.png)
+
+### Execution time and API use
+
+Elapsed time sums the wall time of the 30 cases in each run. The figure uses the mean across the three Agent runs. Costs are estimates from returned token usage under standard pricing. [GPT-6.2 Sol pricing](https://developers.openai.com/api/docs/models/gpt-6.2-sol)
+
+| Run | Elapsed time (s) | API requests | Input tokens | Output tokens | Estimated cost (USD) |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Baseline | 0.024 | 0 | 0 | 0 | $0.000000 |
+| Agent 1 | 91.238 | 71 | 45,881 | 2,236 | $0.114122 |
+| Agent 2 | 90.123 | 72 | 46,871 | 2,393 | $0.118207 |
+| Agent 3 | 86.115 | 71 | 45,986 | 2,341 | $0.115382 |
+| Agent total | 267.475 | 214 | 138,738 | 6,970 | $0.347711 |
+
+The saved reports include per-case outcomes, tool actions, numerical estimates, and usage. [Baseline](results/baseline_evaluation.json) · [Agent 1](results/agent_evaluation_round_1.json) · [Agent 2](results/agent_evaluation_round_2.json) · [Agent 3](results/agent_evaluation_round_3.json) · [Paired analysis](results/agent_evaluation_analysis.json)
+
+## Findings
+
+- **Equal numerical results.** Both methods completed the same 14 fits. Their relative cooling-rate errors were identical case by case, with a mean of **0.5605%** and a median of **0.2903%**.
+- **Matching final decisions.** The Agent's final status and unit output matched across all three runs on every case. Both methods rejected all eight invalid or unreliable inputs and requested clarification on all five cases that required it. The residual check flagged the outlier in `SF-003` and retained the observation.
+- **Three unnecessary clarifications.** `SF-006`, `SF-012`, and `SF-021` gave the time unit through phrases about elapsed counter ticks, recorded durations, and clock entries. The shared validator did not accept these phrases as field-bound evidence, so both methods returned `missing_unit` before fitting.
+
+## Limitations
+
+The 30 records are synthetic, and the generator uses the same cooling law as the fitter. Performance on real laboratory records requires separate evidence. The shared validator constrained which unit evidence could reach the solver, so the experiment measures the complete pipeline under those rules.
+
+Agreement on final outputs measures repeatability in these three runs. In round 2, `SF-008` required one extra tool call to correct its citation. Timing reflects this local environment and the API latency observed during the runs.
+
+## Conclusion
+
+Under the shared validation rules, the LLM provided no gain in task completion or fitted-rate accuracy. The rule-based parser reached the same coverage on this benchmark with less elapsed time and zero API cost.
+
+## Installation & Reproduction
+
+Use Python 3.11. Run the commands from the repository root in PowerShell. On macOS or Linux, use `.venv/bin/python` as the virtual environment interpreter.
 
 ```powershell
 python -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe -m pip check
+.\.venv\Scripts\python.exe -m pytest -q
 .\.venv\Scripts\python.exe demo.py
 .\.venv\Scripts\python.exe -m scifit --mock --trace
-.\.venv\Scripts\python.exe -m pytest -q
+$protocol = (Get-Content -Raw results/baseline_evaluation.json | ConvertFrom-Json).protocol.protocol_sha256
+.\.venv\Scripts\python.exe -m scifit.evaluate --method baseline --expect-protocol $protocol | ConvertFrom-Json | Select-Object -ExpandProperty summary
+.\.venv\Scripts\python.exe plot_evaluation.py
 ```
 
-The simulation, mock Agent, and automated tests run locally without credentials. The demo regenerates the CSV and plot with NumPy seed 42. Direct dependencies are pinned to the tested versions.
+These commands run without API credentials. The 73 automated tests cover scientific calculations, tool contracts, evaluation, and mocked provider responses. The mock demo and the earlier three-case live smoke test were separate checks. [Mock output](results/agent_mock.json) · [Live smoke-test summary](results/agent_live_summary.json)
 
-For a billable live run, copy [.env.example](.env.example) to `.env` and set `OPENAI_API_KEY`. Nonempty shell variables take precedence. Save an experiment as `experiment.json` in this format. Time values are elapsed since the start of the experiment.
-
-```json
-{
-  "case_id": "example",
-  "time_values": [0, 1, 2, 3],
-  "temperature_values": [90, 72, 59, 49],
-  "time_unit": "min",
-  "temperature_unit": "C",
-  "ambient_value": 22,
-  "ambient_unit": "C"
-}
-```
+For a billable Agent repeat, copy the example environment file to `.env`, set your API key, and use `gpt-6.2-sol` with `medium` reasoning. Nonempty shell variables take precedence. The protocol check pins the data, labels, implementation, scoring, and dependency versions. [Example environment](.env.example)
 
 ```powershell
-.\.venv\Scripts\python.exe -m scifit --live experiment.json --trace
+$env:SCIFIT_OPENAI_MODEL = 'gpt-6.2-sol'
+$env:SCIFIT_REASONING_EFFORT = 'medium'
+$protocol = (Get-Content -Raw results/baseline_evaluation.json | ConvertFrom-Json).protocol.protocol_sha256
+.\.venv\Scripts\python.exe -m scifit.evaluate --method agent --expect-protocol $protocol --output results/agent_replay_1.json
 ```
 
-## Planned Evaluation
-
-Compare the LLM Agent with a rule-based Python baseline on clean, noisy, ambiguous, and inconsistent synthetic records. Both methods will receive the same inputs and use the same conversion, fitting, validation, and reporting pipeline. The benchmark will measure unit interpretation accuracy, relative error against known cooling rates, ambiguity detection, and task completion. Parameter error will be reported alongside completion rates so abstentions stay visible.
+Run each repeat as a separate invocation with a fresh output path. The CLI caps each case at six requests and saves partial results on provider access, quota, rate-limit, or connection errors.

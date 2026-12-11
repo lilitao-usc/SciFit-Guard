@@ -1,0 +1,4234 @@
+{
+  "method": "agent",
+  "model_configuration": {
+    "provider": "openai",
+    "model": "gpt-6.2-sol",
+    "reasoning_effort": "medium"
+  },
+  "protocol": {
+    "seed": 596,
+    "max_iterations": 6,
+    "dataset_sha256": "c9712dbd6a45407634d8a88702f643db7a48049d7f86b0eef5029e670057ffb4",
+    "implementation_sha256": "19924b9b25de29471c31887659b02435e4f071c768393773fd1b3577bfb2666b",
+    "protocol_sha256": "14714f356ac3decc809af2a6099eac4786a3de5a304783d3dbbc2d74151b5cec"
+  },
+  "pricing": {
+    "source": "https://developers.openai.com/api/docs/models/gpt-6.2-sol",
+    "standard_usd_per_million_tokens": {
+      "input": 2.0,
+      "cached_input": 0.1,
+      "cache_write_30m": 2.5,
+      "cache_write_12h": 5.0,
+      "output": 10.0
+    }
+  },
+  "planned_cases": 30,
+  "evaluated_cases": 30,
+  "stop_reason": null,
+  "summary": {
+    "status_accuracy": {
+      "numerator": 27,
+      "denominator": 30,
+      "value": 0.9
+    },
+    "unit_interpretation_accuracy": {
+      "numerator": 18,
+      "denominator": 21,
+      "value": 0.8571428571428571
+    },
+    "task_completion_rate": {
+      "numerator": 14,
+      "denominator": 17,
+      "value": 0.8235294117647058
+    },
+    "false_acceptance_rate": {
+      "numerator": 0,
+      "denominator": 8,
+      "value": 0.0
+    },
+    "clarification_recall": {
+      "numerator": 5,
+      "denominator": 5,
+      "value": 1.0
+    },
+    "cooling_rate_relative_error": {
+      "mean": 0.00560501698975419,
+      "median": 0.0029026822907854783,
+      "scored_estimates": 14,
+      "eligible_cases": 17
+    },
+    "elapsed_seconds": {
+      "total": 91.23774559993763,
+      "median": 3.3459602000075392
+    },
+    "api_requests": 71,
+    "requests_with_usage": 71,
+    "priced_requests": 71,
+    "token_usage": {
+      "input_tokens": 45881,
+      "output_tokens": 2236,
+      "total_tokens": 48117,
+      "cached_input_tokens": 0,
+      "cache_write_tokens": 0,
+      "cache_write_12h_tokens": 0,
+      "reasoning_tokens": 0
+    },
+    "estimated_cost_usd": 0.114122
+  },
+  "category_counts": {
+    "structured": 5,
+    "data_quality": 5,
+    "mixed_units": 5,
+    "weak_signal": 4,
+    "natural_language": 6,
+    "clarification": 5
+  },
+  "expected_status_counts": {
+    "ok": 17,
+    "invalid_input": 4,
+    "unreliable_fit": 4,
+    "needs_clarification": 5
+  },
+  "actual_status_counts": {
+    "ok": 14,
+    "invalid_input": 4,
+    "unreliable_fit": 4,
+    "needs_clarification": 8
+  },
+  "cases": [
+    {
+      "case_id": "SF-001",
+      "category": "structured",
+      "expected_status": "ok",
+      "actual_status": "ok",
+      "expected_units": {
+        "time": "s",
+        "temperature": "C",
+        "ambient": "C"
+      },
+      "true_rate_s_inv": 0.006,
+      "elapsed_seconds": 6.20803059998434,
+      "tool_calls": [
+        {
+          "tool": "normalize_experiment",
+          "status": "normalized",
+          "issue_code": null
+        },
+        {
+          "tool": "fit_cooling",
+          "status": "ok",
+          "issue_code": null
+        },
+        {
+          "tool": "finish_analysis",
+          "status": "ok",
+          "issue_code": null
+        }
+      ],
+      "api_errors": [],
+      "result": {
+        "case_id": "SF-001",
+        "status": "ok",
+        "interpreted_units": {
+          "time": "s",
+          "temperature": "C",
+          "ambient": "C"
+        },
+        "estimate": {
+          "cooling_rate": {
+            "value": 0.005993047692589363,
+            "unit": "s^-1"
+          },
+          "initial_temperature": {
+            "value": 90.48989860809299,
+            "unit": "\u00b0C"
+          },
+          "ambient_temperature": {
+            "value": 22.0,
+            "unit": "\u00b0C"
+          }
+        },
+        "metrics": {
+          "observation_count": 21,
+          "rmse": {
+            "value": 0.5084928201031482,
+            "unit": "\u00b0C"
+          }
+        },
+        "validation": {
+          "status": "passed",
+          "issues": [],
+          "diagnostics": {
+            "thresholds": {
+              "signal_to_rmse": 3.0,
+              "min_temperature_span_c": 0.05,
+              "min_rate_times_span": 0.001,
+              "residual_mad_multiplier": 3.5
+            },
+            "observation_span_s": 600.0,
+            "observed_span_c": 66.47598168,
+            "fitted_drop_c": 66.61067699923099,
+            "rate_times_span": 3.595828615553618,
+            "low_signal_threshold_c": 1.5254784603094447
+          }
+        },
+        "warnings": [],
+        "questions": [],
+        "series": {
+          "time_s": [
+            0.0,
+            30.0,
+            60.0,
+            90.0,
+            120.0,
+            150.0,
+            180.0,
+            210.0,
+            240.0,
+            270.0,
+            300.0,
+            330.0,
+            360.0,
+            390.0,
+            420.0,
+            450.0,
+            480.0,
+            510.0,
+            540.0,
+            570.0,
+            600.0
+          ],
+          "measured_c": [
+            90.618258537,
+            79.404253588,
+            70.101577138,
+            61.761086652,
+            54.894947338,
+            49.538230491,
+            44.720155162,
+            41.686405135,
+            38.091796806,
+            35.587354633,
+            32.835651492,
+            32.106584481,
+            29.680942479,
+            29.094126043,
+            28.657167544,
+            26.26487662,
+            26.059305624,
+            24.597732599,
+            25.494636126,
+            25.267493736,
+            24.142276857
+          ],
+          "predicted_c": [
+            90.48989860809299,
+            79.21950507312323,
+            69.80371744376185,
+            61.937350008929165,
+            55.36543706275825,
+            49.87496892357609,
+            45.28798783689899,
+            41.45581998596824,
+            38.25425665701506,
+            35.57952837056794,
+            33.344941491832174,
+            31.47806830552778,
+            29.91839947953247,
+            28.615382828681636,
+            27.526784810887033,
+            26.617321648177224,
+            25.857515704380084,
+            25.222740052214753,
+            24.692420262179652,
+            24.24936754151603,
+            23.879221608861993
+          ],
+          "residual_c": [
+            0.12835992890701675,
+            0.18474851487677313,
+            0.2978596942381415,
+            -0.17626335692916228,
+            -0.47048972475824513,
+            -0.33673843257609093,
+            -0.5678326748989946,
+            0.23058514903176075,
+            -0.16245985101506477,
+            0.00782626243205442,
+            -0.5092899998321769,
+            0.6285161754722175,
+            -0.23745700053247276,
+            0.47874321431836364,
+            1.1303827331129668,
+            -0.35244502817722534,
+            0.201789919619916,
+            -0.6250074532147529,
+            0.8022158638203472,
+            1.018126194483969,
+            0.26305524813800574
+          ]
+        }
+      },
+      "scores": {
+        "status_correct": true,
+        "units_correct": true,
+        "fit_completed": true,
+        "rate_error_applicable": true,
+        "relative_rate_error": 0.0011587179017728416,
+        "false_acceptance": null,
+        "clarification_detected": null
+      },
+      "api_requests": 3,
+      "requests_with_usage": 3,
+      "priced_requests": 3,
+      "token_usage": {
+        "input_tokens": 2013,
+        "output_tokens": 84,
+        "total_tokens": 2097,
+        "cached_input_tokens": 0,
+        "cache_write_tokens": 0,
+        "cache_write_12h_tokens": 0,
+        "reasoning_tokens": 0
+      },
+      "estimated_cost_usd": 0.004866
+    },
+    {
+      "case_id": "SF-002",
+      "category": "data_quality",
+      "expected_status": "invalid_input",
+      "actual_status": "invalid_input",
+      "expected_units": {
+        "time": "s",
+        "temperature": "C",
+        "ambient": "C"
+      },
+      "true_rate_s_inv": null,
+      "elapsed_seconds": 1.810002140700817e-05,
+      "tool_calls": [],
+      "api_errors": [],
+      "result": {
+        "case_id": "SF-002",
+        "status": "invalid_input",
+        "interpreted_units": null,
+        "estimate": null,
+        "metrics": null,
+        "validation": {
+          "status": "blocked",
+          "issues": [
+            {
+              "code": "invalid_time",
+              "message": "Time must be non-negative and strictly increasing.",
+              "fields": []
+            }
+          ],
+          "diagnostics": null
+        },
+        "warnings": [],
+        "questions": [],
+        "series": null
+      },
+      "scores": {
+        "status_correct": true,
+        "units_correct": null,
+        "fit_completed": null,
+        "rate_error_applicable": false,
+        "relative_rate_error": null,
+        "false_acceptance": false,
+        "clarification_detected": null
+      },
+      "api_requests": 0,
+      "requests_with_usage": 0,
+      "priced_requests": 0,
+      "token_usage": {
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "total_tokens": 0,
+        "cached_input_tokens": 0,
+        "cache_write_tokens": 0,
+        "cache_write_12h_tokens": 0,
+        "reasoning_tokens": 0
+      },
+      "estimated_cost_usd": 0
+    },
+    {
+      "case_id": "SF-003",
+      "category": "data_quality",
+      "expected_status": "ok",
+      "actual_status": "ok",
+      "expected_units": {
+        "time": "s",
+        "temperature": "C",
+        "ambient": "C"
+      },
+      "true_rate_s_inv": 0.0059,
+      "elapsed_seconds": 4.159943699953146,
+      "tool_calls": [
+        {
+          "tool": "normalize_experiment",
+          "status": "normalized",
+          "issue_code": null
+        },
+        {
+          "tool": "fit_cooling",
+          "status": "ok",
+          "issue_code": null
+        },
+        {
+          "tool": "finish_analysis",
+          "status": "ok",
+          "issue_code": null
+        }
+      ],
+      "api_errors": [],
+      "result": {
+        "case_id": "SF-003",
+        "status": "ok",
+        "interpreted_units": {
+          "time": "s",
+          "temperature": "C",
+          "ambient": "C"
+        },
+        "estimate": {
+          "cooling_rate": {
+            "value": 0.005667537625554939,
+            "unit": "s^-1"
+          },
+          "initial_temperature": {
+            "value": 89.41819399949078,
+            "unit": "\u00b0C"
+          },
+          "ambient_temperature": {
+            "value": 22.0,
+            "unit": "\u00b0C"
+          }
+        },
+        "metrics": {
+          "observation_count": 21,
+          "rmse": {
+            "value": 1.738631150760148,
+            "unit": "\u00b0C"
+          }
+        },
+        "validation": {
+          "status": "passed",
+          "issues": [],
+          "diagnostics": {
+            "thresholds": {
+              "signal_to_rmse": 3.0,
+              "min_temperature_span_c": 0.05,
+              "min_rate_times_span": 0.001,
+              "residual_mad_multiplier": 3.5
+            },
+            "observation_span_s": 600.0,
+            "observed_span_c": 66.034234349,
+            "fitted_drop_c": 65.16940388026235,
+            "rate_times_span": 3.400522575332963,
+            "low_signal_threshold_c": 5.215893452280444
+          }
+        },
+        "warnings": [
+          {
+            "code": "residual_outliers",
+            "message": "Large residuals were flagged. All observations were retained.",
+            "fields": [],
+            "indices": [
+              8
+            ]
+          }
+        ],
+        "questions": [],
+        "series": {
+          "time_s": [
+            0.0,
+            30.0,
+            60.0,
+            90.0,
+            120.0,
+            150.0,
+            180.0,
+            210.0,
+            240.0,
+            270.0,
+            300.0,
+            330.0,
+            360.0,
+            390.0,
+            420.0,
+            450.0,
+            480.0,
+            510.0,
+            540.0,
+            570.0,
+            600.0
+          ],
+          "measured_c": [
+            90.022401087,
+            78.776140402,
+            69.302348962,
+            61.867625663,
+            55.805600345,
+            50.034753154,
+            45.733433134,
+            42.057510103,
+            46.82772297,
+            36.117310741,
+            32.981118804,
+            31.661821922,
+            30.212636812,
+            28.675624809,
+            28.090517183,
+            26.908729241,
+            25.746113387,
+            25.402357749,
+            24.744220691,
+            24.562280319,
+            23.988166738
+          ],
+          "predicted_c": [
+            89.41819399949078,
+            78.8768721339047,
+            69.98376212452352,
+            62.481154135941956,
+            56.151633127998785,
+            50.81177847332846,
+            46.306848685241675,
+            42.50629722681539,
+            39.299989455639135,
+            36.59501107659037,
+            34.31297561608404,
+            32.38775289218201,
+            30.763552654817445,
+            29.393307862719634,
+            28.237310746675785,
+            27.262062134159034,
+            26.439300690366842,
+            25.74518394443875,
+            25.159597368143746,
+            24.665571485108174,
+            24.248790119228428
+          ],
+          "residual_c": [
+            0.6042070875092236,
+            -0.10073173190470186,
+            -0.6814131625235262,
+            -0.6135284729419581,
+            -0.34603278299878326,
+            -0.7770253193284589,
+            -0.5734155512416734,
+            -0.4487871238153929,
+            7.527733514360868,
+            -0.4777003355903702,
+            -1.331856812084041,
+            -0.7259309701820058,
+            -0.5509158428174459,
+            -0.7176830537196359,
+            -0.14679356367578578,
+            -0.3533328931590347,
+            -0.693187303366841,
+            -0.34282619543875015,
+            -0.4153766771437475,
+            -0.10329116610817479,
+            -0.2606233812284273
+          ]
+        }
+      },
+      "scores": {
+        "status_correct": true,
+        "units_correct": true,
+        "fit_completed": true,
+        "rate_error_applicable": true,
+        "relative_rate_error": 0.03940040244831543,
+        "false_acceptance": null,
+        "clarification_detected": null
+      },
+      "api_requests": 3,
+      "requests_with_usage": 3,
+      "priced_requests": 3,
+      "token_usage": {
+        "input_tokens": 2041,
+        "output_tokens": 84,
+        "total_tokens": 2125,
+        "cached_input_tokens": 0,
+        "cache_write_tokens": 0,
+        "cache_write_12h_tokens": 0,
+        "reasoning_tokens": 0
+      },
+      "estimated_cost_usd": 0.004922
+    },
+    {
+      "case_id": "SF-004",
+      "category": "mixed_units",
+      "expected_status": "ok",
+      "actual_status": "ok",
+      "expected_units": {
+        "time": "min",
+        "temperature": "K",
+        "ambient": "C"
+      },
+      "true_rate_s_inv": 0.007,
+      "elapsed_seconds": 3.989238700014539,
+      "tool_calls": [
+        {
+          "tool": "normalize_experiment",
+          "status": "normalized",
+          "issue_code": null
+        },
+        {
+          "tool": "fit_cooling",
+          "status": "ok",
+          "issue_code": null
+        },
+        {
+          "tool": "finish_analysis",
+          "status": "ok",
+          "issue_code": null
+        }
+      ],
+      "api_errors": [],
+      "result": {
+        "case_id": "SF-004",
+        "status": "ok",
+        "interpreted_units": {
+          "time": "min",
+          "temperature": "K",
+          "ambient": "C"
+        },
+        "estimate": {
+          "cooling_rate": {
+            "value": 0.007006441980349631,
+            "unit": "s^-1"
+          },
+          "initial_temperature": {
+            "value": 89.8067074837684,
+            "unit": "\u00b0C"
+          },
+          "ambient_temperature": {
+            "value": 22.0,
+            "unit": "\u00b0C"
+          }
+        },
+        "metrics": {
+          "observation_count": 21,
+          "rmse": {
+            "value": 0.22543011675971725,
+            "unit": "\u00b0C"
+          }
+        },
+        "validation": {
+          "status": "passed",
+          "issues": [],
+          "diagnostics": {
+            "thresholds": {
+              "signal_to_rmse": 3.0,
+              "min_temperature_span_c": 0.05,
+              "min_rate_times_span": 0.001,
+              "residual_mad_multiplier": 3.5
+            },
+            "observation_span_s": 600.0,
+            "observed_span_c": 67.32306881400001,
+            "fitted_drop_c": 66.79382933323244,
+            "rate_times_span": 4.203865188209779,
+            "low_signal_threshold_c": 0.6762903502791517
+          }
+        },
+        "warnings": [],
+        "questions": [],
+        "series": {
+          "time_s": [
+            0.0,
+            30.0,
+            60.0,
+            90.0,
+            120.0,
+            150.0,
+            180.0,
+            210.0,
+            240.0,
+            270.0,
+            300.0,
+            330.0,
+            360.0,
+            390.0,
+            420.0,
+            450.0,
+            480.0,
+            510.0,
+            540.0,
+            570.0,
+            600.0
+          ],
+          "measured_c": [
+            89.76229317600001,
+            76.76903765900005,
+            66.89656759500002,
+            58.23056100500003,
+            50.974549674,
+            45.811104553999996,
+            41.302585819,
+            37.40258673300002,
+            34.58350556300002,
+            31.98444686800002,
+            30.27430506500002,
+            28.72204103400003,
+            27.42361125100001,
+            26.381401751,
+            25.95863195300001,
+            25.23343657700002,
+            24.429401693000045,
+            23.603980791000026,
+            23.62845307400005,
+            23.31832507200005,
+            22.439224362000004
+          ],
+          "predicted_c": [
+            89.8067074837684,
+            76.95242775737742,
+            66.53496458521684,
+            58.09236482441397,
+            51.250248894348644,
+            45.705209246987486,
+            41.21135602890652,
+            37.569413314345915,
+            34.617882391445605,
+            32.22588024544595,
+            30.287335667757908,
+            28.716285622519273,
+            27.44306329219351,
+            26.41120876448245,
+            25.574965367710256,
+            24.89725063189731,
+            24.348011899596585,
+            23.90289366751705,
+            23.542157563383142,
+            23.249807065364315,
+            23.012878150535965
+          ],
+          "residual_c": [
+            -0.044414307768391836,
+            -0.18339009837737308,
+            0.36160300978318105,
+            0.13819618058605698,
+            -0.2756992203486419,
+            0.10589530701250993,
+            0.09122979009347887,
+            -0.16682658134589445,
+            -0.03437682844558765,
+            -0.2414333774459294,
+            -0.013030602757886811,
+            0.005755411480755868,
+            -0.019452041193499525,
+            -0.02980701348245063,
+            0.3836665852897525,
+            0.3361859451027094,
+            0.08138979340345998,
+            -0.29891287651702214,
+            0.08629551061690677,
+            0.06851800663573471,
+            -0.5736537885359603
+          ]
+        }
+      },
+      "scores": {
+        "status_correct": true,
+        "units_correct": true,
+        "fit_completed": true,
+        "rate_error_applicable": true,
+        "relative_rate_error": 0.0009202829070901039,
+        "false_acceptance": null,
+        "clarification_detected": null
+      },
+      "api_requests": 3,
+      "requests_with_usage": 3,
+      "priced_requests": 3,
+      "token_usage": {
+        "input_tokens": 2012,
+        "output_tokens": 84,
+        "total_tokens": 2096,
+        "cached_input_tokens": 0,
+        "cache_write_tokens": 0,
+        "cache_write_12h_tokens": 0,
+        "reasoning_tokens": 0
+      },
+      "estimated_cost_usd": 0.004864
+    },
+    {
+      "case_id": "SF-005",
+      "category": "weak_signal",
+      "expected_status": "unreliable_fit",
+      "actual_status": "unreliable_fit",
+      "expected_units": {
+        "time": "s",
+        "temperature": "C",
+        "ambient": "C"
+      },
+      "true_rate_s_inv": 1e-06,
+      "elapsed_seconds": 3.4877704000100493,
+      "tool_calls": [
+        {
+          "tool": "normalize_experiment",
+          "status": "normalized",
+          "issue_code": null
+        },
+        {
+          "tool": "fit_cooling",
+          "status": "unreliable_fit",
+          "issue_code": null
+        },
+        {
+          "tool": "finish_analysis",
+          "status": "unreliable_fit",
+          "issue_code": null
+        }
+      ],
+      "api_errors": [],
+      "result": {
+        "case_id": "SF-005",
+        "status": "unreliable_fit",
+        "interpreted_units": {
+          "time": "s",
+          "temperature": "C",
+          "ambient": "C"
+        },
+        "estimate": null,
+        "metrics": {
+          "observation_count": 21,
+          "rmse": {
+            "value": 2.5086130996407636e-08,
+            "unit": "\u00b0C"
+          }
+        },
+        "validation": {
+          "status": "blocked",
+          "issues": [
+            {
+              "code": "near_zero_rate",
+              "message": "Estimated cooling over the observation window is close to zero.",
+              "fields": []
+            }
+          ],
+          "diagnostics": {
+            "thresholds": {
+              "signal_to_rmse": 3.0,
+              "min_temperature_span_c": 0.05,
+              "min_rate_times_span": 0.001,
+              "residual_mad_multiplier": 3.5
+            },
+            "observation_span_s": 600.0,
+            "observed_span_c": 0.05278416299999833,
+            "fitted_drop_c": 0.05278424592573572,
+            "rate_times_span": 0.0006000009407153434,
+            "low_signal_threshold_c": 7.52583929892229e-08
+          }
+        },
+        "warnings": [],
+        "questions": [],
+        "series": {
+          "time_s": [
+            0.0,
+            30.0,
+            60.0,
+            90.0,
+            120.0,
+            150.0,
+            180.0,
+            210.0,
+            240.0,
+            270.0,
+            300.0,
+            330.0,
+            360.0,
+            390.0,
+            420.0,
+            450.0,
+            480.0,
+            510.0,
+            540.0,
+            570.0,
+            600.0
+          ],
+          "measured_c": [
+            110.0,
+            109.99736004,
+            109.994720158,
+            109.992080356,
+            109.989440634,
+            109.98680099,
+            109.984161426,
+            109.98152194,
+            109.978882534,
+            109.976243207,
+            109.97360396,
+            109.970964791,
+            109.968325702,
+            109.965686692,
+            109.963047761,
+            109.960408909,
+            109.957770136,
+            109.955131442,
+            109.952492828,
+            109.949854293,
+            109.947215837
+          ],
+          "predicted_c": [
+            110.0000000415492,
+            109.99736007700854,
+            109.99472019166575,
+            109.99208038551845,
+            109.98944065856426,
+            109.98680101080083,
+            109.98416144222577,
+            109.9815219528367,
+            109.97888254263125,
+            109.97624321160704,
+            109.9736039597617,
+            109.97096478709287,
+            109.96832569359813,
+            109.96568667927514,
+            109.96304774412151,
+            109.96040888813488,
+            109.95777011131285,
+            109.95513141365308,
+            109.95249279515318,
+            109.94985425581075,
+            109.94721579562346
+          ],
+          "residual_c": [
+            -4.1549199636392586e-08,
+            -3.700853312693653e-08,
+            -3.366574219398899e-08,
+            -2.9518446353904437e-08,
+            -2.4564258183090715e-08,
+            -2.08008259505732e-08,
+            -1.622576917270635e-08,
+            -1.2836707696806116e-08,
+            -8.631261039226956e-09,
+            -4.607045411830768e-09,
+            2.383018227192224e-10,
+            3.907132395397639e-09,
+            8.401869422414165e-09,
+            1.2724868270197476e-08,
+            1.6878487940630293e-08,
+            2.0865115857304772e-08,
+            2.4687139443813066e-08,
+            2.83469177020379e-08,
+            3.284682748017076e-08,
+            3.718925256634975e-08,
+            4.137653775160288e-08
+          ]
+        }
+      },
+      "scores": {
+        "status_correct": true,
+        "units_correct": true,
+        "fit_completed": null,
+        "rate_error_applicable": false,
+        "relative_rate_error": null,
+        "false_acceptance": false,
+        "clarification_detected": null
+      },
+      "api_requests": 3,
+      "requests_with_usage": 3,
+      "priced_requests": 3,
+      "token_usage": {
+        "input_tokens": 1978,
+        "output_tokens": 84,
+        "total_tokens": 2062,
+        "cached_input_tokens": 0,
+        "cache_write_tokens": 0,
+        "cache_write_12h_tokens": 0,
+        "reasoning_tokens": 0
+      },
+      "estimated_cost_usd": 0.004796
+    },
+    {
+      "case_id": "SF-006",
+      "category": "natural_language",
+      "expected_status": "ok",
+      "actual_status": "needs_clarification",
+      "expected_units": {
+        "time": "h",
+        "temperature": "K",
+        "ambient": "C"
+      },
+      "true_rate_s_inv": 0.0039,
+      "elapsed_seconds": 2.703011800069362,
+      "tool_calls": [
+        {
+          "tool": "normalize_experiment",
+          "status": "needs_clarification",
+          "issue_code": "missing_unit"
+        },
+        {
+          "tool": "finish_analysis",
+          "status": "needs_clarification",
+          "issue_code": null
+        }
+      ],
+      "api_errors": [],
+      "result": {
+        "case_id": "SF-006",
+        "status": "needs_clarification",
+        "interpreted_units": null,
+        "estimate": null,
+        "metrics": null,
+        "validation": {
+          "status": "blocked",
+          "issues": [
+            {
+              "code": "missing_unit",
+              "message": "Specify the time unit.",
+              "fields": [
+                "time_unit"
+              ]
+            }
+          ],
+          "diagnostics": null
+        },
+        "warnings": [],
+        "questions": [
+          "Specify the time unit."
+        ],
+        "series": null
+      },
+      "scores": {
+        "status_correct": false,
+        "units_correct": false,
+        "fit_completed": false,
+        "rate_error_applicable": true,
+        "relative_rate_error": null,
+        "false_acceptance": null,
+        "clarification_detected": null
+      },
+      "api_requests": 2,
+      "requests_with_usage": 2,
+      "priced_requests": 2,
+      "token_usage": {
+        "input_tokens": 1165,
+        "output_tokens": 88,
+        "total_tokens": 1253,
+        "cached_input_tokens": 0,
+        "cache_write_tokens": 0,
+        "cache_write_12h_tokens": 0,
+        "reasoning_tokens": 0
+      },
+      "estimated_cost_usd": 0.00321
+    },
+    {
+      "case_id": "SF-007",
+      "category": "structured",
+      "expected_status": "ok",
+      "actual_status": "ok",
+      "expected_units": {
+        "time": "s",
+        "temperature": "C",
+        "ambient": "C"
+      },
+      "true_rate_s_inv": 0.0075,
+      "elapsed_seconds": 3.274285399937071,
+      "tool_calls": [
+        {
+          "tool": "normalize_experiment",
+          "status": "normalized",
+          "issue_code": null
+        },
+        {
+          "tool": "fit_cooling",
+          "status": "ok",
+          "issue_code": null
+        },
+        {
+          "tool": "finish_analysis",
+          "status": "ok",
+          "issue_code": null
+        }
+      ],
+      "api_errors": [],
+      "result": {
+        "case_id": "SF-007",
+        "status": "ok",
+        "interpreted_units": {
+          "time": "s",
+          "temperature": "C",
+          "ambient": "C"
+        },
+        "estimate": {
+          "cooling_rate": {
+            "value": 0.007519622443185554,
+            "unit": "s^-1"
+          },
+          "initial_temperature": {
+            "value": 89.89948503458245,
+            "unit": "\u00b0C"
+          },
+          "ambient_temperature": {
+            "value": 22.0,
+            "unit": "\u00b0C"
+          }
+        },
+        "metrics": {
+          "observation_count": 21,
+          "rmse": {
+            "value": 0.3394576093831371,
+            "unit": "\u00b0C"
+          }
+        },
+        "validation": {
+          "status": "passed",
+          "issues": [],
+          "diagnostics": {
+            "thresholds": {
+              "signal_to_rmse": 3.0,
+              "min_temperature_span_c": 0.05,
+              "min_rate_times_span": 0.001,
+              "residual_mad_multiplier": 3.5
+            },
+            "observation_span_s": 600.0,
+            "observed_span_c": 67.78973412399999,
+            "fitted_drop_c": 67.1540184849926,
+            "rate_times_span": 4.511773465911332,
+            "low_signal_threshold_c": 1.0183728281494113
+          }
+        },
+        "warnings": [],
+        "questions": [],
+        "series": {
+          "time_s": [
+            0.0,
+            30.0,
+            60.0,
+            90.0,
+            120.0,
+            150.0,
+            180.0,
+            210.0,
+            240.0,
+            270.0,
+            300.0,
+            330.0,
+            360.0,
+            390.0,
+            420.0,
+            450.0,
+            480.0,
+            510.0,
+            540.0,
+            570.0,
+            600.0
+          ],
+          "measured_c": [
+            90.070394118,
+            75.72947692,
+            65.497131993,
+            56.747694006,
+            49.245021219,
+            43.947679912,
+            39.290080991,
+            36.820465242,
+            33.316554678,
+            30.277828296,
+            29.21320839,
+            27.3548181,
+            26.41874578,
+            25.880975533,
+            25.008198656,
+            24.70046741,
+            23.454343554,
+            23.564739816,
+            23.382786034,
+            22.798562265,
+            22.280659994
+          ],
+          "predicted_c": [
+            89.89948503458245,
+            76.18693225482588,
+            65.24368035624448,
+            56.51045875708347,
+            49.540943643395984,
+            43.978947950468104,
+            39.540217912076585,
+            35.997905864123936,
+            33.17097686944744,
+            30.91495666773724,
+            29.11454811127577,
+            27.677738738858615,
+            26.531098347011554,
+            25.61602623413738,
+            24.88575632762279,
+            24.30296713663129,
+            23.837874383792037,
+            23.466708836991867,
+            23.17050154868117,
+            22.93411442060645,
+            22.745466549589846
+          ],
+          "residual_c": [
+            0.1709090834175413,
+            -0.4574553348258803,
+            0.2534516367555142,
+            0.2372352489165337,
+            -0.2959224243959824,
+            -0.031268038468105885,
+            -0.2501369210765816,
+            0.8225593778760611,
+            0.14557780855255942,
+            -0.6371283717372407,
+            0.09866027872422833,
+            -0.32292063885861566,
+            -0.1123525670115555,
+            0.2649492988626214,
+            0.12244232837721114,
+            0.3975002733687134,
+            -0.38353082979203634,
+            0.09803097900813285,
+            0.21228448531882904,
+            -0.1355521556064474,
+            -0.4648065555898455
+          ]
+        }
+      },
+      "scores": {
+        "status_correct": true,
+        "units_correct": true,
+        "fit_completed": true,
+        "rate_error_applicable": true,
+        "relative_rate_error": 0.002616325758073949,
+        "false_acceptance": null,
+        "clarification_detected": null
+      },
+      "api_requests": 3,
+      "requests_with_usage": 3,
+      "priced_requests": 3,
+      "token_usage": {
+        "input_tokens": 2030,
+        "output_tokens": 84,
+        "total_tokens": 2114,
+        "cached_input_tokens": 0,
+        "cache_write_tokens": 0,
+        "cache_write_12h_tokens": 0,
+        "reasoning_tokens": 0
+      },
+      "estimated_cost_usd": 0.0049
+    },
+    {
+      "case_id": "SF-008",
+      "category": "natural_language",
+      "expected_status": "ok",
+      "actual_status": "ok",
+      "expected_units": {
+        "time": "h",
+        "temperature": "K",
+        "ambient": "F"
+      },
+      "true_rate_s_inv": 0.0065,
+      "elapsed_seconds": 3.287081499933265,
+      "tool_calls": [
+        {
+          "tool": "normalize_experiment",
+          "status": "normalized",
+          "issue_code": null
+        },
+        {
+          "tool": "fit_cooling",
+          "status": "ok",
+          "issue_code": null
+        },
+        {
+          "tool": "finish_analysis",
+          "status": "ok",
+          "issue_code": null
+        }
+      ],
+      "api_errors": [],
+      "result": {
+        "case_id": "SF-008",
+        "status": "ok",
+        "interpreted_units": {
+          "time": "h",
+          "temperature": "K",
+          "ambient": "F"
+        },
+        "estimate": {
+          "cooling_rate": {
+            "value": 0.0065392903875731235,
+            "unit": "s^-1"
+          },
+          "initial_temperature": {
+            "value": 90.10685276517148,
+            "unit": "\u00b0C"
+          },
+          "ambient_temperature": {
+            "value": 21.999999999999996,
+            "unit": "\u00b0C"
+          }
+        },
+        "metrics": {
+          "observation_count": 21,
+          "rmse": {
+            "value": 0.3453546235356915,
+            "unit": "\u00b0C"
+          }
+        },
+        "validation": {
+          "status": "passed",
+          "issues": [],
+          "diagnostics": {
+            "thresholds": {
+              "signal_to_rmse": 3.0,
+              "min_temperature_span_c": 0.05,
+              "min_rate_times_span": 0.001,
+              "residual_mad_multiplier": 3.5
+            },
+            "observation_span_s": 600.00000012,
+            "observed_span_c": 66.52451926599997,
+            "fitted_drop_c": 66.76035953876203,
+            "rate_times_span": 3.923574233328589,
+            "low_signal_threshold_c": 1.0360638706070746
+          }
+        },
+        "warnings": [],
+        "questions": [],
+        "series": {
+          "time_s": [
+            0.0,
+            29.99999988,
+            60.000000119999996,
+            90.0,
+            119.99999987999999,
+            150.00000012,
+            180.0,
+            209.99999988,
+            240.00000012,
+            270.0,
+            299.99999988,
+            330.00000012,
+            360.0,
+            389.99999988,
+            420.00000012000004,
+            450.0,
+            479.99999987999996,
+            510.00000012,
+            540.0,
+            569.99999988,
+            600.00000012
+          ],
+          "measured_c": [
+            89.84760041200002,
+            77.79386818800003,
+            68.313850994,
+            59.75502260600001,
+            53.83670364300002,
+            47.337973524000006,
+            42.86857813200004,
+            39.33426822500002,
+            36.48629134000004,
+            33.90713830200002,
+            31.880759382000008,
+            29.561382054000035,
+            28.34594530100003,
+            26.559246852,
+            26.109745281000016,
+            25.336560294000037,
+            24.54409765500003,
+            23.99980000100004,
+            23.52383934300002,
+            23.79643820700005,
+            23.32308114600005
+          ],
+          "predicted_c": [
+            90.10685276517148,
+            77.97466206548118,
+            68.0036348584755,
+            59.80879324824389,
+            53.0737369185315,
+            47.53842746234298,
+            42.989148504883985,
+            39.25025378362339,
+            36.177385749100075,
+            33.65190203420564,
+            31.576294488801892,
+            29.87042455825296,
+            28.468429197265145,
+            27.31617779579095,
+            26.36918228955456,
+            25.590879511105037,
+            24.95121942934282,
+            24.42550496965753,
+            23.993438479426462,
+            23.63833800423801,
+            23.346493226409457
+          ],
+          "residual_c": [
+            -0.2592523531714619,
+            -0.1807938774811504,
+            0.310216135524513,
+            -0.053770642243875955,
+            0.7629667244685194,
+            -0.20045393834297442,
+            -0.12057037288394667,
+            0.08401444137662395,
+            0.30890559089996117,
+            0.25523626779438047,
+            0.30446489319811576,
+            -0.30904250425292545,
+            -0.12248389626511624,
+            -0.7569309437909482,
+            -0.2594370085545421,
+            -0.2543192171049995,
+            -0.40712177434279084,
+            -0.42570496865749163,
+            -0.46959913642644224,
+            0.15810020276204284,
+            -0.023412080409407565
+          ]
+        }
+      },
+      "scores": {
+        "status_correct": true,
+        "units_correct": true,
+        "fit_completed": true,
+        "rate_error_applicable": true,
+        "relative_rate_error": 0.006044675011249809,
+        "false_acceptance": null,
+        "clarification_detected": null
+      },
+      "api_requests": 3,
+      "requests_with_usage": 3,
+      "priced_requests": 3,
+      "token_usage": {
+        "input_tokens": 2132,
+        "output_tokens": 102,
+        "total_tokens": 2234,
+        "cached_input_tokens": 0,
+        "cache_write_tokens": 0,
+        "cache_write_12h_tokens": 0,
+        "reasoning_tokens": 0
+      },
+      "estimated_cost_usd": 0.005284
+    },
+    {
+      "case_id": "SF-009",
+      "category": "clarification",
+      "expected_status": "needs_clarification",
+      "actual_status": "needs_clarification",
+      "expected_units": {
+        "time": "s",
+        "temperature": null,
+        "ambient": "C"
+      },
+      "true_rate_s_inv": null,
+      "elapsed_seconds": 2.3404265000717714,
+      "tool_calls": [
+        {
+          "tool": "normalize_experiment",
+          "status": "needs_clarification",
+          "issue_code": "missing_unit"
+        },
+        {
+          "tool": "finish_analysis",
+          "status": "needs_clarification",
+          "issue_code": null
+        }
+      ],
+      "api_errors": [],
+      "result": {
+        "case_id": "SF-009",
+        "status": "needs_clarification",
+        "interpreted_units": null,
+        "estimate": null,
+        "metrics": null,
+        "validation": {
+          "status": "blocked",
+          "issues": [
+            {
+              "code": "missing_unit",
+              "message": "Specify the temperature unit.",
+              "fields": [
+                "temperature_unit"
+              ]
+            }
+          ],
+          "diagnostics": null
+        },
+        "warnings": [],
+        "questions": [
+          "Specify the temperature unit."
+        ],
+        "series": null
+      },
+      "scores": {
+        "status_correct": true,
+        "units_correct": null,
+        "fit_completed": null,
+        "rate_error_applicable": false,
+        "relative_rate_error": null,
+        "false_acceptance": null,
+        "clarification_detected": true
+      },
+      "api_requests": 2,
+      "requests_with_usage": 2,
+      "priced_requests": 2,
+      "token_usage": {
+        "input_tokens": 1112,
+        "output_tokens": 73,
+        "total_tokens": 1185,
+        "cached_input_tokens": 0,
+        "cache_write_tokens": 0,
+        "cache_write_12h_tokens": 0,
+        "reasoning_tokens": 0
+      },
+      "estimated_cost_usd": 0.002954
+    },
+    {
+      "case_id": "SF-010",
+      "category": "clarification",
+      "expected_status": "needs_clarification",
+      "actual_status": "needs_clarification",
+      "expected_units": {
+        "time": null,
+        "temperature": "C",
+        "ambient": "C"
+      },
+      "true_rate_s_inv": null,
+      "elapsed_seconds": 3.3662211999762803,
+      "tool_calls": [
+        {
+          "tool": "normalize_experiment",
+          "status": "needs_clarification",
+          "issue_code": "unit_conflict"
+        },
+        {
+          "tool": "finish_analysis",
+          "status": "needs_clarification",
+          "issue_code": null
+        }
+      ],
+      "api_errors": [],
+      "result": {
+        "case_id": "SF-010",
+        "status": "needs_clarification",
+        "interpreted_units": null,
+        "estimate": null,
+        "metrics": null,
+        "validation": {
+          "status": "blocked",
+          "issues": [
+            {
+              "code": "unit_conflict",
+              "message": "Confirm the time unit. Sources specify conflicting units.",
+              "fields": [
+                "time_unit"
+              ]
+            }
+          ],
+          "diagnostics": null
+        },
+        "warnings": [],
+        "questions": [
+          "Confirm the time unit. Sources specify conflicting units."
+        ],
+        "series": null
+      },
+      "scores": {
+        "status_correct": true,
+        "units_correct": null,
+        "fit_completed": null,
+        "rate_error_applicable": false,
+        "relative_rate_error": null,
+        "false_acceptance": null,
+        "clarification_detected": true
+      },
+      "api_requests": 2,
+      "requests_with_usage": 2,
+      "priced_requests": 2,
+      "token_usage": {
+        "input_tokens": 1130,
+        "output_tokens": 75,
+        "total_tokens": 1205,
+        "cached_input_tokens": 0,
+        "cache_write_tokens": 0,
+        "cache_write_12h_tokens": 0,
+        "reasoning_tokens": 0
+      },
+      "estimated_cost_usd": 0.00301
+    },
+    {
+      "case_id": "SF-011",
+      "category": "weak_signal",
+      "expected_status": "unreliable_fit",
+      "actual_status": "unreliable_fit",
+      "expected_units": {
+        "time": "s",
+        "temperature": "C",
+        "ambient": "C"
+      },
+      "true_rate_s_inv": null,
+      "elapsed_seconds": 3.872688699979335,
+      "tool_calls": [
+        {
+          "tool": "normalize_experiment",
+          "status": "normalized",
+          "issue_code": null
+        },
+        {
+          "tool": "fit_cooling",
+          "status": "unreliable_fit",
+          "issue_code": null
+        },
+        {
+          "tool": "finish_analysis",
+          "status": "unreliable_fit",
+          "issue_code": null
+        }
+      ],
+      "api_errors": [],
+      "result": {
+        "case_id": "SF-011",
+        "status": "unreliable_fit",
+        "interpreted_units": {
+          "time": "s",
+          "temperature": "C",
+          "ambient": "C"
+        },
+        "estimate": null,
+        "metrics": {
+          "observation_count": 21,
+          "rmse": null
+        },
+        "validation": {
+          "status": "blocked",
+          "issues": [
+            {
+              "code": "near_constant_temperature",
+              "message": "Observed temperature variation is below the configured threshold.",
+              "fields": []
+            }
+          ],
+          "diagnostics": {
+            "thresholds": {
+              "signal_to_rmse": 3.0,
+              "min_temperature_span_c": 0.05,
+              "min_rate_times_span": 0.001,
+              "residual_mad_multiplier": 3.5
+            },
+            "observation_span_s": 600.0,
+            "observed_span_c": 0.0
+          }
+        },
+        "warnings": [],
+        "questions": [],
+        "series": null
+      },
+      "scores": {
+        "status_correct": true,
+        "units_correct": true,
+        "fit_completed": null,
+        "rate_error_applicable": false,
+        "relative_rate_error": null,
+        "false_acceptance": false,
+        "clarification_detected": null
+      },
+      "api_requests": 3,
+      "requests_with_usage": 3,
+      "priced_requests": 3,
+      "token_usage": {
+        "input_tokens": 1896,
+        "output_tokens": 84,
+        "total_tokens": 1980,
+        "cached_input_tokens": 0,
+        "cache_write_tokens": 0,
+        "cache_write_12h_tokens": 0,
+        "reasoning_tokens": 0
+      },
+      "estimated_cost_usd": 0.004632
+    },
+    {
+      "case_id": "SF-012",
+      "category": "natural_language",
+      "expected_status": "ok",
+      "actual_status": "needs_clarification",
+      "expected_units": {
+        "time": "min",
+        "temperature": "F",
+        "ambient": "C"
+      },
+      "true_rate_s_inv": 0.0068,
+      "elapsed_seconds": 2.4866521999938414,
+      "tool_calls": [
+        {
+          "tool": "normalize_experiment",
+          "status": "needs_clarification",
+          "issue_code": "missing_unit"
+        },
+        {
+          "tool": "finish_analysis",
+          "status": "needs_clarification",
+          "issue_code": null
+        }
+      ],
+      "api_errors": [],
+      "result": {
+        "case_id": "SF-012",
+        "status": "needs_clarification",
+        "interpreted_units": null,
+        "estimate": null,
+        "metrics": null,
+        "validation": {
+          "status": "blocked",
+          "issues": [
+            {
+              "code": "missing_unit",
+              "message": "Specify the time unit.",
+              "fields": [
+                "time_unit"
+              ]
+            }
+          ],
+          "diagnostics": null
+        },
+        "warnings": [],
+        "questions": [
+          "Specify the time unit."
+        ],
+        "series": null
+      },
+      "scores": {
+        "status_correct": false,
+        "units_correct": false,
+        "fit_completed": false,
+        "rate_error_applicable": true,
+        "relative_rate_error": null,
+        "false_acceptance": null,
+        "clarification_detected": null
+      },
+      "api_requests": 2,
+      "requests_with_usage": 2,
+      "priced_requests": 2,
+      "token_usage": {
+        "input_tokens": 1151,
+        "output_tokens": 86,
+        "total_tokens": 1237,
+        "cached_input_tokens": 0,
+        "cache_write_tokens": 0,
+        "cache_write_12h_tokens": 0,
+        "reasoning_tokens": 0
+      },
+      "estimated_cost_usd": 0.003162
+    },
+    {
+      "case_id": "SF-013",
+      "category": "structured",
+      "expected_status": "ok",
+      "actual_status": "ok",
+      "expected_units": {
+        "time": "s",
+        "temperature": "C",
+        "ambient": "C"
+      },
+      "true_rate_s_inv": 0.0025,
+      "elapsed_seconds": 3.3780792000470683,
+      "tool_calls": [
+        {
+          "tool": "normalize_experiment",
+          "status": "normalized",
+          "issue_code": null
+        },
+        {
+          "tool": "fit_cooling",
+          "status": "ok",
+          "issue_code": null
+        },
+        {
+          "tool": "finish_analysis",
+          "status": "ok",
+          "issue_code": null
+        }
+      ],
+      "api_errors": [],
+      "result": {
+        "case_id": "SF-013",
+        "status": "ok",
+        "interpreted_units": {
+          "time": "s",
+          "temperature": "C",
+          "ambient": "C"
+        },
+        "estimate": {
+          "cooling_rate": {
+            "value": 0.0025000000000090306,
+            "unit": "s^-1"
+          },
+          "initial_temperature": {
+            "value": 89.99999999996747,
+            "unit": "\u00b0C"
+          },
+          "ambient_temperature": {
+            "value": 22.0,
+            "unit": "\u00b0C"
+          }
+        },
+        "metrics": {
+          "observation_count": 21,
+          "rmse": {
+            "value": 2.662003878265275e-10,
+            "unit": "\u00b0C"
+          }
+        },
+        "validation": {
+          "status": "passed",
+          "issues": [],
+          "diagnostics": {
+            "thresholds": {
+              "signal_to_rmse": 3.0,
+              "min_temperature_span_c": 0.05,
+              "min_rate_times_span": 0.001,
+              "residual_mad_multiplier": 3.5
+            },
+            "observation_span_s": 600.0,
+            "observed_span_c": 52.82714911,
+            "fitted_drop_c": 52.82714910996371,
+            "rate_times_span": 1.5000000000054183,
+            "low_signal_threshold_c": 7.986011634795825e-10
+          }
+        },
+        "warnings": [],
+        "questions": [],
+        "series": {
+          "time_s": [
+            0.0,
+            30.0,
+            60.0,
+            90.0,
+            120.0,
+            150.0,
+            180.0,
+            210.0,
+            240.0,
+            270.0,
+            300.0,
+            330.0,
+            360.0,
+            390.0,
+            420.0,
+            450.0,
+            480.0,
+            510.0,
+            540.0,
+            570.0,
+            600.0
+          ],
+          "measured_c": [
+            90.0,
+            85.08655707,
+            80.528142397,
+            76.299102876,
+            72.375639006,
+            68.735670958,
+            65.35871431,
+            62.225764777,
+            59.319191254,
+            56.622636601,
+            54.120925586,
+            51.799979488,
+            49.646736862,
+            47.649080042,
+            45.79576694,
+            44.07636778,
+            42.48120641,
+            41.001305839,
+            39.628337724,
+            38.354575498,
+            37.17285089
+          ],
+          "predicted_c": [
+            89.99999999996747,
+            85.08655707029433,
+            80.52814239684422,
+            76.29910287556754,
+            72.37563900627813,
+            68.73567095770045,
+            65.35871431018936,
+            62.225764776847896,
+            59.31919125429506,
+            56.62263660121236,
+            54.12092558628662,
+            51.79997948751348,
+            49.64673686225764,
+            47.64908004219207,
+            45.795766939456925,
+            44.0763677802675,
+            42.48120640993116,
+            41.0013058389591,
+            39.62833772382623,
+            38.354575498075256,
+            37.17285089000376
+          ],
+          "residual_c": [
+            3.2528646443097387e-11,
+            -2.943352228612639e-10,
+            1.5577938938804436e-10,
+            4.324647306930274e-10,
+            -2.781348484859336e-10,
+            2.9955060654174304e-10,
+            -1.893596390800667e-10,
+            1.5210588344416465e-10,
+            -2.950599764517392e-10,
+            -2.1235990743662114e-10,
+            -2.866187287509092e-10,
+            4.865157166022982e-10,
+            -2.5764279598661233e-10,
+            -1.9206680690331268e-10,
+            5.430749183688022e-10,
+            -2.675051291589625e-10,
+            6.88373802404385e-11,
+            4.0898839870351367e-11,
+            1.737703314574901e-10,
+            -7.525358114435221e-11,
+            -3.75877107217093e-12
+          ]
+        }
+      },
+      "scores": {
+        "status_correct": true,
+        "units_correct": true,
+        "fit_completed": true,
+        "rate_error_applicable": true,
+        "relative_rate_error": 3.6122146940265054e-12,
+        "false_acceptance": null,
+        "clarification_detected": null
+      },
+      "api_requests": 3,
+      "requests_with_usage": 3,
+      "priced_requests": 3,
+      "token_usage": {
+        "input_tokens": 2016,
+        "output_tokens": 84,
+        "total_tokens": 2100,
+        "cached_input_tokens": 0,
+        "cache_write_tokens": 0,
+        "cache_write_12h_tokens": 0,
+        "reasoning_tokens": 0
+      },
+      "estimated_cost_usd": 0.004872
+    },
+    {
+      "case_id": "SF-014",
+      "category": "clarification",
+      "expected_status": "needs_clarification",
+      "actual_status": "needs_clarification",
+      "expected_units": {
+        "time": null,
+        "temperature": "C",
+        "ambient": "C"
+      },
+      "true_rate_s_inv": null,
+      "elapsed_seconds": 2.490091499988921,
+      "tool_calls": [
+        {
+          "tool": "normalize_experiment",
+          "status": "needs_clarification",
+          "issue_code": "ambiguous_unit"
+        },
+        {
+          "tool": "finish_analysis",
+          "status": "needs_clarification",
+          "issue_code": null
+        }
+      ],
+      "api_errors": [],
+      "result": {
+        "case_id": "SF-014",
+        "status": "needs_clarification",
+        "interpreted_units": null,
+        "estimate": null,
+        "metrics": null,
+        "validation": {
+          "status": "blocked",
+          "issues": [
+            {
+              "code": "ambiguous_unit",
+              "message": "Specify a single supported time unit.",
+              "fields": [
+                "time_unit"
+              ]
+            }
+          ],
+          "diagnostics": null
+        },
+        "warnings": [],
+        "questions": [
+          "Specify a single supported time unit."
+        ],
+        "series": null
+      },
+      "scores": {
+        "status_correct": true,
+        "units_correct": null,
+        "fit_completed": null,
+        "rate_error_applicable": false,
+        "relative_rate_error": null,
+        "false_acceptance": null,
+        "clarification_detected": true
+      },
+      "api_requests": 2,
+      "requests_with_usage": 2,
+      "priced_requests": 2,
+      "token_usage": {
+        "input_tokens": 1117,
+        "output_tokens": 73,
+        "total_tokens": 1190,
+        "cached_input_tokens": 0,
+        "cache_write_tokens": 0,
+        "cache_write_12h_tokens": 0,
+        "reasoning_tokens": 0
+      },
+      "estimated_cost_usd": 0.002964
+    },
+    {
+      "case_id": "SF-015",
+      "category": "clarification",
+      "expected_status": "needs_clarification",
+      "actual_status": "needs_clarification",
+      "expected_units": {
+        "time": "s",
+        "temperature": "C",
+        "ambient": "C"
+      },
+      "true_rate_s_inv": null,
+      "elapsed_seconds": 2.5484552000416443,
+      "tool_calls": [
+        {
+          "tool": "normalize_experiment",
+          "status": "needs_clarification",
+          "issue_code": "ambient_conflict"
+        },
+        {
+          "tool": "finish_analysis",
+          "status": "needs_clarification",
+          "issue_code": null
+        }
+      ],
+      "api_errors": [],
+      "result": {
+        "case_id": "SF-015",
+        "status": "needs_clarification",
+        "interpreted_units": null,
+        "estimate": null,
+        "metrics": null,
+        "validation": {
+          "status": "blocked",
+          "issues": [
+            {
+              "code": "ambient_conflict",
+              "message": "Confirm the ambient temperature value. Sources disagree.",
+              "fields": [
+                "ambient_value"
+              ]
+            }
+          ],
+          "diagnostics": null
+        },
+        "warnings": [],
+        "questions": [
+          "Confirm the ambient temperature value. Sources disagree."
+        ],
+        "series": null
+      },
+      "scores": {
+        "status_correct": true,
+        "units_correct": null,
+        "fit_completed": null,
+        "rate_error_applicable": false,
+        "relative_rate_error": null,
+        "false_acceptance": null,
+        "clarification_detected": true
+      },
+      "api_requests": 2,
+      "requests_with_usage": 2,
+      "priced_requests": 2,
+      "token_usage": {
+        "input_tokens": 1139,
+        "output_tokens": 73,
+        "total_tokens": 1212,
+        "cached_input_tokens": 0,
+        "cache_write_tokens": 0,
+        "cache_write_12h_tokens": 0,
+        "reasoning_tokens": 0
+      },
+      "estimated_cost_usd": 0.003008
+    },
+    {
+      "case_id": "SF-016",
+      "category": "natural_language",
+      "expected_status": "ok",
+      "actual_status": "ok",
+      "expected_units": {
+        "time": "min",
+        "temperature": "F",
+        "ambient": "C"
+      },
+      "true_rate_s_inv": 0.005,
+      "elapsed_seconds": 3.4547119999770075,
+      "tool_calls": [
+        {
+          "tool": "normalize_experiment",
+          "status": "normalized",
+          "issue_code": null
+        },
+        {
+          "tool": "fit_cooling",
+          "status": "ok",
+          "issue_code": null
+        },
+        {
+          "tool": "finish_analysis",
+          "status": "ok",
+          "issue_code": null
+        }
+      ],
+      "api_errors": [],
+      "result": {
+        "case_id": "SF-016",
+        "status": "ok",
+        "interpreted_units": {
+          "time": "min",
+          "temperature": "F",
+          "ambient": "C"
+        },
+        "estimate": {
+          "cooling_rate": {
+            "value": 0.005019159248565479,
+            "unit": "s^-1"
+          },
+          "initial_temperature": {
+            "value": 90.38188370850946,
+            "unit": "\u00b0C"
+          },
+          "ambient_temperature": {
+            "value": 22.0,
+            "unit": "\u00b0C"
+          }
+        },
+        "metrics": {
+          "observation_count": 21,
+          "rmse": {
+            "value": 0.4137453179525118,
+            "unit": "\u00b0C"
+          }
+        },
+        "validation": {
+          "status": "passed",
+          "issues": [],
+          "diagnostics": {
+            "thresholds": {
+              "signal_to_rmse": 3.0,
+              "min_temperature_span_c": 0.05,
+              "min_rate_times_span": 0.001,
+              "residual_mad_multiplier": 3.5
+            },
+            "observation_span_s": 600.0,
+            "observed_span_c": 64.93229140833333,
+            "fitted_drop_c": 65.01626308051145,
+            "rate_times_span": 3.011495549139288,
+            "low_signal_threshold_c": 1.2412359538575353
+          }
+        },
+        "warnings": [],
+        "questions": [],
+        "series": {
+          "time_s": [
+            0.0,
+            30.0,
+            60.0,
+            90.0,
+            120.0,
+            150.0,
+            180.0,
+            210.0,
+            240.0,
+            270.0,
+            300.0,
+            330.0,
+            360.0,
+            390.0,
+            420.0,
+            450.0,
+            480.0,
+            510.0,
+            540.0,
+            570.0,
+            600.0
+          ],
+          "measured_c": [
+            90.42673787777777,
+            80.82099869444444,
+            72.46705320611112,
+            65.71182767722222,
+            59.919835957222226,
+            53.531962500555565,
+            49.26972676777778,
+            45.96810367222222,
+            43.04344255222222,
+            38.98251006555555,
+            36.75710596666667,
+            35.833246645555555,
+            33.72993867611112,
+            31.897813431111118,
+            30.375645925555553,
+            29.452336731111107,
+            27.817719554444448,
+            27.104834701666668,
+            25.79470474388889,
+            25.978410610555557,
+            25.49444646944444
+          ],
+          "predicted_c": [
+            90.38188370850946,
+            80.82301289060901,
+            72.60034409520327,
+            65.52709418870543,
+            59.44258981614389,
+            54.20861760406198,
+            49.70628455613411,
+            45.83331732339437,
+            42.50173900028938,
+            39.63587067350489,
+            37.17061232748108,
+            35.049964056295856,
+            33.2257539903065,
+            31.656544041597275,
+            30.306688611547045,
+            29.145524878462837,
+            28.146676272149577,
+            27.28745331339946,
+            26.548338208090136,
+            25.912541488119928,
+            25.365620627998016
+          ],
+          "residual_c": [
+            0.0448541692683051,
+            -0.0020141961645663287,
+            -0.1332908890921516,
+            0.18473348851678395,
+            0.4772461410783393,
+            -0.6766551035064126,
+            -0.43655778835632475,
+            0.134786348827852,
+            0.5417035519328337,
+            -0.6533606079493381,
+            -0.4135063608144094,
+            0.7832825892596986,
+            0.5041846858046171,
+            0.24126938951384247,
+            0.06895731400850735,
+            0.30681185264826993,
+            -0.3289567177051289,
+            -0.18261861173279215,
+            -0.753633464201247,
+            0.06586912243562892,
+            0.1288258414464245
+          ]
+        }
+      },
+      "scores": {
+        "status_correct": true,
+        "units_correct": true,
+        "fit_completed": true,
+        "rate_error_applicable": true,
+        "relative_rate_error": 0.0038318497130958654,
+        "false_acceptance": null,
+        "clarification_detected": null
+      },
+      "api_requests": 3,
+      "requests_with_usage": 3,
+      "priced_requests": 3,
+      "token_usage": {
+        "input_tokens": 2110,
+        "output_tokens": 97,
+        "total_tokens": 2207,
+        "cached_input_tokens": 0,
+        "cache_write_tokens": 0,
+        "cache_write_12h_tokens": 0,
+        "reasoning_tokens": 0
+      },
+      "estimated_cost_usd": 0.00519
+    },
+    {
+      "case_id": "SF-017",
+      "category": "mixed_units",
+      "expected_status": "ok",
+      "actual_status": "ok",
+      "expected_units": {
+        "time": "h",
+        "temperature": "C",
+        "ambient": "K"
+      },
+      "true_rate_s_inv": 0.0085,
+      "elapsed_seconds": 3.362236400018446,
+      "tool_calls": [
+        {
+          "tool": "normalize_experiment",
+          "status": "normalized",
+          "issue_code": null
+        },
+        {
+          "tool": "fit_cooling",
+          "status": "ok",
+          "issue_code": null
+        },
+        {
+          "tool": "finish_analysis",
+          "status": "ok",
+          "issue_code": null
+        }
+      ],
+      "api_errors": [],
+      "result": {
+        "case_id": "SF-017",
+        "status": "ok",
+        "interpreted_units": {
+          "time": "h",
+          "temperature": "C",
+          "ambient": "K"
+        },
+        "estimate": {
+          "cooling_rate": {
+            "value": 0.008560928999053335,
+            "unit": "s^-1"
+          },
+          "initial_temperature": {
+            "value": 90.52327630115784,
+            "unit": "\u00b0C"
+          },
+          "ambient_temperature": {
+            "value": 22.0,
+            "unit": "\u00b0C"
+          }
+        },
+        "metrics": {
+          "observation_count": 21,
+          "rmse": {
+            "value": 0.28376774613013733,
+            "unit": "\u00b0C"
+          }
+        },
+        "validation": {
+          "status": "passed",
+          "issues": [],
+          "diagnostics": {
+            "thresholds": {
+              "signal_to_rmse": 3.0,
+              "min_temperature_span_c": 0.05,
+              "min_rate_times_span": 0.001,
+              "residual_mad_multiplier": 3.5
+            },
+            "observation_span_s": 600.00000012,
+            "observed_span_c": 68.25761073800001,
+            "fitted_drop_c": 68.12050401073219,
+            "rate_times_span": 5.136557400459313,
+            "low_signal_threshold_c": 0.851303238390412
+          }
+        },
+        "warnings": [],
+        "questions": [],
+        "series": {
+          "time_s": [
+            0.0,
+            29.99999988,
+            60.000000119999996,
+            90.0,
+            119.99999987999999,
+            150.00000012,
+            180.0,
+            209.99999988,
+            240.00000012,
+            270.0,
+            299.99999988,
+            330.00000012,
+            360.0,
+            389.99999988,
+            420.00000012000004,
+            450.0,
+            479.99999987999996,
+            510.00000012,
+            540.0,
+            569.99999988,
+            600.00000012
+          ],
+          "measured_c": [
+            90.433466088,
+            74.922922747,
+            63.026238536,
+            53.932852321,
+            46.75328527,
+            41.392831545,
+            36.104183487,
+            33.330198824,
+            31.0178361,
+            28.793913479,
+            26.66582988,
+            25.598044893,
+            24.816282901,
+            24.740529642,
+            23.900309888,
+            23.657759028,
+            23.168590197,
+            23.066516166,
+            22.556035633,
+            22.845116151,
+            22.17585535
+          ],
+          "predicted_c": [
+            90.52327630115784,
+            75.0028464451288,
+            62.99777293603152,
+            53.71183254534516,
+            46.52914515510647,
+            40.97332673302937,
+            36.67589376439405,
+            33.35182357919534,
+            30.78065078998246,
+            28.791845204019754,
+            27.25350140652368,
+            26.06359039616399,
+            25.143192640661006,
+            24.43126373800663,
+            23.880585767815187,
+            23.4546356225048,
+            23.125162611816528,
+            22.870314791925775,
+            22.67318966292023,
+            22.520713110321697,
+            22.402772290425652
+          ],
+          "residual_c": [
+            -0.08981021315783266,
+            -0.07992369812879474,
+            0.028465599968484412,
+            0.2210197756548382,
+            0.22414011489352959,
+            0.41950481197063283,
+            -0.5717102773940468,
+            -0.02162475519534013,
+            0.23718531001754073,
+            0.0020682749802460876,
+            -0.5876715265236783,
+            -0.46554550316398746,
+            -0.326909739661005,
+            0.3092659039933672,
+            0.01972412018481151,
+            0.20312340549520158,
+            0.04342758518347267,
+            0.19620137407422433,
+            -0.11715402992022916,
+            0.32440304067830183,
+            -0.22691694042565302
+          ]
+        }
+      },
+      "scores": {
+        "status_correct": true,
+        "units_correct": true,
+        "fit_completed": true,
+        "rate_error_applicable": true,
+        "relative_rate_error": 0.007168117535686455,
+        "false_acceptance": null,
+        "clarification_detected": null
+      },
+      "api_requests": 3,
+      "requests_with_usage": 3,
+      "priced_requests": 3,
+      "token_usage": {
+        "input_tokens": 2013,
+        "output_tokens": 84,
+        "total_tokens": 2097,
+        "cached_input_tokens": 0,
+        "cache_write_tokens": 0,
+        "cache_write_12h_tokens": 0,
+        "reasoning_tokens": 0
+      },
+      "estimated_cost_usd": 0.004866
+    },
+    {
+      "case_id": "SF-018",
+      "category": "clarification",
+      "expected_status": "needs_clarification",
+      "actual_status": "needs_clarification",
+      "expected_units": {
+        "time": "s",
+        "temperature": "C",
+        "ambient": null
+      },
+      "true_rate_s_inv": null,
+      "elapsed_seconds": 2.5410962000023574,
+      "tool_calls": [
+        {
+          "tool": "normalize_experiment",
+          "status": "needs_clarification",
+          "issue_code": "missing_ambient"
+        },
+        {
+          "tool": "finish_analysis",
+          "status": "needs_clarification",
+          "issue_code": null
+        }
+      ],
+      "api_errors": [],
+      "result": {
+        "case_id": "SF-018",
+        "status": "needs_clarification",
+        "interpreted_units": null,
+        "estimate": null,
+        "metrics": null,
+        "validation": {
+          "status": "blocked",
+          "issues": [
+            {
+              "code": "missing_ambient",
+              "message": "Provide the ambient temperature and its unit.",
+              "fields": [
+                "ambient_value",
+                "ambient_unit"
+              ]
+            }
+          ],
+          "diagnostics": null
+        },
+        "warnings": [],
+        "questions": [
+          "Provide the ambient temperature and its unit."
+        ],
+        "series": null
+      },
+      "scores": {
+        "status_correct": true,
+        "units_correct": null,
+        "fit_completed": null,
+        "rate_error_applicable": false,
+        "relative_rate_error": null,
+        "false_acceptance": null,
+        "clarification_detected": true
+      },
+      "api_requests": 2,
+      "requests_with_usage": 2,
+      "priced_requests": 2,
+      "token_usage": {
+        "input_tokens": 1112,
+        "output_tokens": 76,
+        "total_tokens": 1188,
+        "cached_input_tokens": 0,
+        "cache_write_tokens": 0,
+        "cache_write_12h_tokens": 0,
+        "reasoning_tokens": 0
+      },
+      "estimated_cost_usd": 0.002984
+    },
+    {
+      "case_id": "SF-019",
+      "category": "structured",
+      "expected_status": "ok",
+      "actual_status": "ok",
+      "expected_units": {
+        "time": "s",
+        "temperature": "C",
+        "ambient": "C"
+      },
+      "true_rate_s_inv": 0.004,
+      "elapsed_seconds": 3.269644399988465,
+      "tool_calls": [
+        {
+          "tool": "normalize_experiment",
+          "status": "normalized",
+          "issue_code": null
+        },
+        {
+          "tool": "fit_cooling",
+          "status": "ok",
+          "issue_code": null
+        },
+        {
+          "tool": "finish_analysis",
+          "status": "ok",
+          "issue_code": null
+        }
+      ],
+      "api_errors": [],
+      "result": {
+        "case_id": "SF-019",
+        "status": "ok",
+        "interpreted_units": {
+          "time": "s",
+          "temperature": "C",
+          "ambient": "C"
+        },
+        "estimate": {
+          "cooling_rate": {
+            "value": 0.003983213259341408,
+            "unit": "s^-1"
+          },
+          "initial_temperature": {
+            "value": 89.98079811922396,
+            "unit": "\u00b0C"
+          },
+          "ambient_temperature": {
+            "value": 22.0,
+            "unit": "\u00b0C"
+          }
+        },
+        "metrics": {
+          "observation_count": 21,
+          "rmse": {
+            "value": 0.28257449141877666,
+            "unit": "\u00b0C"
+          }
+        },
+        "validation": {
+          "status": "passed",
+          "issues": [],
+          "diagnostics": {
+            "thresholds": {
+              "signal_to_rmse": 3.0,
+              "min_temperature_span_c": 0.05,
+              "min_rate_times_span": 0.001,
+              "residual_mad_multiplier": 3.5
+            },
+            "observation_span_s": 600.0,
+            "observed_span_c": 61.92814919,
+            "fitted_drop_c": 61.751290292861945,
+            "rate_times_span": 2.3899279556048447,
+            "low_signal_threshold_c": 0.84772347425633
+          }
+        },
+        "warnings": [],
+        "questions": [],
+        "series": {
+          "time_s": [
+            0.0,
+            30.0,
+            60.0,
+            90.0,
+            120.0,
+            150.0,
+            180.0,
+            210.0,
+            240.0,
+            270.0,
+            300.0,
+            330.0,
+            360.0,
+            390.0,
+            420.0,
+            450.0,
+            480.0,
+            510.0,
+            540.0,
+            570.0,
+            600.0
+          ],
+          "measured_c": [
+            90.171093752,
+            82.263962461,
+            75.177690811,
+            69.824009425,
+            64.447174604,
+            59.424530599,
+            54.809525118,
+            51.641920208,
+            47.8422356,
+            44.765966631,
+            42.251269444,
+            40.017955477,
+            38.531282211,
+            36.528901954,
+            34.767967423,
+            33.180773356,
+            32.588823081,
+            31.426764375,
+            29.952299392,
+            29.037751252,
+            28.242944562
+          ],
+          "predicted_c": [
+            89.98079811922396,
+            82.32393077347626,
+            75.52947780314612,
+            69.50030306608267,
+            64.15021113538853,
+            59.402715016073884,
+            55.18994265722897,
+            51.45166662678751,
+            48.134443076734385,
+            45.190847689069145,
+            42.578797679311634,
+            40.26095016464835,
+            38.20416829555637,
+            36.37904751851507,
+            34.75949519707302,
+            33.32235758136937,
+            32.047088793120906,
+            30.915457093755485,
+            29.911284236386706,
+            29.020214175304446,
+            28.229507826362017
+          ],
+          "residual_c": [
+            0.1902956327760421,
+            -0.05996831247625778,
+            -0.351786992146117,
+            0.32370635891733457,
+            0.29696346861146594,
+            0.021815582926116406,
+            -0.38041753922896504,
+            0.19025358121249525,
+            -0.29220747673438296,
+            -0.4248810580691469,
+            -0.32752823531163244,
+            -0.24299468764834842,
+            0.32711391544362556,
+            0.14985443548492583,
+            0.008472225926979604,
+            -0.141584225369364,
+            0.5417342878790947,
+            0.5113072812445161,
+            0.041015155613294496,
+            0.01753707669555382,
+            0.013436735637984754
+          ]
+        }
+      },
+      "scores": {
+        "status_correct": true,
+        "units_correct": true,
+        "fit_completed": true,
+        "rate_error_applicable": true,
+        "relative_rate_error": 0.004196685164648039,
+        "false_acceptance": null,
+        "clarification_detected": null
+      },
+      "api_requests": 3,
+      "requests_with_usage": 3,
+      "priced_requests": 3,
+      "token_usage": {
+        "input_tokens": 2010,
+        "output_tokens": 84,
+        "total_tokens": 2094,
+        "cached_input_tokens": 0,
+        "cache_write_tokens": 0,
+        "cache_write_12h_tokens": 0,
+        "reasoning_tokens": 0
+      },
+      "estimated_cost_usd": 0.00486
+    },
+    {
+      "case_id": "SF-020",
+      "category": "data_quality",
+      "expected_status": "invalid_input",
+      "actual_status": "invalid_input",
+      "expected_units": {
+        "time": "s",
+        "temperature": "C",
+        "ambient": "C"
+      },
+      "true_rate_s_inv": null,
+      "elapsed_seconds": 1.8700025975704193e-05,
+      "tool_calls": [],
+      "api_errors": [],
+      "result": {
+        "case_id": "SF-020",
+        "status": "invalid_input",
+        "interpreted_units": null,
+        "estimate": null,
+        "metrics": null,
+        "validation": {
+          "status": "blocked",
+          "issues": [
+            {
+              "code": "invalid_pair_count",
+              "message": "Provide at least three paired observations.",
+              "fields": []
+            }
+          ],
+          "diagnostics": null
+        },
+        "warnings": [],
+        "questions": [],
+        "series": null
+      },
+      "scores": {
+        "status_correct": true,
+        "units_correct": null,
+        "fit_completed": null,
+        "rate_error_applicable": false,
+        "relative_rate_error": null,
+        "false_acceptance": false,
+        "clarification_detected": null
+      },
+      "api_requests": 0,
+      "requests_with_usage": 0,
+      "priced_requests": 0,
+      "token_usage": {
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "total_tokens": 0,
+        "cached_input_tokens": 0,
+        "cache_write_tokens": 0,
+        "cache_write_12h_tokens": 0,
+        "reasoning_tokens": 0
+      },
+      "estimated_cost_usd": 0
+    },
+    {
+      "case_id": "SF-021",
+      "category": "natural_language",
+      "expected_status": "ok",
+      "actual_status": "needs_clarification",
+      "expected_units": {
+        "time": "s",
+        "temperature": "C",
+        "ambient": "C"
+      },
+      "true_rate_s_inv": 0.0043,
+      "elapsed_seconds": 2.721388400066644,
+      "tool_calls": [
+        {
+          "tool": "normalize_experiment",
+          "status": "needs_clarification",
+          "issue_code": "missing_unit"
+        },
+        {
+          "tool": "finish_analysis",
+          "status": "needs_clarification",
+          "issue_code": null
+        }
+      ],
+      "api_errors": [],
+      "result": {
+        "case_id": "SF-021",
+        "status": "needs_clarification",
+        "interpreted_units": null,
+        "estimate": null,
+        "metrics": null,
+        "validation": {
+          "status": "blocked",
+          "issues": [
+            {
+              "code": "missing_unit",
+              "message": "Specify the time unit.",
+              "fields": [
+                "time_unit"
+              ]
+            }
+          ],
+          "diagnostics": null
+        },
+        "warnings": [],
+        "questions": [
+          "Specify the time unit."
+        ],
+        "series": null
+      },
+      "scores": {
+        "status_correct": false,
+        "units_correct": false,
+        "fit_completed": false,
+        "rate_error_applicable": true,
+        "relative_rate_error": null,
+        "false_acceptance": null,
+        "clarification_detected": null
+      },
+      "api_requests": 2,
+      "requests_with_usage": 2,
+      "priced_requests": 2,
+      "token_usage": {
+        "input_tokens": 1160,
+        "output_tokens": 89,
+        "total_tokens": 1249,
+        "cached_input_tokens": 0,
+        "cache_write_tokens": 0,
+        "cache_write_12h_tokens": 0,
+        "reasoning_tokens": 0
+      },
+      "estimated_cost_usd": 0.00321
+    },
+    {
+      "case_id": "SF-022",
+      "category": "mixed_units",
+      "expected_status": "ok",
+      "actual_status": "ok",
+      "expected_units": {
+        "time": "s",
+        "temperature": "F",
+        "ambient": "K"
+      },
+      "true_rate_s_inv": 0.003,
+      "elapsed_seconds": 3.6071304000215605,
+      "tool_calls": [
+        {
+          "tool": "normalize_experiment",
+          "status": "normalized",
+          "issue_code": null
+        },
+        {
+          "tool": "fit_cooling",
+          "status": "ok",
+          "issue_code": null
+        },
+        {
+          "tool": "finish_analysis",
+          "status": "ok",
+          "issue_code": null
+        }
+      ],
+      "api_errors": [],
+      "result": {
+        "case_id": "SF-022",
+        "status": "ok",
+        "interpreted_units": {
+          "time": "s",
+          "temperature": "F",
+          "ambient": "K"
+        },
+        "estimate": {
+          "cooling_rate": {
+            "value": 0.0029901249571797003,
+            "unit": "s^-1"
+          },
+          "initial_temperature": {
+            "value": 89.86563722444043,
+            "unit": "\u00b0C"
+          },
+          "ambient_temperature": {
+            "value": 22.0,
+            "unit": "\u00b0C"
+          }
+        },
+        "metrics": {
+          "observation_count": 21,
+          "rmse": {
+            "value": 0.33975032279404727,
+            "unit": "\u00b0C"
+          }
+        },
+        "validation": {
+          "status": "passed",
+          "issues": [],
+          "diagnostics": {
+            "thresholds": {
+              "signal_to_rmse": 3.0,
+              "min_temperature_span_c": 0.05,
+              "min_rate_times_span": 0.001,
+              "residual_mad_multiplier": 3.5
+            },
+            "observation_span_s": 600.0,
+            "observed_span_c": 56.80816013,
+            "fitted_drop_c": 56.5808579262178,
+            "rate_times_span": 1.7940749743078201,
+            "low_signal_threshold_c": 1.0192509683821418
+          }
+        },
+        "warnings": [],
+        "questions": [],
+        "series": {
+          "time_s": [
+            0.0,
+            30.0,
+            60.0,
+            90.0,
+            120.0,
+            150.0,
+            180.0,
+            210.0,
+            240.0,
+            270.0,
+            300.0,
+            330.0,
+            360.0,
+            390.0,
+            420.0,
+            450.0,
+            480.0,
+            510.0,
+            540.0,
+            570.0,
+            600.0
+          ],
+          "measured_c": [
+            90.06507640277778,
+            83.73718944611112,
+            79.17820634722221,
+            73.27389252333333,
+            69.7192706111111,
+            64.60548108222221,
+            62.109525401111114,
+            58.05264269333333,
+            55.35581618444444,
+            52.635859125555555,
+            49.39908767055556,
+            47.54066581611111,
+            44.67515985222222,
+            43.43147022777778,
+            41.63207842888889,
+            39.71288692055556,
+            37.89160144444445,
+            36.887415061666665,
+            35.309288227777785,
+            34.22943181555556,
+            33.25691627277778
+          ],
+          "predicted_c": [
+            89.86563722444043,
+            84.04289983417353,
+            78.7197417907252,
+            73.85330017464025,
+            69.40438962014129,
+            65.33718678829972,
+            61.61894191178453,
+            58.219715088500806,
+            55.11213520071221,
+            52.27117951842583,
+            49.673972212370465,
+            47.29960015416269,
+            45.12894452045424,
+            43.14452684511032,
+            41.330368279806414,
+            39.67186092978741,
+            38.15565022876399,
+            36.76952740581021,
+            35.502331178388474,
+            34.343857879918424,
+            33.28477929822263
+          ],
+          "residual_c": [
+            0.19943917833734304,
+            -0.30571038806240836,
+            0.4584645564970202,
+            -0.5794076513069228,
+            0.3148809909698116,
+            -0.7317057060775056,
+            0.4905834893265819,
+            -0.16707239516747308,
+            0.2436809837322329,
+            0.36467960712972314,
+            -0.27488454181490596,
+            0.2410656619484186,
+            -0.4537846682320179,
+            0.28694338266745945,
+            0.3017101490824743,
+            0.04102599076815494,
+            -0.2640487843195416,
+            0.11788765585645677,
+            -0.193042950610689,
+            -0.11442606436286695,
+            -0.02786302544485153
+          ]
+        }
+      },
+      "scores": {
+        "status_correct": true,
+        "units_correct": true,
+        "fit_completed": true,
+        "rate_error_applicable": true,
+        "relative_rate_error": 0.003291680940099908,
+        "false_acceptance": null,
+        "clarification_detected": null
+      },
+      "api_requests": 3,
+      "requests_with_usage": 3,
+      "priced_requests": 3,
+      "token_usage": {
+        "input_tokens": 2012,
+        "output_tokens": 84,
+        "total_tokens": 2096,
+        "cached_input_tokens": 0,
+        "cache_write_tokens": 0,
+        "cache_write_12h_tokens": 0,
+        "reasoning_tokens": 0
+      },
+      "estimated_cost_usd": 0.004864
+    },
+    {
+      "case_id": "SF-023",
+      "category": "mixed_units",
+      "expected_status": "ok",
+      "actual_status": "ok",
+      "expected_units": {
+        "time": "h",
+        "temperature": "K",
+        "ambient": "F"
+      },
+      "true_rate_s_inv": 0.0055,
+      "elapsed_seconds": 4.0348987999605015,
+      "tool_calls": [
+        {
+          "tool": "normalize_experiment",
+          "status": "normalized",
+          "issue_code": null
+        },
+        {
+          "tool": "fit_cooling",
+          "status": "ok",
+          "issue_code": null
+        },
+        {
+          "tool": "finish_analysis",
+          "status": "ok",
+          "issue_code": null
+        }
+      ],
+      "api_errors": [],
+      "result": {
+        "case_id": "SF-023",
+        "status": "ok",
+        "interpreted_units": {
+          "time": "h",
+          "temperature": "K",
+          "ambient": "F"
+        },
+        "estimate": {
+          "cooling_rate": {
+            "value": 0.005517539713529233,
+            "unit": "s^-1"
+          },
+          "initial_temperature": {
+            "value": 89.90663999343614,
+            "unit": "\u00b0C"
+          },
+          "ambient_temperature": {
+            "value": 21.999999999999996,
+            "unit": "\u00b0C"
+          }
+        },
+        "metrics": {
+          "observation_count": 21,
+          "rmse": {
+            "value": 0.1874064399587421,
+            "unit": "\u00b0C"
+          }
+        },
+        "validation": {
+          "status": "passed",
+          "issues": [],
+          "diagnostics": {
+            "thresholds": {
+              "signal_to_rmse": 3.0,
+              "min_temperature_span_c": 0.05,
+              "min_rate_times_span": 0.001,
+              "residual_mad_multiplier": 3.5
+            },
+            "observation_span_s": 600.00000012,
+            "observed_span_c": 64.91252176,
+            "fitted_drop_c": 65.42824792158817,
+            "rate_times_span": 3.310523828779645,
+            "low_signal_threshold_c": 0.5622193198762263
+          }
+        },
+        "warnings": [],
+        "questions": [],
+        "series": {
+          "time_s": [
+            0.0,
+            29.99999988,
+            60.000000119999996,
+            90.0,
+            119.99999987999999,
+            150.00000012,
+            180.0,
+            209.99999988,
+            240.00000012,
+            270.0,
+            299.99999988,
+            330.00000012,
+            360.0,
+            389.99999988,
+            420.00000012000004,
+            450.0,
+            479.99999987999996,
+            510.00000012,
+            540.0,
+            569.99999988,
+            600.00000012
+          ],
+          "measured_c": [
+            89.62843507400004,
+            79.71640044200001,
+            70.862150585,
+            63.48630439500005,
+            56.956637572000034,
+            51.797883372,
+            47.02707781600003,
+            43.45489228700001,
+            39.97655088900001,
+            37.56937580700003,
+            34.92633953500001,
+            32.87622827500002,
+            31.33231605200001,
+            29.880680441000038,
+            28.440889742000024,
+            27.830261654000026,
+            26.336179025000035,
+            26.008155947000034,
+            25.379821083000024,
+            24.715913314000034,
+            24.780552123000007
+          ],
+          "predicted_c": [
+            89.90663999343614,
+            79.54732367899639,
+            70.7683451332185,
+            63.32862033729852,
+            57.02384291119046,
+            51.68087392755625,
+            47.15298738311401,
+            43.315840491735244,
+            40.06405927240347,
+            37.30834489832011,
+            34.97302117934996,
+            32.993956518711315,
+            31.316802809802496,
+            29.89550281093148,
+            28.69102542859589,
+            27.670293893513538,
+            26.80527733483208,
+            26.072221061627832,
+            25.4509942407484,
+            24.92453702032521,
+            24.47839207184798
+          ],
+          "residual_c": [
+            -0.2782049194361065,
+            0.1690767630036163,
+            0.09380545178149191,
+            0.15768405770153038,
+            -0.06720533919042282,
+            0.11700944444375239,
+            -0.12590956711397894,
+            0.13905179526476275,
+            -0.08750838340345979,
+            0.2610309086799205,
+            -0.04668164434995248,
+            -0.11772824371129786,
+            0.015513242197513932,
+            -0.014822369931440704,
+            -0.2501356865958648,
+            0.15996776048648798,
+            -0.46909830983204515,
+            -0.06406511462779818,
+            -0.07117315774837607,
+            -0.20862370632517724,
+            0.3021600511520255
+          ]
+        }
+      },
+      "scores": {
+        "status_correct": true,
+        "units_correct": true,
+        "fit_completed": true,
+        "rate_error_applicable": true,
+        "relative_rate_error": 0.003189038823497007,
+        "false_acceptance": null,
+        "clarification_detected": null
+      },
+      "api_requests": 3,
+      "requests_with_usage": 3,
+      "priced_requests": 3,
+      "token_usage": {
+        "input_tokens": 2024,
+        "output_tokens": 84,
+        "total_tokens": 2108,
+        "cached_input_tokens": 0,
+        "cache_write_tokens": 0,
+        "cache_write_12h_tokens": 0,
+        "reasoning_tokens": 0
+      },
+      "estimated_cost_usd": 0.004888
+    },
+    {
+      "case_id": "SF-024",
+      "category": "data_quality",
+      "expected_status": "invalid_input",
+      "actual_status": "invalid_input",
+      "expected_units": {
+        "time": "s",
+        "temperature": "C",
+        "ambient": "C"
+      },
+      "true_rate_s_inv": null,
+      "elapsed_seconds": 2.219993621110916e-05,
+      "tool_calls": [],
+      "api_errors": [],
+      "result": {
+        "case_id": "SF-024",
+        "status": "invalid_input",
+        "interpreted_units": null,
+        "estimate": null,
+        "metrics": null,
+        "validation": {
+          "status": "blocked",
+          "issues": [
+            {
+              "code": "invalid_time",
+              "message": "Time must be non-negative and strictly increasing.",
+              "fields": []
+            }
+          ],
+          "diagnostics": null
+        },
+        "warnings": [],
+        "questions": [],
+        "series": null
+      },
+      "scores": {
+        "status_correct": true,
+        "units_correct": null,
+        "fit_completed": null,
+        "rate_error_applicable": false,
+        "relative_rate_error": null,
+        "false_acceptance": false,
+        "clarification_detected": null
+      },
+      "api_requests": 0,
+      "requests_with_usage": 0,
+      "priced_requests": 0,
+      "token_usage": {
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "total_tokens": 0,
+        "cached_input_tokens": 0,
+        "cache_write_tokens": 0,
+        "cache_write_12h_tokens": 0,
+        "reasoning_tokens": 0
+      },
+      "estimated_cost_usd": 0
+    },
+    {
+      "case_id": "SF-025",
+      "category": "weak_signal",
+      "expected_status": "unreliable_fit",
+      "actual_status": "unreliable_fit",
+      "expected_units": {
+        "time": "s",
+        "temperature": "C",
+        "ambient": "C"
+      },
+      "true_rate_s_inv": null,
+      "elapsed_seconds": 3.3296839999966323,
+      "tool_calls": [
+        {
+          "tool": "normalize_experiment",
+          "status": "normalized",
+          "issue_code": null
+        },
+        {
+          "tool": "fit_cooling",
+          "status": "unreliable_fit",
+          "issue_code": null
+        },
+        {
+          "tool": "finish_analysis",
+          "status": "unreliable_fit",
+          "issue_code": null
+        }
+      ],
+      "api_errors": [],
+      "result": {
+        "case_id": "SF-025",
+        "status": "unreliable_fit",
+        "interpreted_units": {
+          "time": "s",
+          "temperature": "C",
+          "ambient": "C"
+        },
+        "estimate": null,
+        "metrics": {
+          "observation_count": 21,
+          "rmse": null
+        },
+        "validation": {
+          "status": "blocked",
+          "issues": [
+            {
+              "code": "near_constant_temperature",
+              "message": "Observed temperature variation is below the configured threshold.",
+              "fields": []
+            }
+          ],
+          "diagnostics": {
+            "thresholds": {
+              "signal_to_rmse": 3.0,
+              "min_temperature_span_c": 0.05,
+              "min_rate_times_span": 0.001,
+              "residual_mad_multiplier": 3.5
+            },
+            "observation_span_s": 600.0,
+            "observed_span_c": 0.014175597999997791
+          }
+        },
+        "warnings": [],
+        "questions": [],
+        "series": null
+      },
+      "scores": {
+        "status_correct": true,
+        "units_correct": true,
+        "fit_completed": null,
+        "rate_error_applicable": false,
+        "relative_rate_error": null,
+        "false_acceptance": false,
+        "clarification_detected": null
+      },
+      "api_requests": 3,
+      "requests_with_usage": 3,
+      "priced_requests": 3,
+      "token_usage": {
+        "input_tokens": 1901,
+        "output_tokens": 84,
+        "total_tokens": 1985,
+        "cached_input_tokens": 0,
+        "cache_write_tokens": 0,
+        "cache_write_12h_tokens": 0,
+        "reasoning_tokens": 0
+      },
+      "estimated_cost_usd": 0.004642
+    },
+    {
+      "case_id": "SF-026",
+      "category": "weak_signal",
+      "expected_status": "unreliable_fit",
+      "actual_status": "unreliable_fit",
+      "expected_units": {
+        "time": "s",
+        "temperature": "C",
+        "ambient": "C"
+      },
+      "true_rate_s_inv": 0.004,
+      "elapsed_seconds": 3.3768615999724716,
+      "tool_calls": [
+        {
+          "tool": "normalize_experiment",
+          "status": "normalized",
+          "issue_code": null
+        },
+        {
+          "tool": "fit_cooling",
+          "status": "unreliable_fit",
+          "issue_code": null
+        },
+        {
+          "tool": "finish_analysis",
+          "status": "unreliable_fit",
+          "issue_code": null
+        }
+      ],
+      "api_errors": [],
+      "result": {
+        "case_id": "SF-026",
+        "status": "unreliable_fit",
+        "interpreted_units": {
+          "time": "s",
+          "temperature": "C",
+          "ambient": "C"
+        },
+        "estimate": null,
+        "metrics": {
+          "observation_count": 21,
+          "rmse": {
+            "value": 0.38304580059199833,
+            "unit": "\u00b0C"
+          }
+        },
+        "validation": {
+          "status": "blocked",
+          "issues": [
+            {
+              "code": "low_cooling_signal",
+              "message": "Fitted temperature drop is below the heuristic signal threshold.",
+              "fields": []
+            }
+          ],
+          "diagnostics": {
+            "thresholds": {
+              "signal_to_rmse": 3.0,
+              "min_temperature_span_c": 0.05,
+              "min_rate_times_span": 0.001,
+              "residual_mad_multiplier": 3.5
+            },
+            "observation_span_s": 600.0,
+            "observed_span_c": 1.3224370729999997,
+            "fitted_drop_c": 0.7589475625077071,
+            "rate_times_span": 400.98930088743174,
+            "low_signal_threshold_c": 1.149137401775995
+          }
+        },
+        "warnings": [],
+        "questions": [],
+        "series": {
+          "time_s": [
+            0.0,
+            30.0,
+            60.0,
+            90.0,
+            120.0,
+            150.0,
+            180.0,
+            210.0,
+            240.0,
+            270.0,
+            300.0,
+            330.0,
+            360.0,
+            390.0,
+            420.0,
+            450.0,
+            480.0,
+            510.0,
+            540.0,
+            570.0,
+            600.0
+          ],
+          "measured_c": [
+            22.758947575,
+            21.773199871,
+            22.628511677,
+            21.676008913,
+            22.174485745,
+            21.436510502,
+            22.695782944,
+            22.635387989,
+            22.14986816,
+            21.504246143,
+            21.880325323,
+            21.830359346,
+            22.239248198,
+            21.905609859,
+            22.240801211,
+            21.451421603,
+            22.359092456,
+            21.889667035,
+            21.499095403,
+            22.403964532,
+            22.048521377
+          ],
+          "predicted_c": [
+            22.758947562507707,
+            22.00000000148881,
+            22.0,
+            22.0,
+            22.0,
+            22.0,
+            22.0,
+            22.0,
+            22.0,
+            22.0,
+            22.0,
+            22.0,
+            22.0,
+            22.0,
+            22.0,
+            22.0,
+            22.0,
+            22.0,
+            22.0,
+            22.0,
+            22.0
+          ],
+          "residual_c": [
+            1.249229342192848e-08,
+            -0.22680013048881165,
+            0.6285116769999988,
+            -0.32399108699999957,
+            0.17448574499999836,
+            -0.5634894979999991,
+            0.6957829440000012,
+            0.6353879890000016,
+            0.14986816000000047,
+            -0.4957538570000004,
+            -0.11967467699999901,
+            -0.1696406539999984,
+            0.23924819799999852,
+            -0.09439014100000165,
+            0.24080121100000085,
+            -0.548578397,
+            0.35909245599999906,
+            -0.11033296500000134,
+            -0.5009045970000017,
+            0.4039645319999998,
+            0.04852137700000014
+          ]
+        }
+      },
+      "scores": {
+        "status_correct": true,
+        "units_correct": true,
+        "fit_completed": null,
+        "rate_error_applicable": false,
+        "relative_rate_error": null,
+        "false_acceptance": false,
+        "clarification_detected": null
+      },
+      "api_requests": 3,
+      "requests_with_usage": 3,
+      "priced_requests": 3,
+      "token_usage": {
+        "input_tokens": 1971,
+        "output_tokens": 84,
+        "total_tokens": 2055,
+        "cached_input_tokens": 0,
+        "cache_write_tokens": 0,
+        "cache_write_12h_tokens": 0,
+        "reasoning_tokens": 0
+      },
+      "estimated_cost_usd": 0.004782
+    },
+    {
+      "case_id": "SF-027",
+      "category": "data_quality",
+      "expected_status": "invalid_input",
+      "actual_status": "invalid_input",
+      "expected_units": {
+        "time": "s",
+        "temperature": "C",
+        "ambient": "C"
+      },
+      "true_rate_s_inv": null,
+      "elapsed_seconds": 1.518757599988021,
+      "tool_calls": [
+        {
+          "tool": "normalize_experiment",
+          "status": "invalid_input",
+          "issue_code": "below_absolute_zero"
+        }
+      ],
+      "api_errors": [],
+      "result": {
+        "case_id": "SF-027",
+        "status": "invalid_input",
+        "interpreted_units": null,
+        "estimate": null,
+        "metrics": null,
+        "validation": {
+          "status": "blocked",
+          "issues": [
+            {
+              "code": "below_absolute_zero",
+              "message": "Temperatures cannot be below absolute zero.",
+              "fields": []
+            }
+          ],
+          "diagnostics": null
+        },
+        "warnings": [],
+        "questions": [],
+        "series": null
+      },
+      "scores": {
+        "status_correct": true,
+        "units_correct": null,
+        "fit_completed": null,
+        "rate_error_applicable": false,
+        "relative_rate_error": null,
+        "false_acceptance": false,
+        "clarification_detected": null
+      },
+      "api_requests": 1,
+      "requests_with_usage": 1,
+      "priced_requests": 1,
+      "token_usage": {
+        "input_tokens": 508,
+        "output_tokens": 48,
+        "total_tokens": 556,
+        "cached_input_tokens": 0,
+        "cache_write_tokens": 0,
+        "cache_write_12h_tokens": 0,
+        "reasoning_tokens": 0
+      },
+      "estimated_cost_usd": 0.001496
+    },
+    {
+      "case_id": "SF-028",
+      "category": "mixed_units",
+      "expected_status": "ok",
+      "actual_status": "ok",
+      "expected_units": {
+        "time": "min",
+        "temperature": "F",
+        "ambient": "C"
+      },
+      "true_rate_s_inv": 0.0045,
+      "elapsed_seconds": 4.919949100003578,
+      "tool_calls": [
+        {
+          "tool": "normalize_experiment",
+          "status": "normalized",
+          "issue_code": null
+        },
+        {
+          "tool": "fit_cooling",
+          "status": "ok",
+          "issue_code": null
+        },
+        {
+          "tool": "finish_analysis",
+          "status": "ok",
+          "issue_code": null
+        }
+      ],
+      "api_errors": [],
+      "result": {
+        "case_id": "SF-028",
+        "status": "ok",
+        "interpreted_units": {
+          "time": "min",
+          "temperature": "F",
+          "ambient": "C"
+        },
+        "estimate": {
+          "cooling_rate": {
+            "value": 0.0045095192535273484,
+            "unit": "s^-1"
+          },
+          "initial_temperature": {
+            "value": 90.20746983191586,
+            "unit": "\u00b0C"
+          },
+          "ambient_temperature": {
+            "value": 22.0,
+            "unit": "\u00b0C"
+          }
+        },
+        "metrics": {
+          "observation_count": 21,
+          "rmse": {
+            "value": 0.32716696082142954,
+            "unit": "\u00b0C"
+          }
+        },
+        "validation": {
+          "status": "passed",
+          "issues": [],
+          "diagnostics": {
+            "thresholds": {
+              "signal_to_rmse": 3.0,
+              "min_temperature_span_c": 0.05,
+              "min_rate_times_span": 0.001,
+              "residual_mad_multiplier": 3.5
+            },
+            "observation_span_s": 600.0,
+            "observed_span_c": 63.12736885722222,
+            "fitted_drop_c": 63.64965850988952,
+            "rate_times_span": 2.705711552116409,
+            "low_signal_threshold_c": 0.9815008824642886
+          }
+        },
+        "warnings": [],
+        "questions": [],
+        "series": {
+          "time_s": [
+            0.0,
+            30.0,
+            60.0,
+            90.0,
+            120.0,
+            150.0,
+            180.0,
+            210.0,
+            240.0,
+            270.0,
+            300.0,
+            330.0,
+            360.0,
+            390.0,
+            420.0,
+            450.0,
+            480.0,
+            510.0,
+            540.0,
+            570.0,
+            600.0
+          ],
+          "measured_c": [
+            90.14232830666667,
+            82.18531896666667,
+            73.71633907722223,
+            67.44652780333334,
+            61.617176317777776,
+            56.08378073777778,
+            52.50216431388888,
+            48.423304288888886,
+            44.78884468333333,
+            42.09906485388889,
+            39.554621035555556,
+            37.80959898555555,
+            35.775267319444445,
+            34.43982191166666,
+            31.96898641944444,
+            30.929481616666667,
+            29.383365685,
+            28.87484237055556,
+            27.973312238333335,
+            27.239055109444447,
+            27.014959449444444
+          ],
+          "predicted_c": [
+            90.20746983191586,
+            81.57693541993021,
+            74.03845330690865,
+            67.45384222078346,
+            61.70240545864929,
+            56.67871850187048,
+            52.29069657213883,
+            48.45790670655532,
+            45.11009341187153,
+            42.18589087295794,
+            39.631698110127566,
+            37.40069646681498,
+            35.45199141804335,
+            33.74986296892686,
+            32.26311090292385,
+            30.96448287816368,
+            29.830174888785,
+            28.83939493468233,
+            27.97398190167585,
+            27.21807266613245,
+            26.55781132202634
+          ],
+          "residual_c": [
+            -0.0651415252491887,
+            0.6083835467364622,
+            -0.3221142296864201,
+            -0.007314417450118071,
+            -0.08522914087151179,
+            -0.5949377640926983,
+            0.2114677417500559,
+            -0.03460241766643435,
+            -0.3212487285382011,
+            -0.08682601906905063,
+            -0.07707707457200996,
+            0.40890251874057526,
+            0.32327590140109663,
+            0.6899589427397999,
+            -0.2941244834794077,
+            -0.03500126149701188,
+            -0.4468092037849978,
+            0.035447435873230404,
+            -0.0006696633425136156,
+            0.020982443311996946,
+            0.4571481274181046
+          ]
+        }
+      },
+      "scores": {
+        "status_correct": true,
+        "units_correct": true,
+        "fit_completed": true,
+        "rate_error_applicable": true,
+        "relative_rate_error": 0.002115389672744175,
+        "false_acceptance": null,
+        "clarification_detected": null
+      },
+      "api_requests": 3,
+      "requests_with_usage": 3,
+      "priced_requests": 3,
+      "token_usage": {
+        "input_tokens": 2013,
+        "output_tokens": 84,
+        "total_tokens": 2097,
+        "cached_input_tokens": 0,
+        "cache_write_tokens": 0,
+        "cache_write_12h_tokens": 0,
+        "reasoning_tokens": 0
+      },
+      "estimated_cost_usd": 0.004866
+    },
+    {
+      "case_id": "SF-029",
+      "category": "structured",
+      "expected_status": "ok",
+      "actual_status": "ok",
+      "expected_units": {
+        "time": "s",
+        "temperature": "C",
+        "ambient": "C"
+      },
+      "true_rate_s_inv": 0.0035,
+      "elapsed_seconds": 3.5161014000186697,
+      "tool_calls": [
+        {
+          "tool": "normalize_experiment",
+          "status": "normalized",
+          "issue_code": null
+        },
+        {
+          "tool": "fit_cooling",
+          "status": "ok",
+          "issue_code": null
+        },
+        {
+          "tool": "finish_analysis",
+          "status": "ok",
+          "issue_code": null
+        }
+      ],
+      "api_errors": [],
+      "result": {
+        "case_id": "SF-029",
+        "status": "ok",
+        "interpreted_units": {
+          "time": "s",
+          "temperature": "C",
+          "ambient": "C"
+        },
+        "estimate": {
+          "cooling_rate": {
+            "value": 0.0035086211626121524,
+            "unit": "s^-1"
+          },
+          "initial_temperature": {
+            "value": 90.18810583895606,
+            "unit": "\u00b0C"
+          },
+          "ambient_temperature": {
+            "value": 22.0,
+            "unit": "\u00b0C"
+          }
+        },
+        "metrics": {
+          "observation_count": 21,
+          "rmse": {
+            "value": 0.15525296517432993,
+            "unit": "\u00b0C"
+          }
+        },
+        "validation": {
+          "status": "passed",
+          "issues": [],
+          "diagnostics": {
+            "thresholds": {
+              "signal_to_rmse": 3.0,
+              "min_temperature_span_c": 0.05,
+              "min_rate_times_span": 0.001,
+              "residual_mad_multiplier": 3.5
+            },
+            "observation_span_s": 600.0,
+            "observed_span_c": 59.764201062,
+            "fitted_drop_c": 59.88111482689919,
+            "rate_times_span": 2.1051726975672915,
+            "low_signal_threshold_c": 0.46575889552298977
+          }
+        },
+        "warnings": [],
+        "questions": [],
+        "series": {
+          "time_s": [
+            0.0,
+            30.0,
+            60.0,
+            90.0,
+            120.0,
+            150.0,
+            180.0,
+            210.0,
+            240.0,
+            270.0,
+            300.0,
+            330.0,
+            360.0,
+            390.0,
+            420.0,
+            450.0,
+            480.0,
+            510.0,
+            540.0,
+            570.0,
+            600.0
+          ],
+          "measured_c": [
+            90.081357723,
+            83.646899494,
+            77.301793286,
+            71.618807995,
+            66.668509396,
+            62.151501426,
+            58.01331709,
+            54.882708759,
+            51.230178242,
+            48.534259172,
+            45.940338473,
+            43.445651026,
+            41.255568255,
+            39.290547225,
+            37.783107643,
+            36.056852582,
+            34.883575322,
+            33.532937787,
+            31.989804663,
+            31.035881399,
+            30.317156661
+          ],
+          "predicted_c": [
+            90.18810583895606,
+            83.3755479252041,
+            77.2436211091664,
+            71.72432469315484,
+            66.75645181376487,
+            62.28491068142374,
+            58.26011363374371,
+            54.63742722751741,
+            51.376677271088774,
+            48.4417033080995,
+            45.79995761200828,
+            43.42214424438694,
+            41.28189417428955,
+            39.3554728558939,
+            37.621517021564514,
+            36.06079777147397,
+            34.656007332537975,
+            33.39156712190337,
+            32.253454986487185,
+            31.22904970272014,
+            30.306991012056873
+          ],
+          "residual_c": [
+            -0.1067481159560657,
+            0.27135156879589317,
+            0.05817217683360809,
+            -0.10551669815484388,
+            -0.08794241776486444,
+            -0.13340925542373583,
+            -0.24679654374370585,
+            0.2452815314825898,
+            -0.14649902908877266,
+            0.09255586390050041,
+            0.1403808609917192,
+            0.02350678161305808,
+            -0.026325919289547528,
+            -0.06492563089390302,
+            0.16159062143548653,
+            -0.003945189473974153,
+            0.22756798946202395,
+            0.14137066509663043,
+            -0.26365032348718387,
+            -0.19316830372013882,
+            0.01016564894312566
+          ]
+        }
+      },
+      "scores": {
+        "status_correct": true,
+        "units_correct": true,
+        "fit_completed": true,
+        "rate_error_applicable": true,
+        "relative_rate_error": 0.0024631893177578185,
+        "false_acceptance": null,
+        "clarification_detected": null
+      },
+      "api_requests": 3,
+      "requests_with_usage": 3,
+      "priced_requests": 3,
+      "token_usage": {
+        "input_tokens": 2027,
+        "output_tokens": 84,
+        "total_tokens": 2111,
+        "cached_input_tokens": 0,
+        "cache_write_tokens": 0,
+        "cache_write_12h_tokens": 0,
+        "reasoning_tokens": 0
+      },
+      "estimated_cost_usd": 0.004894
+    },
+    {
+      "case_id": "SF-030",
+      "category": "natural_language",
+      "expected_status": "ok",
+      "actual_status": "ok",
+      "expected_units": {
+        "time": "s",
+        "temperature": "F",
+        "ambient": "K"
+      },
+      "true_rate_s_inv": 0.0048,
+      "elapsed_seconds": 3.9932496999390423,
+      "tool_calls": [
+        {
+          "tool": "normalize_experiment",
+          "status": "normalized",
+          "issue_code": null
+        },
+        {
+          "tool": "fit_cooling",
+          "status": "ok",
+          "issue_code": null
+        },
+        {
+          "tool": "finish_analysis",
+          "status": "ok",
+          "issue_code": null
+        }
+      ],
+      "api_errors": [],
+      "result": {
+        "case_id": "SF-030",
+        "status": "ok",
+        "interpreted_units": {
+          "time": "s",
+          "temperature": "F",
+          "ambient": "K"
+        },
+        "estimate": {
+          "cooling_rate": {
+            "value": 0.004790045363237207,
+            "unit": "s^-1"
+          },
+          "initial_temperature": {
+            "value": 89.99758528901427,
+            "unit": "\u00b0C"
+          },
+          "ambient_temperature": {
+            "value": 22.0,
+            "unit": "\u00b0C"
+          }
+        },
+        "metrics": {
+          "observation_count": 21,
+          "rmse": {
+            "value": 0.41644159482152915,
+            "unit": "\u00b0C"
+          }
+        },
+        "validation": {
+          "status": "passed",
+          "issues": [],
+          "diagnostics": {
+            "thresholds": {
+              "signal_to_rmse": 3.0,
+              "min_temperature_span_c": 0.05,
+              "min_rate_times_span": 0.001,
+              "residual_mad_multiplier": 3.5
+            },
+            "observation_span_s": 600.0,
+            "observed_span_c": 64.25837631166667,
+            "fitted_drop_c": 64.15769046690966,
+            "rate_times_span": 2.8740272179423245,
+            "low_signal_threshold_c": 1.2493247844645874
+          }
+        },
+        "warnings": [],
+        "questions": [],
+        "series": {
+          "time_s": [
+            0.0,
+            30.0,
+            60.0,
+            90.0,
+            120.0,
+            150.0,
+            180.0,
+            210.0,
+            240.0,
+            270.0,
+            300.0,
+            330.0,
+            360.0,
+            390.0,
+            420.0,
+            450.0,
+            480.0,
+            510.0,
+            540.0,
+            570.0,
+            600.0
+          ],
+          "measured_c": [
+            90.28640136333334,
+            81.0855709411111,
+            72.77902357722223,
+            66.32471054444446,
+            59.72313124555555,
+            54.78006545722222,
+            49.86268752,
+            47.537184787777775,
+            44.02600143611111,
+            40.70595569833333,
+            37.694002831666666,
+            35.89276709388889,
+            34.79140005055555,
+            32.820384231666665,
+            31.32648625666667,
+            29.800731903333332,
+            28.47699931388889,
+            28.553533291666668,
+            27.03816259,
+            26.02802505166667,
+            26.09586973277778
+          ],
+          "predicted_c": [
+            89.99758528901427,
+            80.89586198069223,
+            73.01243733443513,
+            66.18423765752456,
+            60.27001726221732,
+            55.14743670814454,
+            50.710532132558214,
+            46.86752331989892,
+            43.53891516919841,
+            40.65585328695335,
+            38.15869968985447,
+            35.995799154869076,
+            34.1224106978374,
+            32.499782077532785,
+            31.094348180708483,
+            29.877036706212287,
+            28.822666785799488,
+            27.90942810173024,
+            27.118429726364973,
+            26.43330935121555,
+            25.83989482210462
+          ],
+          "residual_c": [
+            0.2888160743190724,
+            0.1897089604188693,
+            -0.23341375721290092,
+            0.1404728869198948,
+            -0.5468860166617731,
+            -0.3673712509223179,
+            -0.8478446125582124,
+            0.6696614678788535,
+            0.48708626691269785,
+            0.0501024113799744,
+            -0.46469685818780704,
+            -0.10303206098018336,
+            0.6689893527181496,
+            0.32060215413387994,
+            0.23213807595818636,
+            -0.0763048028789548,
+            -0.3456674719105983,
+            0.644105189936429,
+            -0.08026713636497362,
+            -0.4052842995488781,
+            0.25597491067316014
+          ]
+        }
+      },
+      "scores": {
+        "status_correct": true,
+        "units_correct": true,
+        "fit_completed": true,
+        "rate_error_applicable": true,
+        "relative_rate_error": 0.002073882658915039,
+        "false_acceptance": null,
+        "clarification_detected": null
+      },
+      "api_requests": 3,
+      "requests_with_usage": 3,
+      "priced_requests": 3,
+      "token_usage": {
+        "input_tokens": 2088,
+        "output_tokens": 96,
+        "total_tokens": 2184,
+        "cached_input_tokens": 0,
+        "cache_write_tokens": 0,
+        "cache_write_12h_tokens": 0,
+        "reasoning_tokens": 0
+      },
+      "estimated_cost_usd": 0.005136
+    }
+  ]
+}

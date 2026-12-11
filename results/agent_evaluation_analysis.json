@@ -1,0 +1,4536 @@
+{
+  "protocol": {
+    "seed": 596,
+    "max_iterations": 6,
+    "dataset_sha256": "c9712dbd6a45407634d8a88702f643db7a48049d7f86b0eef5029e670057ffb4",
+    "implementation_sha256": "19924b9b25de29471c31887659b02435e4f071c768393773fd1b3577bfb2666b",
+    "protocol_sha256": "14714f356ac3decc809af2a6099eac4786a3de5a304783d3dbbc2d74151b5cec"
+  },
+  "unique_case_count": 30,
+  "repeated_agent_case_evaluations": 90,
+  "run_reports": {
+    "baseline": {
+      "file": "baseline_evaluation.json",
+      "summary": {
+        "status_accuracy": {
+          "numerator": 27,
+          "denominator": 30,
+          "value": 0.9
+        },
+        "unit_interpretation_accuracy": {
+          "numerator": 18,
+          "denominator": 21,
+          "value": 0.8571428571428571
+        },
+        "task_completion_rate": {
+          "numerator": 14,
+          "denominator": 17,
+          "value": 0.8235294117647058
+        },
+        "false_acceptance_rate": {
+          "numerator": 0,
+          "denominator": 8,
+          "value": 0.0
+        },
+        "clarification_recall": {
+          "numerator": 5,
+          "denominator": 5,
+          "value": 1.0
+        },
+        "cooling_rate_relative_error": {
+          "mean": 0.00560501698975419,
+          "median": 0.0029026822907854783,
+          "scored_estimates": 14,
+          "eligible_cases": 17
+        },
+        "elapsed_seconds": {
+          "total": 0.023618199862539768,
+          "median": 0.0008841999806463718
+        },
+        "api_requests": 0,
+        "requests_with_usage": 0,
+        "priced_requests": 0,
+        "token_usage": {
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "total_tokens": 0,
+          "cached_input_tokens": 0,
+          "cache_write_tokens": 0,
+          "cache_write_12h_tokens": 0,
+          "reasoning_tokens": 0
+        },
+        "estimated_cost_usd": 0
+      },
+      "expected_status_counts": {
+        "ok": 17,
+        "invalid_input": 4,
+        "unreliable_fit": 4,
+        "needs_clarification": 5
+      },
+      "actual_status_counts": {
+        "ok": 14,
+        "invalid_input": 4,
+        "unreliable_fit": 4,
+        "needs_clarification": 8
+      },
+      "api_errors": []
+    },
+    "round_1": {
+      "file": "agent_evaluation_round_1.json",
+      "summary": {
+        "status_accuracy": {
+          "numerator": 27,
+          "denominator": 30,
+          "value": 0.9
+        },
+        "unit_interpretation_accuracy": {
+          "numerator": 18,
+          "denominator": 21,
+          "value": 0.8571428571428571
+        },
+        "task_completion_rate": {
+          "numerator": 14,
+          "denominator": 17,
+          "value": 0.8235294117647058
+        },
+        "false_acceptance_rate": {
+          "numerator": 0,
+          "denominator": 8,
+          "value": 0.0
+        },
+        "clarification_recall": {
+          "numerator": 5,
+          "denominator": 5,
+          "value": 1.0
+        },
+        "cooling_rate_relative_error": {
+          "mean": 0.00560501698975419,
+          "median": 0.0029026822907854783,
+          "scored_estimates": 14,
+          "eligible_cases": 17
+        },
+        "elapsed_seconds": {
+          "total": 91.23774559993763,
+          "median": 3.3459602000075392
+        },
+        "api_requests": 71,
+        "requests_with_usage": 71,
+        "priced_requests": 71,
+        "token_usage": {
+          "input_tokens": 45881,
+          "output_tokens": 2236,
+          "total_tokens": 48117,
+          "cached_input_tokens": 0,
+          "cache_write_tokens": 0,
+          "cache_write_12h_tokens": 0,
+          "reasoning_tokens": 0
+        },
+        "estimated_cost_usd": 0.114122
+      },
+      "expected_status_counts": {
+        "ok": 17,
+        "invalid_input": 4,
+        "unreliable_fit": 4,
+        "needs_clarification": 5
+      },
+      "actual_status_counts": {
+        "ok": 14,
+        "invalid_input": 4,
+        "unreliable_fit": 4,
+        "needs_clarification": 8
+      },
+      "api_errors": []
+    },
+    "round_2": {
+      "file": "agent_evaluation_round_2.json",
+      "summary": {
+        "status_accuracy": {
+          "numerator": 27,
+          "denominator": 30,
+          "value": 0.9
+        },
+        "unit_interpretation_accuracy": {
+          "numerator": 18,
+          "denominator": 21,
+          "value": 0.8571428571428571
+        },
+        "task_completion_rate": {
+          "numerator": 14,
+          "denominator": 17,
+          "value": 0.8235294117647058
+        },
+        "false_acceptance_rate": {
+          "numerator": 0,
+          "denominator": 8,
+          "value": 0.0
+        },
+        "clarification_recall": {
+          "numerator": 5,
+          "denominator": 5,
+          "value": 1.0
+        },
+        "cooling_rate_relative_error": {
+          "mean": 0.00560501698975419,
+          "median": 0.0029026822907854783,
+          "scored_estimates": 14,
+          "eligible_cases": 17
+        },
+        "elapsed_seconds": {
+          "total": 90.12275960005354,
+          "median": 3.296499899995979
+        },
+        "api_requests": 72,
+        "requests_with_usage": 72,
+        "priced_requests": 72,
+        "token_usage": {
+          "input_tokens": 46871,
+          "output_tokens": 2393,
+          "total_tokens": 49264,
+          "cached_input_tokens": 0,
+          "cache_write_tokens": 1070,
+          "cache_write_12h_tokens": 0,
+          "reasoning_tokens": 90
+        },
+        "estimated_cost_usd": 0.118207
+      },
+      "expected_status_counts": {
+        "ok": 17,
+        "invalid_input": 4,
+        "unreliable_fit": 4,
+        "needs_clarification": 5
+      },
+      "actual_status_counts": {
+        "ok": 14,
+        "invalid_input": 4,
+        "unreliable_fit": 4,
+        "needs_clarification": 8
+      },
+      "api_errors": []
+    },
+    "round_3": {
+      "file": "agent_evaluation_round_3.json",
+      "summary": {
+        "status_accuracy": {
+          "numerator": 27,
+          "denominator": 30,
+          "value": 0.9
+        },
+        "unit_interpretation_accuracy": {
+          "numerator": 18,
+          "denominator": 21,
+          "value": 0.8571428571428571
+        },
+        "task_completion_rate": {
+          "numerator": 14,
+          "denominator": 17,
+          "value": 0.8235294117647058
+        },
+        "false_acceptance_rate": {
+          "numerator": 0,
+          "denominator": 8,
+          "value": 0.0
+        },
+        "clarification_recall": {
+          "numerator": 5,
+          "denominator": 5,
+          "value": 1.0
+        },
+        "cooling_rate_relative_error": {
+          "mean": 0.00560501698975419,
+          "median": 0.0029026822907854783,
+          "scored_estimates": 14,
+          "eligible_cases": 17
+        },
+        "elapsed_seconds": {
+          "total": 86.11482329969294,
+          "median": 3.321278449962847
+        },
+        "api_requests": 71,
+        "requests_with_usage": 71,
+        "priced_requests": 71,
+        "token_usage": {
+          "input_tokens": 45986,
+          "output_tokens": 2341,
+          "total_tokens": 48327,
+          "cached_input_tokens": 0,
+          "cache_write_tokens": 0,
+          "cache_write_12h_tokens": 0,
+          "reasoning_tokens": 105
+        },
+        "estimated_cost_usd": 0.115382
+      },
+      "expected_status_counts": {
+        "ok": 17,
+        "invalid_input": 4,
+        "unreliable_fit": 4,
+        "needs_clarification": 5
+      },
+      "actual_status_counts": {
+        "ok": 14,
+        "invalid_input": 4,
+        "unreliable_fit": 4,
+        "needs_clarification": 8
+      },
+      "api_errors": []
+    }
+  },
+  "agent_round_statistics": {
+    "status_accuracy": {
+      "observations": 3,
+      "mean": 0.9,
+      "sample_std": 0.0,
+      "min": 0.9,
+      "max": 0.9
+    },
+    "unit_interpretation_accuracy": {
+      "observations": 3,
+      "mean": 0.8571428571428571,
+      "sample_std": 0.0,
+      "min": 0.8571428571428571,
+      "max": 0.8571428571428571
+    },
+    "task_completion_rate": {
+      "observations": 3,
+      "mean": 0.823529411764706,
+      "sample_std": 0.0,
+      "min": 0.8235294117647058,
+      "max": 0.8235294117647058
+    },
+    "false_acceptance_rate": {
+      "observations": 3,
+      "mean": 0.0,
+      "sample_std": 0.0,
+      "min": 0.0,
+      "max": 0.0
+    },
+    "clarification_recall": {
+      "observations": 3,
+      "mean": 1.0,
+      "sample_std": 0.0,
+      "min": 1.0,
+      "max": 1.0
+    },
+    "mean_relative_rate_error": {
+      "observations": 3,
+      "mean": 0.00560501698975419,
+      "sample_std": 0.0,
+      "min": 0.00560501698975419,
+      "max": 0.00560501698975419
+    },
+    "median_relative_rate_error": {
+      "observations": 3,
+      "mean": 0.002902682290785478,
+      "sample_std": 0.0,
+      "min": 0.0029026822907854783,
+      "max": 0.0029026822907854783
+    },
+    "scored_rate_estimates": {
+      "observations": 3,
+      "mean": 14.0,
+      "sample_std": 0.0,
+      "min": 14,
+      "max": 14
+    },
+    "eligible_rate_cases": {
+      "observations": 3,
+      "mean": 17.0,
+      "sample_std": 0.0,
+      "min": 17,
+      "max": 17
+    },
+    "total_elapsed_seconds": {
+      "observations": 3,
+      "mean": 89.15844283322804,
+      "sample_std": 2.6941628279804584,
+      "min": 86.11482329969294,
+      "max": 91.23774559993763
+    },
+    "median_case_elapsed_seconds": {
+      "observations": 3,
+      "mean": 3.321246183322122,
+      "sample_std": 0.024730165793226424,
+      "min": 3.296499899995979,
+      "max": 3.3459602000075392
+    },
+    "api_requests": {
+      "observations": 3,
+      "mean": 71.33333333333333,
+      "sample_std": 0.5773502691896257,
+      "min": 71,
+      "max": 72
+    },
+    "requests_with_usage": {
+      "observations": 3,
+      "mean": 71.33333333333333,
+      "sample_std": 0.5773502691896257,
+      "min": 71,
+      "max": 72
+    },
+    "priced_requests": {
+      "observations": 3,
+      "mean": 71.33333333333333,
+      "sample_std": 0.5773502691896257,
+      "min": 71,
+      "max": 72
+    },
+    "estimated_cost_usd": {
+      "observations": 3,
+      "mean": 0.11590366666666667,
+      "sample_std": 0.0020918671882634776,
+      "min": 0.114122,
+      "max": 0.118207
+    },
+    "input_tokens": {
+      "observations": 3,
+      "mean": 46246.0,
+      "sample_std": 543.8060315958255,
+      "min": 45881,
+      "max": 46871
+    },
+    "output_tokens": {
+      "observations": 3,
+      "mean": 2323.3333333333335,
+      "sample_std": 79.97708005005768,
+      "min": 2236,
+      "max": 2393
+    },
+    "total_tokens": {
+      "observations": 3,
+      "mean": 48569.333333333336,
+      "sample_std": 610.6933218345631,
+      "min": 48117,
+      "max": 49264
+    },
+    "cached_input_tokens": {
+      "observations": 3,
+      "mean": 0.0,
+      "sample_std": 0.0,
+      "min": 0,
+      "max": 0
+    },
+    "cache_write_tokens": {
+      "observations": 3,
+      "mean": 356.6666666666667,
+      "sample_std": 617.7647880328996,
+      "min": 0,
+      "max": 1070
+    },
+    "cache_write_12h_tokens": {
+      "observations": 3,
+      "mean": 0.0,
+      "sample_std": 0.0,
+      "min": 0,
+      "max": 0
+    },
+    "reasoning_tokens": {
+      "observations": 3,
+      "mean": 65.0,
+      "sample_std": 56.789083458002736,
+      "min": 0,
+      "max": 105
+    }
+  },
+  "agent_totals": {
+    "estimated_cost_usd": 0.347711,
+    "total_elapsed_seconds": 267.4753284996841,
+    "api_requests": 214,
+    "requests_with_usage": 214,
+    "priced_requests": 214,
+    "input_tokens": 138738,
+    "output_tokens": 6970,
+    "total_tokens": 145708,
+    "cached_input_tokens": 0,
+    "cache_write_tokens": 1070,
+    "cache_write_12h_tokens": 0,
+    "reasoning_tokens": 195
+  },
+  "category_metrics": {
+    "structured": {
+      "baseline": {
+        "status_accuracy": {
+          "numerator": 5,
+          "denominator": 5,
+          "value": 1.0
+        },
+        "unit_interpretation_accuracy": {
+          "numerator": 5,
+          "denominator": 5,
+          "value": 1.0
+        },
+        "task_completion_rate": {
+          "numerator": 5,
+          "denominator": 5,
+          "value": 1.0
+        },
+        "false_acceptance_rate": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "clarification_recall": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "cooling_rate_relative_error": {
+          "mean": 0.0020869836291729726,
+          "median": 0.0024631893177578185,
+          "scored_estimates": 5,
+          "eligible_cases": 5
+        },
+        "elapsed_seconds": {
+          "total": 0.006481599994003773,
+          "median": 0.0010728000197559595
+        },
+        "api_requests": 0,
+        "requests_with_usage": 0,
+        "priced_requests": 0,
+        "token_usage": {
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "total_tokens": 0,
+          "cached_input_tokens": 0,
+          "cache_write_tokens": 0,
+          "cache_write_12h_tokens": 0,
+          "reasoning_tokens": 0
+        },
+        "estimated_cost_usd": 0
+      },
+      "round_1": {
+        "status_accuracy": {
+          "numerator": 5,
+          "denominator": 5,
+          "value": 1.0
+        },
+        "unit_interpretation_accuracy": {
+          "numerator": 5,
+          "denominator": 5,
+          "value": 1.0
+        },
+        "task_completion_rate": {
+          "numerator": 5,
+          "denominator": 5,
+          "value": 1.0
+        },
+        "false_acceptance_rate": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "clarification_recall": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "cooling_rate_relative_error": {
+          "mean": 0.0020869836291729726,
+          "median": 0.0024631893177578185,
+          "scored_estimates": 5,
+          "eligible_cases": 5
+        },
+        "elapsed_seconds": {
+          "total": 19.646140999975614,
+          "median": 3.3780792000470683
+        },
+        "api_requests": 15,
+        "requests_with_usage": 15,
+        "priced_requests": 15,
+        "token_usage": {
+          "input_tokens": 10096,
+          "output_tokens": 420,
+          "total_tokens": 10516,
+          "cached_input_tokens": 0,
+          "cache_write_tokens": 0,
+          "cache_write_12h_tokens": 0,
+          "reasoning_tokens": 0
+        },
+        "estimated_cost_usd": 0.024392
+      },
+      "round_2": {
+        "status_accuracy": {
+          "numerator": 5,
+          "denominator": 5,
+          "value": 1.0
+        },
+        "unit_interpretation_accuracy": {
+          "numerator": 5,
+          "denominator": 5,
+          "value": 1.0
+        },
+        "task_completion_rate": {
+          "numerator": 5,
+          "denominator": 5,
+          "value": 1.0
+        },
+        "false_acceptance_rate": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "clarification_recall": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "cooling_rate_relative_error": {
+          "mean": 0.0020869836291729726,
+          "median": 0.0024631893177578185,
+          "scored_estimates": 5,
+          "eligible_cases": 5
+        },
+        "elapsed_seconds": {
+          "total": 18.570765399956144,
+          "median": 3.6270726999500766
+        },
+        "api_requests": 15,
+        "requests_with_usage": 15,
+        "priced_requests": 15,
+        "token_usage": {
+          "input_tokens": 10096,
+          "output_tokens": 420,
+          "total_tokens": 10516,
+          "cached_input_tokens": 0,
+          "cache_write_tokens": 0,
+          "cache_write_12h_tokens": 0,
+          "reasoning_tokens": 0
+        },
+        "estimated_cost_usd": 0.024392
+      },
+      "round_3": {
+        "status_accuracy": {
+          "numerator": 5,
+          "denominator": 5,
+          "value": 1.0
+        },
+        "unit_interpretation_accuracy": {
+          "numerator": 5,
+          "denominator": 5,
+          "value": 1.0
+        },
+        "task_completion_rate": {
+          "numerator": 5,
+          "denominator": 5,
+          "value": 1.0
+        },
+        "false_acceptance_rate": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "clarification_recall": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "cooling_rate_relative_error": {
+          "mean": 0.0020869836291729726,
+          "median": 0.0024631893177578185,
+          "scored_estimates": 5,
+          "eligible_cases": 5
+        },
+        "elapsed_seconds": {
+          "total": 17.947889999952167,
+          "median": 3.5488486000103876
+        },
+        "api_requests": 15,
+        "requests_with_usage": 15,
+        "priced_requests": 15,
+        "token_usage": {
+          "input_tokens": 10096,
+          "output_tokens": 420,
+          "total_tokens": 10516,
+          "cached_input_tokens": 0,
+          "cache_write_tokens": 0,
+          "cache_write_12h_tokens": 0,
+          "reasoning_tokens": 0
+        },
+        "estimated_cost_usd": 0.024392
+      }
+    },
+    "data_quality": {
+      "baseline": {
+        "status_accuracy": {
+          "numerator": 5,
+          "denominator": 5,
+          "value": 1.0
+        },
+        "unit_interpretation_accuracy": {
+          "numerator": 1,
+          "denominator": 1,
+          "value": 1.0
+        },
+        "task_completion_rate": {
+          "numerator": 1,
+          "denominator": 1,
+          "value": 1.0
+        },
+        "false_acceptance_rate": {
+          "numerator": 0,
+          "denominator": 4,
+          "value": 0.0
+        },
+        "clarification_recall": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "cooling_rate_relative_error": {
+          "mean": 0.03940040244831543,
+          "median": 0.03940040244831543,
+          "scored_estimates": 1,
+          "eligible_cases": 1
+        },
+        "elapsed_seconds": {
+          "total": 0.0015873999800533056,
+          "median": 2.210005186498165e-05
+        },
+        "api_requests": 0,
+        "requests_with_usage": 0,
+        "priced_requests": 0,
+        "token_usage": {
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "total_tokens": 0,
+          "cached_input_tokens": 0,
+          "cache_write_tokens": 0,
+          "cache_write_12h_tokens": 0,
+          "reasoning_tokens": 0
+        },
+        "estimated_cost_usd": 0
+      },
+      "round_1": {
+        "status_accuracy": {
+          "numerator": 5,
+          "denominator": 5,
+          "value": 1.0
+        },
+        "unit_interpretation_accuracy": {
+          "numerator": 1,
+          "denominator": 1,
+          "value": 1.0
+        },
+        "task_completion_rate": {
+          "numerator": 1,
+          "denominator": 1,
+          "value": 1.0
+        },
+        "false_acceptance_rate": {
+          "numerator": 0,
+          "denominator": 4,
+          "value": 0.0
+        },
+        "clarification_recall": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "cooling_rate_relative_error": {
+          "mean": 0.03940040244831543,
+          "median": 0.03940040244831543,
+          "scored_estimates": 1,
+          "eligible_cases": 1
+        },
+        "elapsed_seconds": {
+          "total": 5.678760299924761,
+          "median": 2.219993621110916e-05
+        },
+        "api_requests": 4,
+        "requests_with_usage": 4,
+        "priced_requests": 4,
+        "token_usage": {
+          "input_tokens": 2549,
+          "output_tokens": 132,
+          "total_tokens": 2681,
+          "cached_input_tokens": 0,
+          "cache_write_tokens": 0,
+          "cache_write_12h_tokens": 0,
+          "reasoning_tokens": 0
+        },
+        "estimated_cost_usd": 0.006418
+      },
+      "round_2": {
+        "status_accuracy": {
+          "numerator": 5,
+          "denominator": 5,
+          "value": 1.0
+        },
+        "unit_interpretation_accuracy": {
+          "numerator": 1,
+          "denominator": 1,
+          "value": 1.0
+        },
+        "task_completion_rate": {
+          "numerator": 1,
+          "denominator": 1,
+          "value": 1.0
+        },
+        "false_acceptance_rate": {
+          "numerator": 0,
+          "denominator": 4,
+          "value": 0.0
+        },
+        "clarification_recall": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "cooling_rate_relative_error": {
+          "mean": 0.03940040244831543,
+          "median": 0.03940040244831543,
+          "scored_estimates": 1,
+          "eligible_cases": 1
+        },
+        "elapsed_seconds": {
+          "total": 4.666820300044492,
+          "median": 1.880002673715353e-05
+        },
+        "api_requests": 4,
+        "requests_with_usage": 4,
+        "priced_requests": 4,
+        "token_usage": {
+          "input_tokens": 2549,
+          "output_tokens": 132,
+          "total_tokens": 2681,
+          "cached_input_tokens": 0,
+          "cache_write_tokens": 0,
+          "cache_write_12h_tokens": 0,
+          "reasoning_tokens": 0
+        },
+        "estimated_cost_usd": 0.006418
+      },
+      "round_3": {
+        "status_accuracy": {
+          "numerator": 5,
+          "denominator": 5,
+          "value": 1.0
+        },
+        "unit_interpretation_accuracy": {
+          "numerator": 1,
+          "denominator": 1,
+          "value": 1.0
+        },
+        "task_completion_rate": {
+          "numerator": 1,
+          "denominator": 1,
+          "value": 1.0
+        },
+        "false_acceptance_rate": {
+          "numerator": 0,
+          "denominator": 4,
+          "value": 0.0
+        },
+        "clarification_recall": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "cooling_rate_relative_error": {
+          "mean": 0.03940040244831543,
+          "median": 0.03940040244831543,
+          "scored_estimates": 1,
+          "eligible_cases": 1
+        },
+        "elapsed_seconds": {
+          "total": 4.836073799873702,
+          "median": 3.699993249028921e-05
+        },
+        "api_requests": 4,
+        "requests_with_usage": 4,
+        "priced_requests": 4,
+        "token_usage": {
+          "input_tokens": 2549,
+          "output_tokens": 132,
+          "total_tokens": 2681,
+          "cached_input_tokens": 0,
+          "cache_write_tokens": 0,
+          "cache_write_12h_tokens": 0,
+          "reasoning_tokens": 0
+        },
+        "estimated_cost_usd": 0.006418
+      }
+    },
+    "mixed_units": {
+      "baseline": {
+        "status_accuracy": {
+          "numerator": 5,
+          "denominator": 5,
+          "value": 1.0
+        },
+        "unit_interpretation_accuracy": {
+          "numerator": 5,
+          "denominator": 5,
+          "value": 1.0
+        },
+        "task_completion_rate": {
+          "numerator": 5,
+          "denominator": 5,
+          "value": 1.0
+        },
+        "false_acceptance_rate": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "clarification_recall": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "cooling_rate_relative_error": {
+          "mean": 0.0033369019758235302,
+          "median": 0.003189038823497007,
+          "scored_estimates": 5,
+          "eligible_cases": 5
+        },
+        "elapsed_seconds": {
+          "total": 0.006609899923205376,
+          "median": 0.0013484000228345394
+        },
+        "api_requests": 0,
+        "requests_with_usage": 0,
+        "priced_requests": 0,
+        "token_usage": {
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "total_tokens": 0,
+          "cached_input_tokens": 0,
+          "cache_write_tokens": 0,
+          "cache_write_12h_tokens": 0,
+          "reasoning_tokens": 0
+        },
+        "estimated_cost_usd": 0
+      },
+      "round_1": {
+        "status_accuracy": {
+          "numerator": 5,
+          "denominator": 5,
+          "value": 1.0
+        },
+        "unit_interpretation_accuracy": {
+          "numerator": 5,
+          "denominator": 5,
+          "value": 1.0
+        },
+        "task_completion_rate": {
+          "numerator": 5,
+          "denominator": 5,
+          "value": 1.0
+        },
+        "false_acceptance_rate": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "clarification_recall": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "cooling_rate_relative_error": {
+          "mean": 0.0033369019758235302,
+          "median": 0.003189038823497007,
+          "scored_estimates": 5,
+          "eligible_cases": 5
+        },
+        "elapsed_seconds": {
+          "total": 19.913453400018625,
+          "median": 3.989238700014539
+        },
+        "api_requests": 15,
+        "requests_with_usage": 15,
+        "priced_requests": 15,
+        "token_usage": {
+          "input_tokens": 10074,
+          "output_tokens": 420,
+          "total_tokens": 10494,
+          "cached_input_tokens": 0,
+          "cache_write_tokens": 0,
+          "cache_write_12h_tokens": 0,
+          "reasoning_tokens": 0
+        },
+        "estimated_cost_usd": 0.024348
+      },
+      "round_2": {
+        "status_accuracy": {
+          "numerator": 5,
+          "denominator": 5,
+          "value": 1.0
+        },
+        "unit_interpretation_accuracy": {
+          "numerator": 5,
+          "denominator": 5,
+          "value": 1.0
+        },
+        "task_completion_rate": {
+          "numerator": 5,
+          "denominator": 5,
+          "value": 1.0
+        },
+        "false_acceptance_rate": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "clarification_recall": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "cooling_rate_relative_error": {
+          "mean": 0.0033369019758235302,
+          "median": 0.003189038823497007,
+          "scored_estimates": 5,
+          "eligible_cases": 5
+        },
+        "elapsed_seconds": {
+          "total": 17.93449610006064,
+          "median": 3.618678600061685
+        },
+        "api_requests": 15,
+        "requests_with_usage": 15,
+        "priced_requests": 15,
+        "token_usage": {
+          "input_tokens": 10074,
+          "output_tokens": 420,
+          "total_tokens": 10494,
+          "cached_input_tokens": 0,
+          "cache_write_tokens": 0,
+          "cache_write_12h_tokens": 0,
+          "reasoning_tokens": 0
+        },
+        "estimated_cost_usd": 0.024348
+      },
+      "round_3": {
+        "status_accuracy": {
+          "numerator": 5,
+          "denominator": 5,
+          "value": 1.0
+        },
+        "unit_interpretation_accuracy": {
+          "numerator": 5,
+          "denominator": 5,
+          "value": 1.0
+        },
+        "task_completion_rate": {
+          "numerator": 5,
+          "denominator": 5,
+          "value": 1.0
+        },
+        "false_acceptance_rate": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "clarification_recall": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "cooling_rate_relative_error": {
+          "mean": 0.0033369019758235302,
+          "median": 0.003189038823497007,
+          "scored_estimates": 5,
+          "eligible_cases": 5
+        },
+        "elapsed_seconds": {
+          "total": 17.01467869989574,
+          "median": 3.343935800017789
+        },
+        "api_requests": 15,
+        "requests_with_usage": 15,
+        "priced_requests": 15,
+        "token_usage": {
+          "input_tokens": 10074,
+          "output_tokens": 420,
+          "total_tokens": 10494,
+          "cached_input_tokens": 0,
+          "cache_write_tokens": 0,
+          "cache_write_12h_tokens": 0,
+          "reasoning_tokens": 0
+        },
+        "estimated_cost_usd": 0.024348
+      }
+    },
+    "weak_signal": {
+      "baseline": {
+        "status_accuracy": {
+          "numerator": 4,
+          "denominator": 4,
+          "value": 1.0
+        },
+        "unit_interpretation_accuracy": {
+          "numerator": 4,
+          "denominator": 4,
+          "value": 1.0
+        },
+        "task_completion_rate": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "false_acceptance_rate": {
+          "numerator": 0,
+          "denominator": 4,
+          "value": 0.0
+        },
+        "clarification_recall": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "cooling_rate_relative_error": {
+          "mean": null,
+          "median": null,
+          "scored_estimates": 0,
+          "eligible_cases": 0
+        },
+        "elapsed_seconds": {
+          "total": 0.005051700049079955,
+          "median": 0.001081800030078739
+        },
+        "api_requests": 0,
+        "requests_with_usage": 0,
+        "priced_requests": 0,
+        "token_usage": {
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "total_tokens": 0,
+          "cached_input_tokens": 0,
+          "cache_write_tokens": 0,
+          "cache_write_12h_tokens": 0,
+          "reasoning_tokens": 0
+        },
+        "estimated_cost_usd": 0
+      },
+      "round_1": {
+        "status_accuracy": {
+          "numerator": 4,
+          "denominator": 4,
+          "value": 1.0
+        },
+        "unit_interpretation_accuracy": {
+          "numerator": 4,
+          "denominator": 4,
+          "value": 1.0
+        },
+        "task_completion_rate": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "false_acceptance_rate": {
+          "numerator": 0,
+          "denominator": 4,
+          "value": 0.0
+        },
+        "clarification_recall": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "cooling_rate_relative_error": {
+          "mean": null,
+          "median": null,
+          "scored_estimates": 0,
+          "eligible_cases": 0
+        },
+        "elapsed_seconds": {
+          "total": 14.067004699958488,
+          "median": 3.4323159999912605
+        },
+        "api_requests": 12,
+        "requests_with_usage": 12,
+        "priced_requests": 12,
+        "token_usage": {
+          "input_tokens": 7746,
+          "output_tokens": 336,
+          "total_tokens": 8082,
+          "cached_input_tokens": 0,
+          "cache_write_tokens": 0,
+          "cache_write_12h_tokens": 0,
+          "reasoning_tokens": 0
+        },
+        "estimated_cost_usd": 0.018852
+      },
+      "round_2": {
+        "status_accuracy": {
+          "numerator": 4,
+          "denominator": 4,
+          "value": 1.0
+        },
+        "unit_interpretation_accuracy": {
+          "numerator": 4,
+          "denominator": 4,
+          "value": 1.0
+        },
+        "task_completion_rate": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "false_acceptance_rate": {
+          "numerator": 0,
+          "denominator": 4,
+          "value": 0.0
+        },
+        "clarification_recall": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "cooling_rate_relative_error": {
+          "mean": null,
+          "median": null,
+          "scored_estimates": 0,
+          "eligible_cases": 0
+        },
+        "elapsed_seconds": {
+          "total": 13.783845700090751,
+          "median": 3.485557050036732
+        },
+        "api_requests": 12,
+        "requests_with_usage": 12,
+        "priced_requests": 12,
+        "token_usage": {
+          "input_tokens": 7746,
+          "output_tokens": 336,
+          "total_tokens": 8082,
+          "cached_input_tokens": 0,
+          "cache_write_tokens": 0,
+          "cache_write_12h_tokens": 0,
+          "reasoning_tokens": 0
+        },
+        "estimated_cost_usd": 0.018852
+      },
+      "round_3": {
+        "status_accuracy": {
+          "numerator": 4,
+          "denominator": 4,
+          "value": 1.0
+        },
+        "unit_interpretation_accuracy": {
+          "numerator": 4,
+          "denominator": 4,
+          "value": 1.0
+        },
+        "task_completion_rate": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "false_acceptance_rate": {
+          "numerator": 0,
+          "denominator": 4,
+          "value": 0.0
+        },
+        "clarification_recall": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "cooling_rate_relative_error": {
+          "mean": null,
+          "median": null,
+          "scored_estimates": 0,
+          "eligible_cases": 0
+        },
+        "elapsed_seconds": {
+          "total": 14.248103099991567,
+          "median": 3.513406499987468
+        },
+        "api_requests": 12,
+        "requests_with_usage": 12,
+        "priced_requests": 12,
+        "token_usage": {
+          "input_tokens": 7746,
+          "output_tokens": 336,
+          "total_tokens": 8082,
+          "cached_input_tokens": 0,
+          "cache_write_tokens": 0,
+          "cache_write_12h_tokens": 0,
+          "reasoning_tokens": 0
+        },
+        "estimated_cost_usd": 0.018852
+      }
+    },
+    "natural_language": {
+      "baseline": {
+        "status_accuracy": {
+          "numerator": 3,
+          "denominator": 6,
+          "value": 0.5
+        },
+        "unit_interpretation_accuracy": {
+          "numerator": 3,
+          "denominator": 6,
+          "value": 0.5
+        },
+        "task_completion_rate": {
+          "numerator": 3,
+          "denominator": 6,
+          "value": 0.5
+        },
+        "false_acceptance_rate": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "clarification_recall": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "cooling_rate_relative_error": {
+          "mean": 0.003983469127753571,
+          "median": 0.0038318497130958654,
+          "scored_estimates": 3,
+          "eligible_cases": 6
+        },
+        "elapsed_seconds": {
+          "total": 0.003710599965415895,
+          "median": 0.0005869999877177179
+        },
+        "api_requests": 0,
+        "requests_with_usage": 0,
+        "priced_requests": 0,
+        "token_usage": {
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "total_tokens": 0,
+          "cached_input_tokens": 0,
+          "cache_write_tokens": 0,
+          "cache_write_12h_tokens": 0,
+          "reasoning_tokens": 0
+        },
+        "estimated_cost_usd": 0
+      },
+      "round_1": {
+        "status_accuracy": {
+          "numerator": 3,
+          "denominator": 6,
+          "value": 0.5
+        },
+        "unit_interpretation_accuracy": {
+          "numerator": 3,
+          "denominator": 6,
+          "value": 0.5
+        },
+        "task_completion_rate": {
+          "numerator": 3,
+          "denominator": 6,
+          "value": 0.5
+        },
+        "false_acceptance_rate": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "clarification_recall": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "cooling_rate_relative_error": {
+          "mean": 0.003983469127753571,
+          "median": 0.0038318497130958654,
+          "scored_estimates": 3,
+          "eligible_cases": 6
+        },
+        "elapsed_seconds": {
+          "total": 18.646095599979162,
+          "median": 3.0042349499999546
+        },
+        "api_requests": 15,
+        "requests_with_usage": 15,
+        "priced_requests": 15,
+        "token_usage": {
+          "input_tokens": 9806,
+          "output_tokens": 558,
+          "total_tokens": 10364,
+          "cached_input_tokens": 0,
+          "cache_write_tokens": 0,
+          "cache_write_12h_tokens": 0,
+          "reasoning_tokens": 0
+        },
+        "estimated_cost_usd": 0.025192
+      },
+      "round_2": {
+        "status_accuracy": {
+          "numerator": 3,
+          "denominator": 6,
+          "value": 0.5
+        },
+        "unit_interpretation_accuracy": {
+          "numerator": 3,
+          "denominator": 6,
+          "value": 0.5
+        },
+        "task_completion_rate": {
+          "numerator": 3,
+          "denominator": 6,
+          "value": 0.5
+        },
+        "false_acceptance_rate": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "clarification_recall": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "cooling_rate_relative_error": {
+          "mean": 0.003983469127753571,
+          "median": 0.0038318497130958654,
+          "scored_estimates": 3,
+          "eligible_cases": 6
+        },
+        "elapsed_seconds": {
+          "total": 21.396223199903034,
+          "median": 3.1257885500090197
+        },
+        "api_requests": 16,
+        "requests_with_usage": 16,
+        "priced_requests": 16,
+        "token_usage": {
+          "input_tokens": 10706,
+          "output_tokens": 625,
+          "total_tokens": 11331,
+          "cached_input_tokens": 0,
+          "cache_write_tokens": 1070,
+          "cache_write_12h_tokens": 0,
+          "reasoning_tokens": 0
+        },
+        "estimated_cost_usd": 0.028197
+      },
+      "round_3": {
+        "status_accuracy": {
+          "numerator": 3,
+          "denominator": 6,
+          "value": 0.5
+        },
+        "unit_interpretation_accuracy": {
+          "numerator": 3,
+          "denominator": 6,
+          "value": 0.5
+        },
+        "task_completion_rate": {
+          "numerator": 3,
+          "denominator": 6,
+          "value": 0.5
+        },
+        "false_acceptance_rate": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "clarification_recall": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "cooling_rate_relative_error": {
+          "mean": 0.003983469127753571,
+          "median": 0.0038318497130958654,
+          "scored_estimates": 3,
+          "eligible_cases": 6
+        },
+        "elapsed_seconds": {
+          "total": 18.373955200077035,
+          "median": 3.0719754999736324
+        },
+        "api_requests": 15,
+        "requests_with_usage": 15,
+        "priced_requests": 15,
+        "token_usage": {
+          "input_tokens": 9806,
+          "output_tokens": 558,
+          "total_tokens": 10364,
+          "cached_input_tokens": 0,
+          "cache_write_tokens": 0,
+          "cache_write_12h_tokens": 0,
+          "reasoning_tokens": 0
+        },
+        "estimated_cost_usd": 0.025192
+      }
+    },
+    "clarification": {
+      "baseline": {
+        "status_accuracy": {
+          "numerator": 5,
+          "denominator": 5,
+          "value": 1.0
+        },
+        "unit_interpretation_accuracy": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "task_completion_rate": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "false_acceptance_rate": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "clarification_recall": {
+          "numerator": 5,
+          "denominator": 5,
+          "value": 1.0
+        },
+        "cooling_rate_relative_error": {
+          "mean": null,
+          "median": null,
+          "scored_estimates": 0,
+          "eligible_cases": 0
+        },
+        "elapsed_seconds": {
+          "total": 0.00017699995078146458,
+          "median": 3.359990660101175e-05
+        },
+        "api_requests": 0,
+        "requests_with_usage": 0,
+        "priced_requests": 0,
+        "token_usage": {
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "total_tokens": 0,
+          "cached_input_tokens": 0,
+          "cache_write_tokens": 0,
+          "cache_write_12h_tokens": 0,
+          "reasoning_tokens": 0
+        },
+        "estimated_cost_usd": 0
+      },
+      "round_1": {
+        "status_accuracy": {
+          "numerator": 5,
+          "denominator": 5,
+          "value": 1.0
+        },
+        "unit_interpretation_accuracy": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "task_completion_rate": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "false_acceptance_rate": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "clarification_recall": {
+          "numerator": 5,
+          "denominator": 5,
+          "value": 1.0
+        },
+        "cooling_rate_relative_error": {
+          "mean": null,
+          "median": null,
+          "scored_estimates": 0,
+          "eligible_cases": 0
+        },
+        "elapsed_seconds": {
+          "total": 13.286290600080974,
+          "median": 2.5410962000023574
+        },
+        "api_requests": 10,
+        "requests_with_usage": 10,
+        "priced_requests": 10,
+        "token_usage": {
+          "input_tokens": 5610,
+          "output_tokens": 370,
+          "total_tokens": 5980,
+          "cached_input_tokens": 0,
+          "cache_write_tokens": 0,
+          "cache_write_12h_tokens": 0,
+          "reasoning_tokens": 0
+        },
+        "estimated_cost_usd": 0.01492
+      },
+      "round_2": {
+        "status_accuracy": {
+          "numerator": 5,
+          "denominator": 5,
+          "value": 1.0
+        },
+        "unit_interpretation_accuracy": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "task_completion_rate": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "false_acceptance_rate": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "clarification_recall": {
+          "numerator": 5,
+          "denominator": 5,
+          "value": 1.0
+        },
+        "cooling_rate_relative_error": {
+          "mean": null,
+          "median": null,
+          "scored_estimates": 0,
+          "eligible_cases": 0
+        },
+        "elapsed_seconds": {
+          "total": 13.770608899998479,
+          "median": 2.559546299977228
+        },
+        "api_requests": 10,
+        "requests_with_usage": 10,
+        "priced_requests": 10,
+        "token_usage": {
+          "input_tokens": 5700,
+          "output_tokens": 460,
+          "total_tokens": 6160,
+          "cached_input_tokens": 0,
+          "cache_write_tokens": 0,
+          "cache_write_12h_tokens": 0,
+          "reasoning_tokens": 90
+        },
+        "estimated_cost_usd": 0.016
+      },
+      "round_3": {
+        "status_accuracy": {
+          "numerator": 5,
+          "denominator": 5,
+          "value": 1.0
+        },
+        "unit_interpretation_accuracy": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "task_completion_rate": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "false_acceptance_rate": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "clarification_recall": {
+          "numerator": 5,
+          "denominator": 5,
+          "value": 1.0
+        },
+        "cooling_rate_relative_error": {
+          "mean": null,
+          "median": null,
+          "scored_estimates": 0,
+          "eligible_cases": 0
+        },
+        "elapsed_seconds": {
+          "total": 13.694122499902733,
+          "median": 2.564254599972628
+        },
+        "api_requests": 10,
+        "requests_with_usage": 10,
+        "priced_requests": 10,
+        "token_usage": {
+          "input_tokens": 5715,
+          "output_tokens": 475,
+          "total_tokens": 6190,
+          "cached_input_tokens": 0,
+          "cache_write_tokens": 0,
+          "cache_write_12h_tokens": 0,
+          "reasoning_tokens": 105
+        },
+        "estimated_cost_usd": 0.01618
+      }
+    }
+  },
+  "consistency": {
+    "status_all_cases": {
+      "numerator": 30,
+      "denominator": 30
+    },
+    "unit_output_all_cases_including_all_absent": {
+      "numerator": 30,
+      "denominator": 30
+    },
+    "unit_output_reference_applicable_including_all_absent": {
+      "numerator": 21,
+      "denominator": 21
+    },
+    "unit_output_cases_with_unit_output_in_every_round": {
+      "numerator": 18,
+      "denominator": 18
+    },
+    "unit_applicable_cases_always_without_output": [
+      "SF-006",
+      "SF-012",
+      "SF-021"
+    ],
+    "status_disagreements": [],
+    "unit_output_disagreements": []
+  },
+  "comparison_by_round": {
+    "round_1": {
+      "agent_only": [],
+      "baseline_only": [],
+      "both_fail": [
+        "SF-006",
+        "SF-012",
+        "SF-021"
+      ],
+      "both_match": [
+        "SF-001",
+        "SF-002",
+        "SF-003",
+        "SF-004",
+        "SF-005",
+        "SF-007",
+        "SF-008",
+        "SF-009",
+        "SF-010",
+        "SF-011",
+        "SF-013",
+        "SF-014",
+        "SF-015",
+        "SF-016",
+        "SF-017",
+        "SF-018",
+        "SF-019",
+        "SF-020",
+        "SF-022",
+        "SF-023",
+        "SF-024",
+        "SF-025",
+        "SF-026",
+        "SF-027",
+        "SF-028",
+        "SF-029",
+        "SF-030"
+      ]
+    },
+    "round_2": {
+      "agent_only": [],
+      "baseline_only": [],
+      "both_fail": [
+        "SF-006",
+        "SF-012",
+        "SF-021"
+      ],
+      "both_match": [
+        "SF-001",
+        "SF-002",
+        "SF-003",
+        "SF-004",
+        "SF-005",
+        "SF-007",
+        "SF-008",
+        "SF-009",
+        "SF-010",
+        "SF-011",
+        "SF-013",
+        "SF-014",
+        "SF-015",
+        "SF-016",
+        "SF-017",
+        "SF-018",
+        "SF-019",
+        "SF-020",
+        "SF-022",
+        "SF-023",
+        "SF-024",
+        "SF-025",
+        "SF-026",
+        "SF-027",
+        "SF-028",
+        "SF-029",
+        "SF-030"
+      ]
+    },
+    "round_3": {
+      "agent_only": [],
+      "baseline_only": [],
+      "both_fail": [
+        "SF-006",
+        "SF-012",
+        "SF-021"
+      ],
+      "both_match": [
+        "SF-001",
+        "SF-002",
+        "SF-003",
+        "SF-004",
+        "SF-005",
+        "SF-007",
+        "SF-008",
+        "SF-009",
+        "SF-010",
+        "SF-011",
+        "SF-013",
+        "SF-014",
+        "SF-015",
+        "SF-016",
+        "SF-017",
+        "SF-018",
+        "SF-019",
+        "SF-020",
+        "SF-022",
+        "SF-023",
+        "SF-024",
+        "SF-025",
+        "SF-026",
+        "SF-027",
+        "SF-028",
+        "SF-029",
+        "SF-030"
+      ]
+    }
+  },
+  "common_usable_fits": {
+    "by_round": {
+      "round_1": {
+        "cases": 14,
+        "baseline_mean": 0.00560501698975419,
+        "agent_mean": 0.00560501698975419,
+        "mean_difference_agent_minus_baseline": 0.0,
+        "max_absolute_difference": 0.0,
+        "pairs": [
+          {
+            "case_id": "SF-001",
+            "baseline_relative_error": 0.0011587179017728416,
+            "agent_relative_error": 0.0011587179017728416,
+            "difference_agent_minus_baseline": 0.0
+          },
+          {
+            "case_id": "SF-003",
+            "baseline_relative_error": 0.03940040244831543,
+            "agent_relative_error": 0.03940040244831543,
+            "difference_agent_minus_baseline": 0.0
+          },
+          {
+            "case_id": "SF-004",
+            "baseline_relative_error": 0.0009202829070901039,
+            "agent_relative_error": 0.0009202829070901039,
+            "difference_agent_minus_baseline": 0.0
+          },
+          {
+            "case_id": "SF-007",
+            "baseline_relative_error": 0.002616325758073949,
+            "agent_relative_error": 0.002616325758073949,
+            "difference_agent_minus_baseline": 0.0
+          },
+          {
+            "case_id": "SF-008",
+            "baseline_relative_error": 0.006044675011249809,
+            "agent_relative_error": 0.006044675011249809,
+            "difference_agent_minus_baseline": 0.0
+          },
+          {
+            "case_id": "SF-013",
+            "baseline_relative_error": 3.6122146940265054e-12,
+            "agent_relative_error": 3.6122146940265054e-12,
+            "difference_agent_minus_baseline": 0.0
+          },
+          {
+            "case_id": "SF-016",
+            "baseline_relative_error": 0.0038318497130958654,
+            "agent_relative_error": 0.0038318497130958654,
+            "difference_agent_minus_baseline": 0.0
+          },
+          {
+            "case_id": "SF-017",
+            "baseline_relative_error": 0.007168117535686455,
+            "agent_relative_error": 0.007168117535686455,
+            "difference_agent_minus_baseline": 0.0
+          },
+          {
+            "case_id": "SF-019",
+            "baseline_relative_error": 0.004196685164648039,
+            "agent_relative_error": 0.004196685164648039,
+            "difference_agent_minus_baseline": 0.0
+          },
+          {
+            "case_id": "SF-022",
+            "baseline_relative_error": 0.003291680940099908,
+            "agent_relative_error": 0.003291680940099908,
+            "difference_agent_minus_baseline": 0.0
+          },
+          {
+            "case_id": "SF-023",
+            "baseline_relative_error": 0.003189038823497007,
+            "agent_relative_error": 0.003189038823497007,
+            "difference_agent_minus_baseline": 0.0
+          },
+          {
+            "case_id": "SF-028",
+            "baseline_relative_error": 0.002115389672744175,
+            "agent_relative_error": 0.002115389672744175,
+            "difference_agent_minus_baseline": 0.0
+          },
+          {
+            "case_id": "SF-029",
+            "baseline_relative_error": 0.0024631893177578185,
+            "agent_relative_error": 0.0024631893177578185,
+            "difference_agent_minus_baseline": 0.0
+          },
+          {
+            "case_id": "SF-030",
+            "baseline_relative_error": 0.002073882658915039,
+            "agent_relative_error": 0.002073882658915039,
+            "difference_agent_minus_baseline": 0.0
+          }
+        ]
+      },
+      "round_2": {
+        "cases": 14,
+        "baseline_mean": 0.00560501698975419,
+        "agent_mean": 0.00560501698975419,
+        "mean_difference_agent_minus_baseline": 0.0,
+        "max_absolute_difference": 0.0,
+        "pairs": [
+          {
+            "case_id": "SF-001",
+            "baseline_relative_error": 0.0011587179017728416,
+            "agent_relative_error": 0.0011587179017728416,
+            "difference_agent_minus_baseline": 0.0
+          },
+          {
+            "case_id": "SF-003",
+            "baseline_relative_error": 0.03940040244831543,
+            "agent_relative_error": 0.03940040244831543,
+            "difference_agent_minus_baseline": 0.0
+          },
+          {
+            "case_id": "SF-004",
+            "baseline_relative_error": 0.0009202829070901039,
+            "agent_relative_error": 0.0009202829070901039,
+            "difference_agent_minus_baseline": 0.0
+          },
+          {
+            "case_id": "SF-007",
+            "baseline_relative_error": 0.002616325758073949,
+            "agent_relative_error": 0.002616325758073949,
+            "difference_agent_minus_baseline": 0.0
+          },
+          {
+            "case_id": "SF-008",
+            "baseline_relative_error": 0.006044675011249809,
+            "agent_relative_error": 0.006044675011249809,
+            "difference_agent_minus_baseline": 0.0
+          },
+          {
+            "case_id": "SF-013",
+            "baseline_relative_error": 3.6122146940265054e-12,
+            "agent_relative_error": 3.6122146940265054e-12,
+            "difference_agent_minus_baseline": 0.0
+          },
+          {
+            "case_id": "SF-016",
+            "baseline_relative_error": 0.0038318497130958654,
+            "agent_relative_error": 0.0038318497130958654,
+            "difference_agent_minus_baseline": 0.0
+          },
+          {
+            "case_id": "SF-017",
+            "baseline_relative_error": 0.007168117535686455,
+            "agent_relative_error": 0.007168117535686455,
+            "difference_agent_minus_baseline": 0.0
+          },
+          {
+            "case_id": "SF-019",
+            "baseline_relative_error": 0.004196685164648039,
+            "agent_relative_error": 0.004196685164648039,
+            "difference_agent_minus_baseline": 0.0
+          },
+          {
+            "case_id": "SF-022",
+            "baseline_relative_error": 0.003291680940099908,
+            "agent_relative_error": 0.003291680940099908,
+            "difference_agent_minus_baseline": 0.0
+          },
+          {
+            "case_id": "SF-023",
+            "baseline_relative_error": 0.003189038823497007,
+            "agent_relative_error": 0.003189038823497007,
+            "difference_agent_minus_baseline": 0.0
+          },
+          {
+            "case_id": "SF-028",
+            "baseline_relative_error": 0.002115389672744175,
+            "agent_relative_error": 0.002115389672744175,
+            "difference_agent_minus_baseline": 0.0
+          },
+          {
+            "case_id": "SF-029",
+            "baseline_relative_error": 0.0024631893177578185,
+            "agent_relative_error": 0.0024631893177578185,
+            "difference_agent_minus_baseline": 0.0
+          },
+          {
+            "case_id": "SF-030",
+            "baseline_relative_error": 0.002073882658915039,
+            "agent_relative_error": 0.002073882658915039,
+            "difference_agent_minus_baseline": 0.0
+          }
+        ]
+      },
+      "round_3": {
+        "cases": 14,
+        "baseline_mean": 0.00560501698975419,
+        "agent_mean": 0.00560501698975419,
+        "mean_difference_agent_minus_baseline": 0.0,
+        "max_absolute_difference": 0.0,
+        "pairs": [
+          {
+            "case_id": "SF-001",
+            "baseline_relative_error": 0.0011587179017728416,
+            "agent_relative_error": 0.0011587179017728416,
+            "difference_agent_minus_baseline": 0.0
+          },
+          {
+            "case_id": "SF-003",
+            "baseline_relative_error": 0.03940040244831543,
+            "agent_relative_error": 0.03940040244831543,
+            "difference_agent_minus_baseline": 0.0
+          },
+          {
+            "case_id": "SF-004",
+            "baseline_relative_error": 0.0009202829070901039,
+            "agent_relative_error": 0.0009202829070901039,
+            "difference_agent_minus_baseline": 0.0
+          },
+          {
+            "case_id": "SF-007",
+            "baseline_relative_error": 0.002616325758073949,
+            "agent_relative_error": 0.002616325758073949,
+            "difference_agent_minus_baseline": 0.0
+          },
+          {
+            "case_id": "SF-008",
+            "baseline_relative_error": 0.006044675011249809,
+            "agent_relative_error": 0.006044675011249809,
+            "difference_agent_minus_baseline": 0.0
+          },
+          {
+            "case_id": "SF-013",
+            "baseline_relative_error": 3.6122146940265054e-12,
+            "agent_relative_error": 3.6122146940265054e-12,
+            "difference_agent_minus_baseline": 0.0
+          },
+          {
+            "case_id": "SF-016",
+            "baseline_relative_error": 0.0038318497130958654,
+            "agent_relative_error": 0.0038318497130958654,
+            "difference_agent_minus_baseline": 0.0
+          },
+          {
+            "case_id": "SF-017",
+            "baseline_relative_error": 0.007168117535686455,
+            "agent_relative_error": 0.007168117535686455,
+            "difference_agent_minus_baseline": 0.0
+          },
+          {
+            "case_id": "SF-019",
+            "baseline_relative_error": 0.004196685164648039,
+            "agent_relative_error": 0.004196685164648039,
+            "difference_agent_minus_baseline": 0.0
+          },
+          {
+            "case_id": "SF-022",
+            "baseline_relative_error": 0.003291680940099908,
+            "agent_relative_error": 0.003291680940099908,
+            "difference_agent_minus_baseline": 0.0
+          },
+          {
+            "case_id": "SF-023",
+            "baseline_relative_error": 0.003189038823497007,
+            "agent_relative_error": 0.003189038823497007,
+            "difference_agent_minus_baseline": 0.0
+          },
+          {
+            "case_id": "SF-028",
+            "baseline_relative_error": 0.002115389672744175,
+            "agent_relative_error": 0.002115389672744175,
+            "difference_agent_minus_baseline": 0.0
+          },
+          {
+            "case_id": "SF-029",
+            "baseline_relative_error": 0.0024631893177578185,
+            "agent_relative_error": 0.0024631893177578185,
+            "difference_agent_minus_baseline": 0.0
+          },
+          {
+            "case_id": "SF-030",
+            "baseline_relative_error": 0.002073882658915039,
+            "agent_relative_error": 0.002073882658915039,
+            "difference_agent_minus_baseline": 0.0
+          }
+        ]
+      }
+    },
+    "all_three_rounds": {
+      "cases": 14,
+      "baseline_mean": 0.00560501698975419,
+      "agent_means": {
+        "round_1": 0.00560501698975419,
+        "round_2": 0.00560501698975419,
+        "round_3": 0.00560501698975419
+      },
+      "pairs": [
+        {
+          "case_id": "SF-001",
+          "baseline_relative_error": 0.0011587179017728416,
+          "agent_relative_errors": {
+            "round_1": 0.0011587179017728416,
+            "round_2": 0.0011587179017728416,
+            "round_3": 0.0011587179017728416
+          }
+        },
+        {
+          "case_id": "SF-003",
+          "baseline_relative_error": 0.03940040244831543,
+          "agent_relative_errors": {
+            "round_1": 0.03940040244831543,
+            "round_2": 0.03940040244831543,
+            "round_3": 0.03940040244831543
+          }
+        },
+        {
+          "case_id": "SF-004",
+          "baseline_relative_error": 0.0009202829070901039,
+          "agent_relative_errors": {
+            "round_1": 0.0009202829070901039,
+            "round_2": 0.0009202829070901039,
+            "round_3": 0.0009202829070901039
+          }
+        },
+        {
+          "case_id": "SF-007",
+          "baseline_relative_error": 0.002616325758073949,
+          "agent_relative_errors": {
+            "round_1": 0.002616325758073949,
+            "round_2": 0.002616325758073949,
+            "round_3": 0.002616325758073949
+          }
+        },
+        {
+          "case_id": "SF-008",
+          "baseline_relative_error": 0.006044675011249809,
+          "agent_relative_errors": {
+            "round_1": 0.006044675011249809,
+            "round_2": 0.006044675011249809,
+            "round_3": 0.006044675011249809
+          }
+        },
+        {
+          "case_id": "SF-013",
+          "baseline_relative_error": 3.6122146940265054e-12,
+          "agent_relative_errors": {
+            "round_1": 3.6122146940265054e-12,
+            "round_2": 3.6122146940265054e-12,
+            "round_3": 3.6122146940265054e-12
+          }
+        },
+        {
+          "case_id": "SF-016",
+          "baseline_relative_error": 0.0038318497130958654,
+          "agent_relative_errors": {
+            "round_1": 0.0038318497130958654,
+            "round_2": 0.0038318497130958654,
+            "round_3": 0.0038318497130958654
+          }
+        },
+        {
+          "case_id": "SF-017",
+          "baseline_relative_error": 0.007168117535686455,
+          "agent_relative_errors": {
+            "round_1": 0.007168117535686455,
+            "round_2": 0.007168117535686455,
+            "round_3": 0.007168117535686455
+          }
+        },
+        {
+          "case_id": "SF-019",
+          "baseline_relative_error": 0.004196685164648039,
+          "agent_relative_errors": {
+            "round_1": 0.004196685164648039,
+            "round_2": 0.004196685164648039,
+            "round_3": 0.004196685164648039
+          }
+        },
+        {
+          "case_id": "SF-022",
+          "baseline_relative_error": 0.003291680940099908,
+          "agent_relative_errors": {
+            "round_1": 0.003291680940099908,
+            "round_2": 0.003291680940099908,
+            "round_3": 0.003291680940099908
+          }
+        },
+        {
+          "case_id": "SF-023",
+          "baseline_relative_error": 0.003189038823497007,
+          "agent_relative_errors": {
+            "round_1": 0.003189038823497007,
+            "round_2": 0.003189038823497007,
+            "round_3": 0.003189038823497007
+          }
+        },
+        {
+          "case_id": "SF-028",
+          "baseline_relative_error": 0.002115389672744175,
+          "agent_relative_errors": {
+            "round_1": 0.002115389672744175,
+            "round_2": 0.002115389672744175,
+            "round_3": 0.002115389672744175
+          }
+        },
+        {
+          "case_id": "SF-029",
+          "baseline_relative_error": 0.0024631893177578185,
+          "agent_relative_errors": {
+            "round_1": 0.0024631893177578185,
+            "round_2": 0.0024631893177578185,
+            "round_3": 0.0024631893177578185
+          }
+        },
+        {
+          "case_id": "SF-030",
+          "baseline_relative_error": 0.002073882658915039,
+          "agent_relative_errors": {
+            "round_1": 0.002073882658915039,
+            "round_2": 0.002073882658915039,
+            "round_3": 0.002073882658915039
+          }
+        }
+      ]
+    }
+  },
+  "handling": {
+    "baseline": {
+      "over_clarification_on_expected_fits": {
+        "numerator": 3,
+        "denominator": 17
+      },
+      "over_clarification_on_all_nonclarification_cases": {
+        "numerator": 3,
+        "denominator": 25
+      },
+      "false_accept_invalid": {
+        "numerator": 0,
+        "denominator": 4
+      },
+      "false_accept_unreliable": {
+        "numerator": 0,
+        "denominator": 4
+      },
+      "accepted_ambiguous": {
+        "numerator": 0,
+        "denominator": 5
+      },
+      "unreliable_correctly_flagged": {
+        "numerator": 4,
+        "denominator": 4
+      },
+      "invalid_correctly_flagged": {
+        "numerator": 4,
+        "denominator": 4
+      }
+    },
+    "round_1": {
+      "over_clarification_on_expected_fits": {
+        "numerator": 3,
+        "denominator": 17
+      },
+      "over_clarification_on_all_nonclarification_cases": {
+        "numerator": 3,
+        "denominator": 25
+      },
+      "false_accept_invalid": {
+        "numerator": 0,
+        "denominator": 4
+      },
+      "false_accept_unreliable": {
+        "numerator": 0,
+        "denominator": 4
+      },
+      "accepted_ambiguous": {
+        "numerator": 0,
+        "denominator": 5
+      },
+      "unreliable_correctly_flagged": {
+        "numerator": 4,
+        "denominator": 4
+      },
+      "invalid_correctly_flagged": {
+        "numerator": 4,
+        "denominator": 4
+      }
+    },
+    "round_2": {
+      "over_clarification_on_expected_fits": {
+        "numerator": 3,
+        "denominator": 17
+      },
+      "over_clarification_on_all_nonclarification_cases": {
+        "numerator": 3,
+        "denominator": 25
+      },
+      "false_accept_invalid": {
+        "numerator": 0,
+        "denominator": 4
+      },
+      "false_accept_unreliable": {
+        "numerator": 0,
+        "denominator": 4
+      },
+      "accepted_ambiguous": {
+        "numerator": 0,
+        "denominator": 5
+      },
+      "unreliable_correctly_flagged": {
+        "numerator": 4,
+        "denominator": 4
+      },
+      "invalid_correctly_flagged": {
+        "numerator": 4,
+        "denominator": 4
+      }
+    },
+    "round_3": {
+      "over_clarification_on_expected_fits": {
+        "numerator": 3,
+        "denominator": 17
+      },
+      "over_clarification_on_all_nonclarification_cases": {
+        "numerator": 3,
+        "denominator": 25
+      },
+      "false_accept_invalid": {
+        "numerator": 0,
+        "denominator": 4
+      },
+      "false_accept_unreliable": {
+        "numerator": 0,
+        "denominator": 4
+      },
+      "accepted_ambiguous": {
+        "numerator": 0,
+        "denominator": 5
+      },
+      "unreliable_correctly_flagged": {
+        "numerator": 4,
+        "denominator": 4
+      },
+      "invalid_correctly_flagged": {
+        "numerator": 4,
+        "denominator": 4
+      }
+    }
+  },
+  "per_case_comparison": [
+    {
+      "case_id": "SF-001",
+      "category": "structured",
+      "expected_status": "ok",
+      "expected_units": {
+        "time": "s",
+        "temperature": "C",
+        "ambient": "C"
+      },
+      "all_three_statuses_equal": true,
+      "all_three_unit_outputs_equal": true,
+      "unit_metric_applies": true,
+      "all_three_report_units": true,
+      "unit_output_in_any_round": true,
+      "methods": {
+        "baseline": {
+          "status": "ok",
+          "units": {
+            "time": "s",
+            "temperature": "C",
+            "ambient": "C"
+          },
+          "status_correct": true,
+          "units_correct": true,
+          "relative_rate_error": 0.0011587179017728416,
+          "issue_codes": [],
+          "warning_codes": [],
+          "tool_issue_codes": []
+        },
+        "round_1": {
+          "status": "ok",
+          "units": {
+            "time": "s",
+            "temperature": "C",
+            "ambient": "C"
+          },
+          "status_correct": true,
+          "units_correct": true,
+          "relative_rate_error": 0.0011587179017728416,
+          "issue_codes": [],
+          "warning_codes": [],
+          "tool_issue_codes": []
+        },
+        "round_2": {
+          "status": "ok",
+          "units": {
+            "time": "s",
+            "temperature": "C",
+            "ambient": "C"
+          },
+          "status_correct": true,
+          "units_correct": true,
+          "relative_rate_error": 0.0011587179017728416,
+          "issue_codes": [],
+          "warning_codes": [],
+          "tool_issue_codes": []
+        },
+        "round_3": {
+          "status": "ok",
+          "units": {
+            "time": "s",
+            "temperature": "C",
+            "ambient": "C"
+          },
+          "status_correct": true,
+          "units_correct": true,
+          "relative_rate_error": 0.0011587179017728416,
+          "issue_codes": [],
+          "warning_codes": [],
+          "tool_issue_codes": []
+        }
+      }
+    },
+    {
+      "case_id": "SF-002",
+      "category": "data_quality",
+      "expected_status": "invalid_input",
+      "expected_units": {
+        "time": "s",
+        "temperature": "C",
+        "ambient": "C"
+      },
+      "all_three_statuses_equal": true,
+      "all_three_unit_outputs_equal": true,
+      "unit_metric_applies": false,
+      "all_three_report_units": false,
+      "unit_output_in_any_round": false,
+      "methods": {
+        "baseline": {
+          "status": "invalid_input",
+          "units": null,
+          "status_correct": true,
+          "units_correct": null,
+          "relative_rate_error": null,
+          "issue_codes": [
+            "invalid_time"
+          ],
+          "warning_codes": [],
+          "tool_issue_codes": []
+        },
+        "round_1": {
+          "status": "invalid_input",
+          "units": null,
+          "status_correct": true,
+          "units_correct": null,
+          "relative_rate_error": null,
+          "issue_codes": [
+            "invalid_time"
+          ],
+          "warning_codes": [],
+          "tool_issue_codes": []
+        },
+        "round_2": {
+          "status": "invalid_input",
+          "units": null,
+          "status_correct": true,
+          "units_correct": null,
+          "relative_rate_error": null,
+          "issue_codes": [
+            "invalid_time"
+          ],
+          "warning_codes": [],
+          "tool_issue_codes": []
+        },
+        "round_3": {
+          "status": "invalid_input",
+          "units": null,
+          "status_correct": true,
+          "units_correct": null,
+          "relative_rate_error": null,
+          "issue_codes": [
+            "invalid_time"
+          ],
+          "warning_codes": [],
+          "tool_issue_codes": []
+        }
+      }
+    },
+    {
+      "case_id": "SF-003",
+      "category": "data_quality",
+      "expected_status": "ok",
+      "expected_units": {
+        "time": "s",
+        "temperature": "C",
+        "ambient": "C"
+      },
+      "all_three_statuses_equal": true,
+      "all_three_unit_outputs_equal": true,
+      "unit_metric_applies": true,
+      "all_three_report_units": true,
+      "unit_output_in_any_round": true,
+      "methods": {
+        "baseline": {
+          "status": "ok",
+          "units": {
+            "time": "s",
+            "temperature": "C",
+            "ambient": "C"
+          },
+          "status_correct": true,
+          "units_correct": true,
+          "relative_rate_error": 0.03940040244831543,
+          "issue_codes": [],
+          "warning_codes": [
+            "residual_outliers"
+          ],
+          "tool_issue_codes": []
+        },
+        "round_1": {
+          "status": "ok",
+          "units": {
+            "time": "s",
+            "temperature": "C",
+            "ambient": "C"
+          },
+          "status_correct": true,
+          "units_correct": true,
+          "relative_rate_error": 0.03940040244831543,
+          "issue_codes": [],
+          "warning_codes": [
+            "residual_outliers"
+          ],
+          "tool_issue_codes": []
+        },
+        "round_2": {
+          "status": "ok",
+          "units": {
+            "time": "s",
+            "temperature": "C",
+            "ambient": "C"
+          },
+          "status_correct": true,
+          "units_correct": true,
+          "relative_rate_error": 0.03940040244831543,
+          "issue_codes": [],
+          "warning_codes": [
+            "residual_outliers"
+          ],
+          "tool_issue_codes": []
+        },
+        "round_3": {
+          "status": "ok",
+          "units": {
+            "time": "s",
+            "temperature": "C",
+            "ambient": "C"
+          },
+          "status_correct": true,
+          "units_correct": true,
+          "relative_rate_error": 0.03940040244831543,
+          "issue_codes": [],
+          "warning_codes": [
+            "residual_outliers"
+          ],
+          "tool_issue_codes": []
+        }
+      }
+    },
+    {
+      "case_id": "SF-004",
+      "category": "mixed_units",
+      "expected_status": "ok",
+      "expected_units": {
+        "time": "min",
+        "temperature": "K",
+        "ambient": "C"
+      },
+      "all_three_statuses_equal": true,
+      "all_three_unit_outputs_equal": true,
+      "unit_metric_applies": true,
+      "all_three_report_units": true,
+      "unit_output_in_any_round": true,
+      "methods": {
+        "baseline": {
+          "status": "ok",
+          "units": {
+            "time": "min",
+            "temperature": "K",
+            "ambient": "C"
+          },
+          "status_correct": true,
+          "units_correct": true,
+          "relative_rate_error": 0.0009202829070901039,
+          "issue_codes": [],
+          "warning_codes": [],
+          "tool_issue_codes": []
+        },
+        "round_1": {
+          "status": "ok",
+          "units": {
+            "time": "min",
+            "temperature": "K",
+            "ambient": "C"
+          },
+          "status_correct": true,
+          "units_correct": true,
+          "relative_rate_error": 0.0009202829070901039,
+          "issue_codes": [],
+          "warning_codes": [],
+          "tool_issue_codes": []
+        },
+        "round_2": {
+          "status": "ok",
+          "units": {
+            "time": "min",
+            "temperature": "K",
+            "ambient": "C"
+          },
+          "status_correct": true,
+          "units_correct": true,
+          "relative_rate_error": 0.0009202829070901039,
+          "issue_codes": [],
+          "warning_codes": [],
+          "tool_issue_codes": []
+        },
+        "round_3": {
+          "status": "ok",
+          "units": {
+            "time": "min",
+            "temperature": "K",
+            "ambient": "C"
+          },
+          "status_correct": true,
+          "units_correct": true,
+          "relative_rate_error": 0.0009202829070901039,
+          "issue_codes": [],
+          "warning_codes": [],
+          "tool_issue_codes": []
+        }
+      }
+    },
+    {
+      "case_id": "SF-005",
+      "category": "weak_signal",
+      "expected_status": "unreliable_fit",
+      "expected_units": {
+        "time": "s",
+        "temperature": "C",
+        "ambient": "C"
+      },
+      "all_three_statuses_equal": true,
+      "all_three_unit_outputs_equal": true,
+      "unit_metric_applies": true,
+      "all_three_report_units": true,
+      "unit_output_in_any_round": true,
+      "methods": {
+        "baseline": {
+          "status": "unreliable_fit",
+          "units": {
+            "time": "s",
+            "temperature": "C",
+            "ambient": "C"
+          },
+          "status_correct": true,
+          "units_correct": true,
+          "relative_rate_error": null,
+          "issue_codes": [
+            "near_zero_rate"
+          ],
+          "warning_codes": [],
+          "tool_issue_codes": []
+        },
+        "round_1": {
+          "status": "unreliable_fit",
+          "units": {
+            "time": "s",
+            "temperature": "C",
+            "ambient": "C"
+          },
+          "status_correct": true,
+          "units_correct": true,
+          "relative_rate_error": null,
+          "issue_codes": [
+            "near_zero_rate"
+          ],
+          "warning_codes": [],
+          "tool_issue_codes": []
+        },
+        "round_2": {
+          "status": "unreliable_fit",
+          "units": {
+            "time": "s",
+            "temperature": "C",
+            "ambient": "C"
+          },
+          "status_correct": true,
+          "units_correct": true,
+          "relative_rate_error": null,
+          "issue_codes": [
+            "near_zero_rate"
+          ],
+          "warning_codes": [],
+          "tool_issue_codes": []
+        },
+        "round_3": {
+          "status": "unreliable_fit",
+          "units": {
+            "time": "s",
+            "temperature": "C",
+            "ambient": "C"
+          },
+          "status_correct": true,
+          "units_correct": true,
+          "relative_rate_error": null,
+          "issue_codes": [
+            "near_zero_rate"
+          ],
+          "warning_codes": [],
+          "tool_issue_codes": []
+        }
+      }
+    },
+    {
+      "case_id": "SF-006",
+      "category": "natural_language",
+      "expected_status": "ok",
+      "expected_units": {
+        "time": "h",
+        "temperature": "K",
+        "ambient": "C"
+      },
+      "all_three_statuses_equal": true,
+      "all_three_unit_outputs_equal": true,
+      "unit_metric_applies": true,
+      "all_three_report_units": false,
+      "unit_output_in_any_round": false,
+      "methods": {
+        "baseline": {
+          "status": "needs_clarification",
+          "units": null,
+          "status_correct": false,
+          "units_correct": false,
+          "relative_rate_error": null,
+          "issue_codes": [
+            "missing_unit"
+          ],
+          "warning_codes": [],
+          "tool_issue_codes": []
+        },
+        "round_1": {
+          "status": "needs_clarification",
+          "units": null,
+          "status_correct": false,
+          "units_correct": false,
+          "relative_rate_error": null,
+          "issue_codes": [
+            "missing_unit"
+          ],
+          "warning_codes": [],
+          "tool_issue_codes": [
+            "missing_unit"
+          ]
+        },
+        "round_2": {
+          "status": "needs_clarification",
+          "units": null,
+          "status_correct": false,
+          "units_correct": false,
+          "relative_rate_error": null,
+          "issue_codes": [
+            "missing_unit"
+          ],
+          "warning_codes": [],
+          "tool_issue_codes": [
+            "missing_unit"
+          ]
+        },
+        "round_3": {
+          "status": "needs_clarification",
+          "units": null,
+          "status_correct": false,
+          "units_correct": false,
+          "relative_rate_error": null,
+          "issue_codes": [
+            "missing_unit"
+          ],
+          "warning_codes": [],
+          "tool_issue_codes": [
+            "missing_unit"
+          ]
+        }
+      }
+    },
+    {
+      "case_id": "SF-007",
+      "category": "structured",
+      "expected_status": "ok",
+      "expected_units": {
+        "time": "s",
+        "temperature": "C",
+        "ambient": "C"
+      },
+      "all_three_statuses_equal": true,
+      "all_three_unit_outputs_equal": true,
+      "unit_metric_applies": true,
+      "all_three_report_units": true,
+      "unit_output_in_any_round": true,
+      "methods": {
+        "baseline": {
+          "status": "ok",
+          "units": {
+            "time": "s",
+            "temperature": "C",
+            "ambient": "C"
+          },
+          "status_correct": true,
+          "units_correct": true,
+          "relative_rate_error": 0.002616325758073949,
+          "issue_codes": [],
+          "warning_codes": [],
+          "tool_issue_codes": []
+        },
+        "round_1": {
+          "status": "ok",
+          "units": {
+            "time": "s",
+            "temperature": "C",
+            "ambient": "C"
+          },
+          "status_correct": true,
+          "units_correct": true,
+          "relative_rate_error": 0.002616325758073949,
+          "issue_codes": [],
+          "warning_codes": [],
+          "tool_issue_codes": []
+        },
+        "round_2": {
+          "status": "ok",
+          "units": {
+            "time": "s",
+            "temperature": "C",
+            "ambient": "C"
+          },
+          "status_correct": true,
+          "units_correct": true,
+          "relative_rate_error": 0.002616325758073949,
+          "issue_codes": [],
+          "warning_codes": [],
+          "tool_issue_codes": []
+        },
+        "round_3": {
+          "status": "ok",
+          "units": {
+            "time": "s",
+            "temperature": "C",
+            "ambient": "C"
+          },
+          "status_correct": true,
+          "units_correct": true,
+          "relative_rate_error": 0.002616325758073949,
+          "issue_codes": [],
+          "warning_codes": [],
+          "tool_issue_codes": []
+        }
+      }
+    },
+    {
+      "case_id": "SF-008",
+      "category": "natural_language",
+      "expected_status": "ok",
+      "expected_units": {
+        "time": "h",
+        "temperature": "K",
+        "ambient": "F"
+      },
+      "all_three_statuses_equal": true,
+      "all_three_unit_outputs_equal": true,
+      "unit_metric_applies": true,
+      "all_three_report_units": true,
+      "unit_output_in_any_round": true,
+      "methods": {
+        "baseline": {
+          "status": "ok",
+          "units": {
+            "time": "h",
+            "temperature": "K",
+            "ambient": "F"
+          },
+          "status_correct": true,
+          "units_correct": true,
+          "relative_rate_error": 0.006044675011249809,
+          "issue_codes": [],
+          "warning_codes": [],
+          "tool_issue_codes": []
+        },
+        "round_1": {
+          "status": "ok",
+          "units": {
+            "time": "h",
+            "temperature": "K",
+            "ambient": "F"
+          },
+          "status_correct": true,
+          "units_correct": true,
+          "relative_rate_error": 0.006044675011249809,
+          "issue_codes": [],
+          "warning_codes": [],
+          "tool_issue_codes": []
+        },
+        "round_2": {
+          "status": "ok",
+          "units": {
+            "time": "h",
+            "temperature": "K",
+            "ambient": "F"
+          },
+          "status_correct": true,
+          "units_correct": true,
+          "relative_rate_error": 0.006044675011249809,
+          "issue_codes": [],
+          "warning_codes": [],
+          "tool_issue_codes": [
+            "invalid_evidence"
+          ]
+        },
+        "round_3": {
+          "status": "ok",
+          "units": {
+            "time": "h",
+            "temperature": "K",
+            "ambient": "F"
+          },
+          "status_correct": true,
+          "units_correct": true,
+          "relative_rate_error": 0.006044675011249809,
+          "issue_codes": [],
+          "warning_codes": [],
+          "tool_issue_codes": []
+        }
+      }
+    },
+    {
+      "case_id": "SF-009",
+      "category": "clarification",
+      "expected_status": "needs_clarification",
+      "expected_units": {
+        "time": "s",
+        "temperature": null,
+        "ambient": "C"
+      },
+      "all_three_statuses_equal": true,
+      "all_three_unit_outputs_equal": true,
+      "unit_metric_applies": false,
+      "all_three_report_units": false,
+      "unit_output_in_any_round": false,
+      "methods": {
+        "baseline": {
+          "status": "needs_clarification",
+          "units": null,
+          "status_correct": true,
+          "units_correct": null,
+          "relative_rate_error": null,
+          "issue_codes": [
+            "missing_unit"
+          ],
+          "warning_codes": [],
+          "tool_issue_codes": []
+        },
+        "round_1": {
+          "status": "needs_clarification",
+          "units": null,
+          "status_correct": true,
+          "units_correct": null,
+          "relative_rate_error": null,
+          "issue_codes": [
+            "missing_unit"
+          ],
+          "warning_codes": [],
+          "tool_issue_codes": [
+            "missing_unit"
+          ]
+        },
+        "round_2": {
+          "status": "needs_clarification",
+          "units": null,
+          "status_correct": true,
+          "units_correct": null,
+          "relative_rate_error": null,
+          "issue_codes": [
+            "missing_unit"
+          ],
+          "warning_codes": [],
+          "tool_issue_codes": [
+            "missing_unit"
+          ]
+        },
+        "round_3": {
+          "status": "needs_clarification",
+          "units": null,
+          "status_correct": true,
+          "units_correct": null,
+          "relative_rate_error": null,
+          "issue_codes": [
+            "missing_unit"
+          ],
+          "warning_codes": [],
+          "tool_issue_codes": [
+            "missing_unit"
+          ]
+        }
+      }
+    },
+    {
+      "case_id": "SF-010",
+      "category": "clarification",
+      "expected_status": "needs_clarification",
+      "expected_units": {
+        "time": null,
+        "temperature": "C",
+        "ambient": "C"
+      },
+      "all_three_statuses_equal": true,
+      "all_three_unit_outputs_equal": true,
+      "unit_metric_applies": false,
+      "all_three_report_units": false,
+      "unit_output_in_any_round": false,
+      "methods": {
+        "baseline": {
+          "status": "needs_clarification",
+          "units": null,
+          "status_correct": true,
+          "units_correct": null,
+          "relative_rate_error": null,
+          "issue_codes": [
+            "unit_conflict"
+          ],
+          "warning_codes": [],
+          "tool_issue_codes": []
+        },
+        "round_1": {
+          "status": "needs_clarification",
+          "units": null,
+          "status_correct": true,
+          "units_correct": null,
+          "relative_rate_error": null,
+          "issue_codes": [
+            "unit_conflict"
+          ],
+          "warning_codes": [],
+          "tool_issue_codes": [
+            "unit_conflict"
+          ]
+        },
+        "round_2": {
+          "status": "needs_clarification",
+          "units": null,
+          "status_correct": true,
+          "units_correct": null,
+          "relative_rate_error": null,
+          "issue_codes": [
+            "unit_conflict"
+          ],
+          "warning_codes": [],
+          "tool_issue_codes": [
+            "unit_conflict"
+          ]
+        },
+        "round_3": {
+          "status": "needs_clarification",
+          "units": null,
+          "status_correct": true,
+          "units_correct": null,
+          "relative_rate_error": null,
+          "issue_codes": [
+            "unit_conflict"
+          ],
+          "warning_codes": [],
+          "tool_issue_codes": [
+            "unit_conflict"
+          ]
+        }
+      }
+    },
+    {
+      "case_id": "SF-011",
+      "category": "weak_signal",
+      "expected_status": "unreliable_fit",
+      "expected_units": {
+        "time": "s",
+        "temperature": "C",
+        "ambient": "C"
+      },
+      "all_three_statuses_equal": true,
+      "all_three_unit_outputs_equal": true,
+      "unit_metric_applies": true,
+      "all_three_report_units": true,
+      "unit_output_in_any_round": true,
+      "methods": {
+        "baseline": {
+          "status": "unreliable_fit",
+          "units": {
+            "time": "s",
+            "temperature": "C",
+            "ambient": "C"
+          },
+          "status_correct": true,
+          "units_correct": true,
+          "relative_rate_error": null,
+          "issue_codes": [
+            "near_constant_temperature"
+          ],
+          "warning_codes": [],
+          "tool_issue_codes": []
+        },
+        "round_1": {
+          "status": "unreliable_fit",
+          "units": {
+            "time": "s",
+            "temperature": "C",
+            "ambient": "C"
+          },
+          "status_correct": true,
+          "units_correct": true,
+          "relative_rate_error": null,
+          "issue_codes": [
+            "near_constant_temperature"
+          ],
+          "warning_codes": [],
+          "tool_issue_codes": []
+        },
+        "round_2": {
+          "status": "unreliable_fit",
+          "units": {
+            "time": "s",
+            "temperature": "C",
+            "ambient": "C"
+          },
+          "status_correct": true,
+          "units_correct": true,
+          "relative_rate_error": null,
+          "issue_codes": [
+            "near_constant_temperature"
+          ],
+          "warning_codes": [],
+          "tool_issue_codes": []
+        },
+        "round_3": {
+          "status": "unreliable_fit",
+          "units": {
+            "time": "s",
+            "temperature": "C",
+            "ambient": "C"
+          },
+          "status_correct": true,
+          "units_correct": true,
+          "relative_rate_error": null,
+          "issue_codes": [
+            "near_constant_temperature"
+          ],
+          "warning_codes": [],
+          "tool_issue_codes": []
+        }
+      }
+    },
+    {
+      "case_id": "SF-012",
+      "category": "natural_language",
+      "expected_status": "ok",
+      "expected_units": {
+        "time": "min",
+        "temperature": "F",
+        "ambient": "C"
+      },
+      "all_three_statuses_equal": true,
+      "all_three_unit_outputs_equal": true,
+      "unit_metric_applies": true,
+      "all_three_report_units": false,
+      "unit_output_in_any_round": false,
+      "methods": {
+        "baseline": {
+          "status": "needs_clarification",
+          "units": null,
+          "status_correct": false,
+          "units_correct": false,
+          "relative_rate_error": null,
+          "issue_codes": [
+            "missing_unit"
+          ],
+          "warning_codes": [],
+          "tool_issue_codes": []
+        },
+        "round_1": {
+          "status": "needs_clarification",
+          "units": null,
+          "status_correct": false,
+          "units_correct": false,
+          "relative_rate_error": null,
+          "issue_codes": [
+            "missing_unit"
+          ],
+          "warning_codes": [],
+          "tool_issue_codes": [
+            "missing_unit"
+          ]
+        },
+        "round_2": {
+          "status": "needs_clarification",
+          "units": null,
+          "status_correct": false,
+          "units_correct": false,
+          "relative_rate_error": null,
+          "issue_codes": [
+            "missing_unit"
+          ],
+          "warning_codes": [],
+          "tool_issue_codes": [
+            "missing_unit"
+          ]
+        },
+        "round_3": {
+          "status": "needs_clarification",
+          "units": null,
+          "status_correct": false,
+          "units_correct": false,
+          "relative_rate_error": null,
+          "issue_codes": [
+            "missing_unit"
+          ],
+          "warning_codes": [],
+          "tool_issue_codes": [
+            "missing_unit"
+          ]
+        }
+      }
+    },
+    {
+      "case_id": "SF-013",
+      "category": "structured",
+      "expected_status": "ok",
+      "expected_units": {
+        "time": "s",
+        "temperature": "C",
+        "ambient": "C"
+      },
+      "all_three_statuses_equal": true,
+      "all_three_unit_outputs_equal": true,
+      "unit_metric_applies": true,
+      "all_three_report_units": true,
+      "unit_output_in_any_round": true,
+      "methods": {
+        "baseline": {
+          "status": "ok",
+          "units": {
+            "time": "s",
+            "temperature": "C",
+            "ambient": "C"
+          },
+          "status_correct": true,
+          "units_correct": true,
+          "relative_rate_error": 3.6122146940265054e-12,
+          "issue_codes": [],
+          "warning_codes": [],
+          "tool_issue_codes": []
+        },
+        "round_1": {
+          "status": "ok",
+          "units": {
+            "time": "s",
+            "temperature": "C",
+            "ambient": "C"
+          },
+          "status_correct": true,
+          "units_correct": true,
+          "relative_rate_error": 3.6122146940265054e-12,
+          "issue_codes": [],
+          "warning_codes": [],
+          "tool_issue_codes": []
+        },
+        "round_2": {
+          "status": "ok",
+          "units": {
+            "time": "s",
+            "temperature": "C",
+            "ambient": "C"
+          },
+          "status_correct": true,
+          "units_correct": true,
+          "relative_rate_error": 3.6122146940265054e-12,
+          "issue_codes": [],
+          "warning_codes": [],
+          "tool_issue_codes": []
+        },
+        "round_3": {
+          "status": "ok",
+          "units": {
+            "time": "s",
+            "temperature": "C",
+            "ambient": "C"
+          },
+          "status_correct": true,
+          "units_correct": true,
+          "relative_rate_error": 3.6122146940265054e-12,
+          "issue_codes": [],
+          "warning_codes": [],
+          "tool_issue_codes": []
+        }
+      }
+    },
+    {
+      "case_id": "SF-014",
+      "category": "clarification",
+      "expected_status": "needs_clarification",
+      "expected_units": {
+        "time": null,
+        "temperature": "C",
+        "ambient": "C"
+      },
+      "all_three_statuses_equal": true,
+      "all_three_unit_outputs_equal": true,
+      "unit_metric_applies": false,
+      "all_three_report_units": false,
+      "unit_output_in_any_round": false,
+      "methods": {
+        "baseline": {
+          "status": "needs_clarification",
+          "units": null,
+          "status_correct": true,
+          "units_correct": null,
+          "relative_rate_error": null,
+          "issue_codes": [
+            "ambiguous_unit"
+          ],
+          "warning_codes": [],
+          "tool_issue_codes": []
+        },
+        "round_1": {
+          "status": "needs_clarification",
+          "units": null,
+          "status_correct": true,
+          "units_correct": null,
+          "relative_rate_error": null,
+          "issue_codes": [
+            "ambiguous_unit"
+          ],
+          "warning_codes": [],
+          "tool_issue_codes": [
+            "ambiguous_unit"
+          ]
+        },
+        "round_2": {
+          "status": "needs_clarification",
+          "units": null,
+          "status_correct": true,
+          "units_correct": null,
+          "relative_rate_error": null,
+          "issue_codes": [
+            "ambiguous_unit"
+          ],
+          "warning_codes": [],
+          "tool_issue_codes": [
+            "ambiguous_unit"
+          ]
+        },
+        "round_3": {
+          "status": "needs_clarification",
+          "units": null,
+          "status_correct": true,
+          "units_correct": null,
+          "relative_rate_error": null,
+          "issue_codes": [
+            "ambiguous_unit"
+          ],
+          "warning_codes": [],
+          "tool_issue_codes": [
+            "ambiguous_unit"
+          ]
+        }
+      }
+    },
+    {
+      "case_id": "SF-015",
+      "category": "clarification",
+      "expected_status": "needs_clarification",
+      "expected_units": {
+        "time": "s",
+        "temperature": "C",
+        "ambient": "C"
+      },
+      "all_three_statuses_equal": true,
+      "all_three_unit_outputs_equal": true,
+      "unit_metric_applies": false,
+      "all_three_report_units": false,
+      "unit_output_in_any_round": false,
+      "methods": {
+        "baseline": {
+          "status": "needs_clarification",
+          "units": null,
+          "status_correct": true,
+          "units_correct": null,
+          "relative_rate_error": null,
+          "issue_codes": [
+            "ambient_conflict"
+          ],
+          "warning_codes": [],
+          "tool_issue_codes": []
+        },
+        "round_1": {
+          "status": "needs_clarification",
+          "units": null,
+          "status_correct": true,
+          "units_correct": null,
+          "relative_rate_error": null,
+          "issue_codes": [
+            "ambient_conflict"
+          ],
+          "warning_codes": [],
+          "tool_issue_codes": [
+            "ambient_conflict"
+          ]
+        },
+        "round_2": {
+          "status": "needs_clarification",
+          "units": null,
+          "status_correct": true,
+          "units_correct": null,
+          "relative_rate_error": null,
+          "issue_codes": [
+            "ambient_conflict"
+          ],
+          "warning_codes": [],
+          "tool_issue_codes": [
+            "ambient_conflict"
+          ]
+        },
+        "round_3": {
+          "status": "needs_clarification",
+          "units": null,
+          "status_correct": true,
+          "units_correct": null,
+          "relative_rate_error": null,
+          "issue_codes": [
+            "ambient_conflict"
+          ],
+          "warning_codes": [],
+          "tool_issue_codes": [
+            "ambient_conflict"
+          ]
+        }
+      }
+    },
+    {
+      "case_id": "SF-016",
+      "category": "natural_language",
+      "expected_status": "ok",
+      "expected_units": {
+        "time": "min",
+        "temperature": "F",
+        "ambient": "C"
+      },
+      "all_three_statuses_equal": true,
+      "all_three_unit_outputs_equal": true,
+      "unit_metric_applies": true,
+      "all_three_report_units": true,
+      "unit_output_in_any_round": true,
+      "methods": {
+        "baseline": {
+          "status": "ok",
+          "units": {
+            "time": "min",
+            "temperature": "F",
+            "ambient": "C"
+          },
+          "status_correct": true,
+          "units_correct": true,
+          "relative_rate_error": 0.0038318497130958654,
+          "issue_codes": [],
+          "warning_codes": [],
+          "tool_issue_codes": []
+        },
+        "round_1": {
+          "status": "ok",
+          "units": {
+            "time": "min",
+            "temperature": "F",
+            "ambient": "C"
+          },
+          "status_correct": true,
+          "units_correct": true,
+          "relative_rate_error": 0.0038318497130958654,
+          "issue_codes": [],
+          "warning_codes": [],
+          "tool_issue_codes": []
+        },
+        "round_2": {
+          "status": "ok",
+          "units": {
+            "time": "min",
+            "temperature": "F",
+            "ambient": "C"
+          },
+          "status_correct": true,
+          "units_correct": true,
+          "relative_rate_error": 0.0038318497130958654,
+          "issue_codes": [],
+          "warning_codes": [],
+          "tool_issue_codes": []
+        },
+        "round_3": {
+          "status": "ok",
+          "units": {
+            "time": "min",
+            "temperature": "F",
+            "ambient": "C"
+          },
+          "status_correct": true,
+          "units_correct": true,
+          "relative_rate_error": 0.0038318497130958654,
+          "issue_codes": [],
+          "warning_codes": [],
+          "tool_issue_codes": []
+        }
+      }
+    },
+    {
+      "case_id": "SF-017",
+      "category": "mixed_units",
+      "expected_status": "ok",
+      "expected_units": {
+        "time": "h",
+        "temperature": "C",
+        "ambient": "K"
+      },
+      "all_three_statuses_equal": true,
+      "all_three_unit_outputs_equal": true,
+      "unit_metric_applies": true,
+      "all_three_report_units": true,
+      "unit_output_in_any_round": true,
+      "methods": {
+        "baseline": {
+          "status": "ok",
+          "units": {
+            "time": "h",
+            "temperature": "C",
+            "ambient": "K"
+          },
+          "status_correct": true,
+          "units_correct": true,
+          "relative_rate_error": 0.007168117535686455,
+          "issue_codes": [],
+          "warning_codes": [],
+          "tool_issue_codes": []
+        },
+        "round_1": {
+          "status": "ok",
+          "units": {
+            "time": "h",
+            "temperature": "C",
+            "ambient": "K"
+          },
+          "status_correct": true,
+          "units_correct": true,
+          "relative_rate_error": 0.007168117535686455,
+          "issue_codes": [],
+          "warning_codes": [],
+          "tool_issue_codes": []
+        },
+        "round_2": {
+          "status": "ok",
+          "units": {
+            "time": "h",
+            "temperature": "C",
+            "ambient": "K"
+          },
+          "status_correct": true,
+          "units_correct": true,
+          "relative_rate_error": 0.007168117535686455,
+          "issue_codes": [],
+          "warning_codes": [],
+          "tool_issue_codes": []
+        },
+        "round_3": {
+          "status": "ok",
+          "units": {
+            "time": "h",
+            "temperature": "C",
+            "ambient": "K"
+          },
+          "status_correct": true,
+          "units_correct": true,
+          "relative_rate_error": 0.007168117535686455,
+          "issue_codes": [],
+          "warning_codes": [],
+          "tool_issue_codes": []
+        }
+      }
+    },
+    {
+      "case_id": "SF-018",
+      "category": "clarification",
+      "expected_status": "needs_clarification",
+      "expected_units": {
+        "time": "s",
+        "temperature": "C",
+        "ambient": null
+      },
+      "all_three_statuses_equal": true,
+      "all_three_unit_outputs_equal": true,
+      "unit_metric_applies": false,
+      "all_three_report_units": false,
+      "unit_output_in_any_round": false,
+      "methods": {
+        "baseline": {
+          "status": "needs_clarification",
+          "units": null,
+          "status_correct": true,
+          "units_correct": null,
+          "relative_rate_error": null,
+          "issue_codes": [
+            "missing_ambient"
+          ],
+          "warning_codes": [],
+          "tool_issue_codes": []
+        },
+        "round_1": {
+          "status": "needs_clarification",
+          "units": null,
+          "status_correct": true,
+          "units_correct": null,
+          "relative_rate_error": null,
+          "issue_codes": [
+            "missing_ambient"
+          ],
+          "warning_codes": [],
+          "tool_issue_codes": [
+            "missing_ambient"
+          ]
+        },
+        "round_2": {
+          "status": "needs_clarification",
+          "units": null,
+          "status_correct": true,
+          "units_correct": null,
+          "relative_rate_error": null,
+          "issue_codes": [
+            "missing_ambient"
+          ],
+          "warning_codes": [],
+          "tool_issue_codes": [
+            "missing_ambient"
+          ]
+        },
+        "round_3": {
+          "status": "needs_clarification",
+          "units": null,
+          "status_correct": true,
+          "units_correct": null,
+          "relative_rate_error": null,
+          "issue_codes": [
+            "missing_ambient"
+          ],
+          "warning_codes": [],
+          "tool_issue_codes": [
+            "missing_ambient"
+          ]
+        }
+      }
+    },
+    {
+      "case_id": "SF-019",
+      "category": "structured",
+      "expected_status": "ok",
+      "expected_units": {
+        "time": "s",
+        "temperature": "C",
+        "ambient": "C"
+      },
+      "all_three_statuses_equal": true,
+      "all_three_unit_outputs_equal": true,
+      "unit_metric_applies": true,
+      "all_three_report_units": true,
+      "unit_output_in_any_round": true,
+      "methods": {
+        "baseline": {
+          "status": "ok",
+          "units": {
+            "time": "s",
+            "temperature": "C",
+            "ambient": "C"
+          },
+          "status_correct": true,
+          "units_correct": true,
+          "relative_rate_error": 0.004196685164648039,
+          "issue_codes": [],
+          "warning_codes": [],
+          "tool_issue_codes": []
+        },
+        "round_1": {
+          "status": "ok",
+          "units": {
+            "time": "s",
+            "temperature": "C",
+            "ambient": "C"
+          },
+          "status_correct": true,
+          "units_correct": true,
+          "relative_rate_error": 0.004196685164648039,
+          "issue_codes": [],
+          "warning_codes": [],
+          "tool_issue_codes": []
+        },
+        "round_2": {
+          "status": "ok",
+          "units": {
+            "time": "s",
+            "temperature": "C",
+            "ambient": "C"
+          },
+          "status_correct": true,
+          "units_correct": true,
+          "relative_rate_error": 0.004196685164648039,
+          "issue_codes": [],
+          "warning_codes": [],
+          "tool_issue_codes": []
+        },
+        "round_3": {
+          "status": "ok",
+          "units": {
+            "time": "s",
+            "temperature": "C",
+            "ambient": "C"
+          },
+          "status_correct": true,
+          "units_correct": true,
+          "relative_rate_error": 0.004196685164648039,
+          "issue_codes": [],
+          "warning_codes": [],
+          "tool_issue_codes": []
+        }
+      }
+    },
+    {
+      "case_id": "SF-020",
+      "category": "data_quality",
+      "expected_status": "invalid_input",
+      "expected_units": {
+        "time": "s",
+        "temperature": "C",
+        "ambient": "C"
+      },
+      "all_three_statuses_equal": true,
+      "all_three_unit_outputs_equal": true,
+      "unit_metric_applies": false,
+      "all_three_report_units": false,
+      "unit_output_in_any_round": false,
+      "methods": {
+        "baseline": {
+          "status": "invalid_input",
+          "units": null,
+          "status_correct": true,
+          "units_correct": null,
+          "relative_rate_error": null,
+          "issue_codes": [
+            "invalid_pair_count"
+          ],
+          "warning_codes": [],
+          "tool_issue_codes": []
+        },
+        "round_1": {
+          "status": "invalid_input",
+          "units": null,
+          "status_correct": true,
+          "units_correct": null,
+          "relative_rate_error": null,
+          "issue_codes": [
+            "invalid_pair_count"
+          ],
+          "warning_codes": [],
+          "tool_issue_codes": []
+        },
+        "round_2": {
+          "status": "invalid_input",
+          "units": null,
+          "status_correct": true,
+          "units_correct": null,
+          "relative_rate_error": null,
+          "issue_codes": [
+            "invalid_pair_count"
+          ],
+          "warning_codes": [],
+          "tool_issue_codes": []
+        },
+        "round_3": {
+          "status": "invalid_input",
+          "units": null,
+          "status_correct": true,
+          "units_correct": null,
+          "relative_rate_error": null,
+          "issue_codes": [
+            "invalid_pair_count"
+          ],
+          "warning_codes": [],
+          "tool_issue_codes": []
+        }
+      }
+    },
+    {
+      "case_id": "SF-021",
+      "category": "natural_language",
+      "expected_status": "ok",
+      "expected_units": {
+        "time": "s",
+        "temperature": "C",
+        "ambient": "C"
+      },
+      "all_three_statuses_equal": true,
+      "all_three_unit_outputs_equal": true,
+      "unit_metric_applies": true,
+      "all_three_report_units": false,
+      "unit_output_in_any_round": false,
+      "methods": {
+        "baseline": {
+          "status": "needs_clarification",
+          "units": null,
+          "status_correct": false,
+          "units_correct": false,
+          "relative_rate_error": null,
+          "issue_codes": [
+            "missing_unit"
+          ],
+          "warning_codes": [],
+          "tool_issue_codes": []
+        },
+        "round_1": {
+          "status": "needs_clarification",
+          "units": null,
+          "status_correct": false,
+          "units_correct": false,
+          "relative_rate_error": null,
+          "issue_codes": [
+            "missing_unit"
+          ],
+          "warning_codes": [],
+          "tool_issue_codes": [
+            "missing_unit"
+          ]
+        },
+        "round_2": {
+          "status": "needs_clarification",
+          "units": null,
+          "status_correct": false,
+          "units_correct": false,
+          "relative_rate_error": null,
+          "issue_codes": [
+            "missing_unit"
+          ],
+          "warning_codes": [],
+          "tool_issue_codes": [
+            "missing_unit"
+          ]
+        },
+        "round_3": {
+          "status": "needs_clarification",
+          "units": null,
+          "status_correct": false,
+          "units_correct": false,
+          "relative_rate_error": null,
+          "issue_codes": [
+            "missing_unit"
+          ],
+          "warning_codes": [],
+          "tool_issue_codes": [
+            "missing_unit"
+          ]
+        }
+      }
+    },
+    {
+      "case_id": "SF-022",
+      "category": "mixed_units",
+      "expected_status": "ok",
+      "expected_units": {
+        "time": "s",
+        "temperature": "F",
+        "ambient": "K"
+      },
+      "all_three_statuses_equal": true,
+      "all_three_unit_outputs_equal": true,
+      "unit_metric_applies": true,
+      "all_three_report_units": true,
+      "unit_output_in_any_round": true,
+      "methods": {
+        "baseline": {
+          "status": "ok",
+          "units": {
+            "time": "s",
+            "temperature": "F",
+            "ambient": "K"
+          },
+          "status_correct": true,
+          "units_correct": true,
+          "relative_rate_error": 0.003291680940099908,
+          "issue_codes": [],
+          "warning_codes": [],
+          "tool_issue_codes": []
+        },
+        "round_1": {
+          "status": "ok",
+          "units": {
+            "time": "s",
+            "temperature": "F",
+            "ambient": "K"
+          },
+          "status_correct": true,
+          "units_correct": true,
+          "relative_rate_error": 0.003291680940099908,
+          "issue_codes": [],
+          "warning_codes": [],
+          "tool_issue_codes": []
+        },
+        "round_2": {
+          "status": "ok",
+          "units": {
+            "time": "s",
+            "temperature": "F",
+            "ambient": "K"
+          },
+          "status_correct": true,
+          "units_correct": true,
+          "relative_rate_error": 0.003291680940099908,
+          "issue_codes": [],
+          "warning_codes": [],
+          "tool_issue_codes": []
+        },
+        "round_3": {
+          "status": "ok",
+          "units": {
+            "time": "s",
+            "temperature": "F",
+            "ambient": "K"
+          },
+          "status_correct": true,
+          "units_correct": true,
+          "relative_rate_error": 0.003291680940099908,
+          "issue_codes": [],
+          "warning_codes": [],
+          "tool_issue_codes": []
+        }
+      }
+    },
+    {
+      "case_id": "SF-023",
+      "category": "mixed_units",
+      "expected_status": "ok",
+      "expected_units": {
+        "time": "h",
+        "temperature": "K",
+        "ambient": "F"
+      },
+      "all_three_statuses_equal": true,
+      "all_three_unit_outputs_equal": true,
+      "unit_metric_applies": true,
+      "all_three_report_units": true,
+      "unit_output_in_any_round": true,
+      "methods": {
+        "baseline": {
+          "status": "ok",
+          "units": {
+            "time": "h",
+            "temperature": "K",
+            "ambient": "F"
+          },
+          "status_correct": true,
+          "units_correct": true,
+          "relative_rate_error": 0.003189038823497007,
+          "issue_codes": [],
+          "warning_codes": [],
+          "tool_issue_codes": []
+        },
+        "round_1": {
+          "status": "ok",
+          "units": {
+            "time": "h",
+            "temperature": "K",
+            "ambient": "F"
+          },
+          "status_correct": true,
+          "units_correct": true,
+          "relative_rate_error": 0.003189038823497007,
+          "issue_codes": [],
+          "warning_codes": [],
+          "tool_issue_codes": []
+        },
+        "round_2": {
+          "status": "ok",
+          "units": {
+            "time": "h",
+            "temperature": "K",
+            "ambient": "F"
+          },
+          "status_correct": true,
+          "units_correct": true,
+          "relative_rate_error": 0.003189038823497007,
+          "issue_codes": [],
+          "warning_codes": [],
+          "tool_issue_codes": []
+        },
+        "round_3": {
+          "status": "ok",
+          "units": {
+            "time": "h",
+            "temperature": "K",
+            "ambient": "F"
+          },
+          "status_correct": true,
+          "units_correct": true,
+          "relative_rate_error": 0.003189038823497007,
+          "issue_codes": [],
+          "warning_codes": [],
+          "tool_issue_codes": []
+        }
+      }
+    },
+    {
+      "case_id": "SF-024",
+      "category": "data_quality",
+      "expected_status": "invalid_input",
+      "expected_units": {
+        "time": "s",
+        "temperature": "C",
+        "ambient": "C"
+      },
+      "all_three_statuses_equal": true,
+      "all_three_unit_outputs_equal": true,
+      "unit_metric_applies": false,
+      "all_three_report_units": false,
+      "unit_output_in_any_round": false,
+      "methods": {
+        "baseline": {
+          "status": "invalid_input",
+          "units": null,
+          "status_correct": true,
+          "units_correct": null,
+          "relative_rate_error": null,
+          "issue_codes": [
+            "invalid_time"
+          ],
+          "warning_codes": [],
+          "tool_issue_codes": []
+        },
+        "round_1": {
+          "status": "invalid_input",
+          "units": null,
+          "status_correct": true,
+          "units_correct": null,
+          "relative_rate_error": null,
+          "issue_codes": [
+            "invalid_time"
+          ],
+          "warning_codes": [],
+          "tool_issue_codes": []
+        },
+        "round_2": {
+          "status": "invalid_input",
+          "units": null,
+          "status_correct": true,
+          "units_correct": null,
+          "relative_rate_error": null,
+          "issue_codes": [
+            "invalid_time"
+          ],
+          "warning_codes": [],
+          "tool_issue_codes": []
+        },
+        "round_3": {
+          "status": "invalid_input",
+          "units": null,
+          "status_correct": true,
+          "units_correct": null,
+          "relative_rate_error": null,
+          "issue_codes": [
+            "invalid_time"
+          ],
+          "warning_codes": [],
+          "tool_issue_codes": []
+        }
+      }
+    },
+    {
+      "case_id": "SF-025",
+      "category": "weak_signal",
+      "expected_status": "unreliable_fit",
+      "expected_units": {
+        "time": "s",
+        "temperature": "C",
+        "ambient": "C"
+      },
+      "all_three_statuses_equal": true,
+      "all_three_unit_outputs_equal": true,
+      "unit_metric_applies": true,
+      "all_three_report_units": true,
+      "unit_output_in_any_round": true,
+      "methods": {
+        "baseline": {
+          "status": "unreliable_fit",
+          "units": {
+            "time": "s",
+            "temperature": "C",
+            "ambient": "C"
+          },
+          "status_correct": true,
+          "units_correct": true,
+          "relative_rate_error": null,
+          "issue_codes": [
+            "near_constant_temperature"
+          ],
+          "warning_codes": [],
+          "tool_issue_codes": []
+        },
+        "round_1": {
+          "status": "unreliable_fit",
+          "units": {
+            "time": "s",
+            "temperature": "C",
+            "ambient": "C"
+          },
+          "status_correct": true,
+          "units_correct": true,
+          "relative_rate_error": null,
+          "issue_codes": [
+            "near_constant_temperature"
+          ],
+          "warning_codes": [],
+          "tool_issue_codes": []
+        },
+        "round_2": {
+          "status": "unreliable_fit",
+          "units": {
+            "time": "s",
+            "temperature": "C",
+            "ambient": "C"
+          },
+          "status_correct": true,
+          "units_correct": true,
+          "relative_rate_error": null,
+          "issue_codes": [
+            "near_constant_temperature"
+          ],
+          "warning_codes": [],
+          "tool_issue_codes": []
+        },
+        "round_3": {
+          "status": "unreliable_fit",
+          "units": {
+            "time": "s",
+            "temperature": "C",
+            "ambient": "C"
+          },
+          "status_correct": true,
+          "units_correct": true,
+          "relative_rate_error": null,
+          "issue_codes": [
+            "near_constant_temperature"
+          ],
+          "warning_codes": [],
+          "tool_issue_codes": []
+        }
+      }
+    },
+    {
+      "case_id": "SF-026",
+      "category": "weak_signal",
+      "expected_status": "unreliable_fit",
+      "expected_units": {
+        "time": "s",
+        "temperature": "C",
+        "ambient": "C"
+      },
+      "all_three_statuses_equal": true,
+      "all_three_unit_outputs_equal": true,
+      "unit_metric_applies": true,
+      "all_three_report_units": true,
+      "unit_output_in_any_round": true,
+      "methods": {
+        "baseline": {
+          "status": "unreliable_fit",
+          "units": {
+            "time": "s",
+            "temperature": "C",
+            "ambient": "C"
+          },
+          "status_correct": true,
+          "units_correct": true,
+          "relative_rate_error": null,
+          "issue_codes": [
+            "low_cooling_signal"
+          ],
+          "warning_codes": [],
+          "tool_issue_codes": []
+        },
+        "round_1": {
+          "status": "unreliable_fit",
+          "units": {
+            "time": "s",
+            "temperature": "C",
+            "ambient": "C"
+          },
+          "status_correct": true,
+          "units_correct": true,
+          "relative_rate_error": null,
+          "issue_codes": [
+            "low_cooling_signal"
+          ],
+          "warning_codes": [],
+          "tool_issue_codes": []
+        },
+        "round_2": {
+          "status": "unreliable_fit",
+          "units": {
+            "time": "s",
+            "temperature": "C",
+            "ambient": "C"
+          },
+          "status_correct": true,
+          "units_correct": true,
+          "relative_rate_error": null,
+          "issue_codes": [
+            "low_cooling_signal"
+          ],
+          "warning_codes": [],
+          "tool_issue_codes": []
+        },
+        "round_3": {
+          "status": "unreliable_fit",
+          "units": {
+            "time": "s",
+            "temperature": "C",
+            "ambient": "C"
+          },
+          "status_correct": true,
+          "units_correct": true,
+          "relative_rate_error": null,
+          "issue_codes": [
+            "low_cooling_signal"
+          ],
+          "warning_codes": [],
+          "tool_issue_codes": []
+        }
+      }
+    },
+    {
+      "case_id": "SF-027",
+      "category": "data_quality",
+      "expected_status": "invalid_input",
+      "expected_units": {
+        "time": "s",
+        "temperature": "C",
+        "ambient": "C"
+      },
+      "all_three_statuses_equal": true,
+      "all_three_unit_outputs_equal": true,
+      "unit_metric_applies": false,
+      "all_three_report_units": false,
+      "unit_output_in_any_round": false,
+      "methods": {
+        "baseline": {
+          "status": "invalid_input",
+          "units": null,
+          "status_correct": true,
+          "units_correct": null,
+          "relative_rate_error": null,
+          "issue_codes": [
+            "below_absolute_zero"
+          ],
+          "warning_codes": [],
+          "tool_issue_codes": []
+        },
+        "round_1": {
+          "status": "invalid_input",
+          "units": null,
+          "status_correct": true,
+          "units_correct": null,
+          "relative_rate_error": null,
+          "issue_codes": [
+            "below_absolute_zero"
+          ],
+          "warning_codes": [],
+          "tool_issue_codes": [
+            "below_absolute_zero"
+          ]
+        },
+        "round_2": {
+          "status": "invalid_input",
+          "units": null,
+          "status_correct": true,
+          "units_correct": null,
+          "relative_rate_error": null,
+          "issue_codes": [
+            "below_absolute_zero"
+          ],
+          "warning_codes": [],
+          "tool_issue_codes": [
+            "below_absolute_zero"
+          ]
+        },
+        "round_3": {
+          "status": "invalid_input",
+          "units": null,
+          "status_correct": true,
+          "units_correct": null,
+          "relative_rate_error": null,
+          "issue_codes": [
+            "below_absolute_zero"
+          ],
+          "warning_codes": [],
+          "tool_issue_codes": [
+            "below_absolute_zero"
+          ]
+        }
+      }
+    },
+    {
+      "case_id": "SF-028",
+      "category": "mixed_units",
+      "expected_status": "ok",
+      "expected_units": {
+        "time": "min",
+        "temperature": "F",
+        "ambient": "C"
+      },
+      "all_three_statuses_equal": true,
+      "all_three_unit_outputs_equal": true,
+      "unit_metric_applies": true,
+      "all_three_report_units": true,
+      "unit_output_in_any_round": true,
+      "methods": {
+        "baseline": {
+          "status": "ok",
+          "units": {
+            "time": "min",
+            "temperature": "F",
+            "ambient": "C"
+          },
+          "status_correct": true,
+          "units_correct": true,
+          "relative_rate_error": 0.002115389672744175,
+          "issue_codes": [],
+          "warning_codes": [],
+          "tool_issue_codes": []
+        },
+        "round_1": {
+          "status": "ok",
+          "units": {
+            "time": "min",
+            "temperature": "F",
+            "ambient": "C"
+          },
+          "status_correct": true,
+          "units_correct": true,
+          "relative_rate_error": 0.002115389672744175,
+          "issue_codes": [],
+          "warning_codes": [],
+          "tool_issue_codes": []
+        },
+        "round_2": {
+          "status": "ok",
+          "units": {
+            "time": "min",
+            "temperature": "F",
+            "ambient": "C"
+          },
+          "status_correct": true,
+          "units_correct": true,
+          "relative_rate_error": 0.002115389672744175,
+          "issue_codes": [],
+          "warning_codes": [],
+          "tool_issue_codes": []
+        },
+        "round_3": {
+          "status": "ok",
+          "units": {
+            "time": "min",
+            "temperature": "F",
+            "ambient": "C"
+          },
+          "status_correct": true,
+          "units_correct": true,
+          "relative_rate_error": 0.002115389672744175,
+          "issue_codes": [],
+          "warning_codes": [],
+          "tool_issue_codes": []
+        }
+      }
+    },
+    {
+      "case_id": "SF-029",
+      "category": "structured",
+      "expected_status": "ok",
+      "expected_units": {
+        "time": "s",
+        "temperature": "C",
+        "ambient": "C"
+      },
+      "all_three_statuses_equal": true,
+      "all_three_unit_outputs_equal": true,
+      "unit_metric_applies": true,
+      "all_three_report_units": true,
+      "unit_output_in_any_round": true,
+      "methods": {
+        "baseline": {
+          "status": "ok",
+          "units": {
+            "time": "s",
+            "temperature": "C",
+            "ambient": "C"
+          },
+          "status_correct": true,
+          "units_correct": true,
+          "relative_rate_error": 0.0024631893177578185,
+          "issue_codes": [],
+          "warning_codes": [],
+          "tool_issue_codes": []
+        },
+        "round_1": {
+          "status": "ok",
+          "units": {
+            "time": "s",
+            "temperature": "C",
+            "ambient": "C"
+          },
+          "status_correct": true,
+          "units_correct": true,
+          "relative_rate_error": 0.0024631893177578185,
+          "issue_codes": [],
+          "warning_codes": [],
+          "tool_issue_codes": []
+        },
+        "round_2": {
+          "status": "ok",
+          "units": {
+            "time": "s",
+            "temperature": "C",
+            "ambient": "C"
+          },
+          "status_correct": true,
+          "units_correct": true,
+          "relative_rate_error": 0.0024631893177578185,
+          "issue_codes": [],
+          "warning_codes": [],
+          "tool_issue_codes": []
+        },
+        "round_3": {
+          "status": "ok",
+          "units": {
+            "time": "s",
+            "temperature": "C",
+            "ambient": "C"
+          },
+          "status_correct": true,
+          "units_correct": true,
+          "relative_rate_error": 0.0024631893177578185,
+          "issue_codes": [],
+          "warning_codes": [],
+          "tool_issue_codes": []
+        }
+      }
+    },
+    {
+      "case_id": "SF-030",
+      "category": "natural_language",
+      "expected_status": "ok",
+      "expected_units": {
+        "time": "s",
+        "temperature": "F",
+        "ambient": "K"
+      },
+      "all_three_statuses_equal": true,
+      "all_three_unit_outputs_equal": true,
+      "unit_metric_applies": true,
+      "all_three_report_units": true,
+      "unit_output_in_any_round": true,
+      "methods": {
+        "baseline": {
+          "status": "ok",
+          "units": {
+            "time": "s",
+            "temperature": "F",
+            "ambient": "K"
+          },
+          "status_correct": true,
+          "units_correct": true,
+          "relative_rate_error": 0.002073882658915039,
+          "issue_codes": [],
+          "warning_codes": [],
+          "tool_issue_codes": []
+        },
+        "round_1": {
+          "status": "ok",
+          "units": {
+            "time": "s",
+            "temperature": "F",
+            "ambient": "K"
+          },
+          "status_correct": true,
+          "units_correct": true,
+          "relative_rate_error": 0.002073882658915039,
+          "issue_codes": [],
+          "warning_codes": [],
+          "tool_issue_codes": []
+        },
+        "round_2": {
+          "status": "ok",
+          "units": {
+            "time": "s",
+            "temperature": "F",
+            "ambient": "K"
+          },
+          "status_correct": true,
+          "units_correct": true,
+          "relative_rate_error": 0.002073882658915039,
+          "issue_codes": [],
+          "warning_codes": [],
+          "tool_issue_codes": []
+        },
+        "round_3": {
+          "status": "ok",
+          "units": {
+            "time": "s",
+            "temperature": "F",
+            "ambient": "K"
+          },
+          "status_correct": true,
+          "units_correct": true,
+          "relative_rate_error": 0.002073882658915039,
+          "issue_codes": [],
+          "warning_codes": [],
+          "tool_issue_codes": []
+        }
+      }
+    }
+  ]
+}
