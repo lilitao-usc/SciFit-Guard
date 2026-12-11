@@ -56,7 +56,7 @@ The frozen benchmark contains **30 synthetic cases** generated with seed 596. It
 
 The rule-based baseline reads explicit metadata, unit-bearing headers, and field-bound unit declarations. GPT-6.2 Sol at medium reasoning effort selects evidence and tool calls. Both methods use the same normalization, fitting, reliability checks, and result format. The evaluator keeps reference outcomes, reference units, and true rates separate from both methods.
 
-One baseline run and three independently started Agent runs used the same frozen protocol. The Agent therefore made **90 evaluations of the same 30 cases**, with fresh conversation state for each case.
+The published comparison used the implementation preserved in Git commit **`534408f`**. One baseline run and three independently started live Agent runs used the same frozen protocol. The Agent therefore made **90 evaluations of the same 30 cases**, with fresh conversation state for each case.
 
 ### Metrics
 
@@ -100,6 +100,17 @@ Agreement on final outputs measures repeatability in these three runs. In round 
 
 Under the shared validation rules, the LLM provided no gain in task completion or fitted-rate accuracy. The rule-based parser reached the same coverage on this benchmark with less elapsed time and zero API cost.
 
+## Current implementation and offline verification
+
+An independent review identified two cases outside the benchmark. Both were verified through the baseline and the scripted Agent tool loop.
+
+| Record | Frozen result | Current result |
+| --- | --- | --- |
+| A 90 °C sample followed by four readings at the 22 °C ambient temperature, spaced 60 s apart | `ok`, 0.268516 s⁻¹ | `unreliable_fit`. Only the first reading is outside the ambient tolerance (default ±0.05 °C), so the samples cannot resolve the rate. |
+| A column labeled `elapsed_s` and a note reading “Data logger settings: Time in minutes.” | `ok`, 0.300 s⁻¹ for a curve generated at 0.005 s⁻¹ | `needs_clarification` with `unit_conflict`. The field-bound declaration after the note prefix conflicts with the header. |
+
+All 83 offline tests passed on the revised implementation. An offline baseline replay matched the frozen scientific outputs and scores on all 30 cases. The live Agent results above are from the frozen implementation.
+
 ## Installation & Reproduction
 
 Use Python 3.11. Run the commands from the repository root in PowerShell. On macOS or Linux, use `.venv/bin/python` as the virtual environment interpreter.
@@ -111,20 +122,30 @@ python -m venv .venv
 .\.venv\Scripts\python.exe -m pytest -q
 .\.venv\Scripts\python.exe demo.py
 .\.venv\Scripts\python.exe -m scifit --mock --trace
-$protocol = (Get-Content -Raw results/baseline_evaluation.json | ConvertFrom-Json).protocol.protocol_sha256
-.\.venv\Scripts\python.exe -m scifit.evaluate --method baseline --expect-protocol $protocol | ConvertFrom-Json | Select-Object -ExpandProperty summary
+.\.venv\Scripts\python.exe -m scifit.evaluate --method baseline | ConvertFrom-Json | Select-Object -ExpandProperty summary
 .\.venv\Scripts\python.exe plot_evaluation.py
 ```
 
-These commands run without API credentials. The 73 automated tests cover scientific calculations, tool contracts, evaluation, and mocked provider responses. The mock demo and the earlier three-case live smoke test were separate checks. [Mock output](results/agent_mock.json) · [Live smoke-test summary](results/agent_live_summary.json)
+These commands run without API credentials. The mock demo and the earlier three-case live smoke test were separate checks. [Mock output](results/agent_mock.json) · [Live smoke-test summary](results/agent_live_summary.json)
 
-For a billable Agent repeat, copy the example environment file to `.env`, set your API key, and use `gpt-6.2-sol` with `medium` reasoning. Nonempty shell variables take precedence. The protocol check pins the data, labels, implementation, scoring, and dependency versions. [Example environment](.env.example)
+### Reproduce the frozen comparison
+
+From a clean checkout with the environment installed, replay the original baseline and display the verified protocol fingerprint.
+
+```powershell
+git switch --detach 534408fa515165edef9ad834000447900c5ffc01
+$protocol = (Get-Content -Raw results/baseline_evaluation.json | ConvertFrom-Json).protocol.protocol_sha256
+.\.venv\Scripts\python.exe -m scifit.evaluate --method baseline --expect-protocol $protocol | ConvertFrom-Json | Select-Object -ExpandProperty protocol
+```
+
+The frozen protocol SHA-256 is `14714f356ac3decc809af2a6099eac4786a3de5a304783d3dbbc2d74151b5cec`. It covers the seed, per-case request limit, generated cases and reference labels, evaluation and runtime source files (including scoring), and the contents of `requirements.txt`. Check installed package versions separately with `.\.venv\Scripts\python.exe -m pip freeze` against those pins. For a live repeat, also check the model and reasoning effort against each saved report’s `model_configuration`.
+
+For a billable Agent repeat at the frozen commit, copy the example environment file to `.env` and set your API key. Nonempty shell variables take precedence. [Example environment](.env.example)
 
 ```powershell
 $env:SCIFIT_OPENAI_MODEL = 'gpt-6.2-sol'
 $env:SCIFIT_REASONING_EFFORT = 'medium'
-$protocol = (Get-Content -Raw results/baseline_evaluation.json | ConvertFrom-Json).protocol.protocol_sha256
 .\.venv\Scripts\python.exe -m scifit.evaluate --method agent --expect-protocol $protocol --output results/agent_replay_1.json
 ```
 
-Run each repeat as a separate invocation with a fresh output path. The CLI caps each case at six requests and saves partial results on provider access, quota, rate-limit, or connection errors.
+Run each repeat as a separate invocation with a fresh output path. The CLI caps each case at six requests and saves partial results on provider access, quota, rate-limit, or connection errors. Use `git switch -` to return to your previous checkout.

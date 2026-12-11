@@ -77,6 +77,7 @@ _CLAUSE_SEPARATOR = re.compile(
     rf"[;\n]|\.(?=\s|$)|(?:,\s*(?:and\s+)?|\s+and\s+)(?=(?:{_NEXT_FIELD})\b)",
     re.IGNORECASE,
 )
+_NOTE_PREFIX = re.compile(r"^(?:notes?|comments?|(?:data\s+)?logger\s+settings)\s*:\s*", re.IGNORECASE)
 _HEADER_SUFFIX = re.compile(r"(?:_([^_\s]+)|\(([^()]+)\)|\[([^\[\]]+)\])\s*$")
 _OTHER_UNIT_SUFFIXES = {"ms", "msec", "milliseconds", "m", "d", "days", "r", "rankine", "°r"}
 
@@ -128,7 +129,7 @@ def _field_statements(description, field):
         declaration = rf"{label}{_UNIT_JOIN}(.+)"
         marker = rf"{label}{_UNIT_JOIN}"
     for raw in _CLAUSE_SEPARATOR.split(description or ""):
-        clause = raw.strip()
+        clause = _NOTE_PREFIX.sub("", raw.strip())
         match = re.fullmatch(declaration, clause, re.IGNORECASE)
         if match and field == "ambient_unit":
             yield clause, match[2], float(match[1])
@@ -259,6 +260,13 @@ def fit_experiment(experiment, guards=GuardConfig()):
     diagnostics["observed_span_c"] = observed_span
     if observed_span <= guards.min_temperature_span_c:
         issue = _check("near_constant_temperature", "Observed temperature variation is below the configured threshold.")
+        return analysis_result(experiment.case_id, "unreliable_fit", issues=[issue], **shared)
+
+    tolerance = guards.min_temperature_span_c
+    within_ambient = (temperature >= ambient - tolerance) & (temperature <= ambient + tolerance)
+    if not within_ambient[0] and within_ambient[1:].all():
+        issue = _check("unresolved_cooling", "Only the first reading differs from ambient beyond tolerance. "
+                       "The samples do not resolve the cooling rate.")
         return analysis_result(experiment.case_id, "unreliable_fit", issues=[issue], **shared)
 
     try:

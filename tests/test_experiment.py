@@ -71,6 +71,40 @@ def test_evidence_is_field_bound_and_ambient_can_be_parsed():
     assert validated.ambient_c == 22.25
 
 
+def test_logger_note_conflicts_with_time_header():
+    case = replace(cooling_case(), time_unit=None, time_column="elapsed_s",
+                   description="Data logger settings: Time in minutes.")
+    with pytest.raises(ExperimentError) as caught:
+        normalize_experiment(case)
+    assert caught.value.status == "needs_clarification"
+    assert caught.value.issue["code"] == "unit_conflict"
+    assert caught.value.issue["fields"] == ["time_unit"]
+
+
+def test_prefixed_unit_declaration_requires_its_exact_field_clause():
+    case = replace(cooling_case(), time_unit=None, description="Note: Time in minutes.")
+    for quote, code in ((None, "evidence_required"), ("minutes", "invalid_evidence")):
+        with pytest.raises(ExperimentError) as caught:
+            normalize_experiment(case, time_unit="min", time_evidence=quote)
+        assert caught.value.issue["code"] == code
+    normalized = normalize_experiment(case, time_unit="min", time_evidence="Time in minutes")
+    assert normalized.interpreted_units["time"] == "min"
+    np.testing.assert_allclose(normalized.time_s, np.asarray(case.time_values) * 60)
+
+
+@pytest.mark.parametrize("note", [
+    "Data logger settings: Calibration time in minutes.",
+    "Note: Allow several minutes for calibration.",
+    "Example: Time in minutes.",
+])
+def test_unrelated_note_cannot_supply_or_override_a_time_unit(note):
+    case = replace(cooling_case(), time_unit=None, description=note)
+    with pytest.raises(ExperimentError) as caught:
+        normalize_experiment(case)
+    assert caught.value.issue["code"] == "missing_unit"
+    assert normalize_experiment(replace(case, time_column="elapsed_s")).interpreted_units["time"] == "s"
+
+
 @pytest.mark.parametrize("center", [22.0, 80.0])
 def test_constant_temperature_at_or_above_ambient(center):
     case = replace(cooling_case(), temperature_values=[center] * 21)
@@ -85,6 +119,29 @@ def test_near_constant_temperature():
     result = fit_experiment(normalize_experiment(replace(cooling_case(), temperature_values=temperatures)))
     assert result["status"] == "unreliable_fit"
     assert result["validation"]["issues"][0]["code"] == "near_constant_temperature"
+
+
+@pytest.mark.parametrize("later", [[22, 22, 22, 22], [22.05, 21.95, 22.01, 21.99]])
+def test_cooling_completed_between_samples(later):
+    case = replace(cooling_case(), time_values=[0, 60, 120, 180, 240], temperature_values=[90, *later])
+    result = fit_experiment(normalize_experiment(case))
+    assert result["status"] == "unreliable_fit"
+    assert result["estimate"] is None
+    assert result["validation"]["issues"][0]["code"] == "unresolved_cooling"
+
+
+@pytest.mark.parametrize("rate", [0.25, 0.00005])
+def test_resolved_fast_and_slow_cooling_still_recover_rate(rate):
+    result = fit_experiment(normalize_experiment(cooling_case(rate)))
+    assert result["status"] == "ok"
+    assert result["estimate"]["cooling_rate"]["value"] == pytest.approx(rate)
+
+
+def test_unresolved_cooling_uses_the_configured_temperature_tolerance():
+    # At 30 seconds the excess is 0.098 °C, between the default and configured tolerances.
+    case = normalize_experiment(cooling_case(rate=0.25))
+    result = fit_experiment(case, GuardConfig(min_temperature_span_c=0.1))
+    assert result["validation"]["issues"][0]["code"] == "unresolved_cooling"
 
 
 def test_near_zero_rate_over_window():
